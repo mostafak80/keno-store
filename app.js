@@ -259,7 +259,7 @@
               <div class="drawer-header-banner">
                 <div class="drawer-header-title">
                   <span class="drawer-header-icon">${icon(pm.icon || 'wallet-cards')}</span>
-                  <span>بيانات التحويل عبر <strong>${cleanName}</strong></span>
+                  <span>بيانات التحويل عبر <strong dir="auto">${esc(pm.name)}</strong></span>
                 </div>
                 <span class="drawer-secure-pill">${icon('shield-check')} <span>فوري ومؤكد</span></span>
               </div>

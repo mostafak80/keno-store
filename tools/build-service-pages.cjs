@@ -110,7 +110,7 @@ function layout({ title, description, url, image, body, ld, extraScripts = '' })
   <main class="sp-wrap">${body}
   </main>
   <footer class="sp-footer"><div class="sp-wrap">
-    <p>MOX STORE — كل خدماتك الرقمية في مكان واحد. الدفع بفودافون كاش وإنستاباي وتيلدا.</p>
+    <p>MOX STORE — كل خدماتك الرقمية في مكان واحد. الدفع بفودافون كاش وإنستاباي وتيلدا (Telda).</p>
     <p class="sp-legal">أسماء المنصات والألعاب علامات تجارية لأصحابها؛ موكس متجر مستقل لتقديم الخدمات.</p>
   </div></footer>${extraScripts}
 </body>
@@ -126,7 +126,7 @@ function servicePage(service, catalog) {
   const plans = visiblePlans(service);
   const from = plans.length ? Math.min(...plans.map(p => p.price)) : 0;
   const title = `${ar}${en ? ` | ${en}` : ''} — الأسعار والعروض | MOX STORE`;
-  const description = `${service.description || ar} ${from ? `يبدأ من ${money(from)} جنيه.` : ''} اطلب من MOX STORE وادفع بفودافون كاش أو إنستاباي أو تيلدا، والتنفيذ ومتابعة الطلب على واتساب.`.replace(/\s+/g, ' ').trim();
+  const description = `${service.description || ar} ${from ? `يبدأ من ${money(from)} جنيه.` : ''} اطلب من MOX STORE وادفع بفودافون كاش أو إنستاباي أو تيلدا (Telda)، والتنفيذ ومتابعة الطلب على واتساب.`.replace(/\s+/g, ' ').trim();
   const wa = String(catalog.settings?.whatsapp || '').replace(/\D/g, '');
   const waText = encodeURIComponent(`أهلًا MOX STORE، عايز أطلب ${ar}.`);
   const notes = (service.notes || []).filter(Boolean);
@@ -191,7 +191,7 @@ function hubPage(services, catalog) {
     '@context': 'https://schema.org', '@type': 'ItemList', name: 'خدمات MOX STORE',
     itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/services/${s.id}/`, name: splitName(s.name).ar })),
   }).replace(/</g, '\\u003c');
-  return layout({ title: 'كل الخدمات والأسعار | MOX STORE', description: 'كل خدمات MOX STORE وأسعارها: شحن ببجي وفري فاير وروبلوكس، اشتراكات نتفليكس وشاهد وIPTV، وغيرها. الدفع بفودافون كاش وإنستاباي وتيلدا.', url, image: '/assets/og-image.jpg', body, ld });
+  return layout({ title: 'كل الخدمات والأسعار | MOX STORE', description: 'كل خدمات MOX STORE وأسعارها: شحن ببجي وفري فاير وروبلوكس، اشتراكات نتفليكس وشاهد وIPTV، وغيرها. الدفع بفودافون كاش وإنستاباي وتيلدا (Telda).', url, image: '/assets/og-image.jpg', body, ld });
 }
 
 function sitemap(services, today) {

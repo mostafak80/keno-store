@@ -460,7 +460,7 @@
             number: settings.paymentPhone || '01064870491',
             accountName: '@mostafakhamis81',
             link: 'https://telda.me/mostafakhamis81',
-            description: 'تحويل فوري وسريع عبر تطبيق تيلدا.',
+            description: 'تحويل فوري وسريع عبر تطبيق تيلدا (Telda).',
             icon: 'smartphone',
             enabled: true
           }

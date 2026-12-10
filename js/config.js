@@ -101,7 +101,7 @@
         number: '01064870491',
         accountName: '@mostafakhamis81',
         link: 'https://telda.me/mostafakhamis81',
-        description: 'تحويل فوري وسريع عبر تطبيق تيلدا، متاح للتحويل المباشر.',
+        description: 'تحويل فوري وسريع عبر تطبيق تيلدا (Telda)، متاح للتحويل المباشر.',
         icon: 'smartphone',
         enabled: true
       },
