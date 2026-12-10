@@ -19,6 +19,14 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 
+  // Bilingual names "عربي — English" show as an Arabic title with a quiet English subtitle.
+  const serviceNameHtml = name => {
+    const [ar, ...rest] = String(name || '').split(' — ');
+    const en = rest.join(' — ');
+    return en ? `<span class="svc-name-ar">${esc(ar)}</span><span class="svc-name-en" dir="ltr"><span class="sr-only"> — </span>${esc(en)}</span>` : esc(ar);
+  };
+  window.MoxServiceNameHtml = serviceNameHtml;
+
   const money = n => Number(n).toLocaleString('en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2
@@ -699,7 +707,7 @@
               ${s.plans?.length ? `<span class="plans-count-tag">${s.plans.length} عروض</span>` : ''}
               ${s.featured ? '<span class="featured-tag">مختارات موكس</span>' : ''}
             </div>
-            <h3 dir="auto"><span class="desktop-service-name">${esc(s.name)}</span><span class="mobile-service-name">${esc(s.name)}</span></h3>
+            <h3 dir="auto"><span class="desktop-service-name">${serviceNameHtml(s.name)}</span><span class="mobile-service-name">${serviceNameHtml(s.name)}</span></h3>
             <p class="card-description" dir="auto">${esc(s.description || 'خدمة رقمية فورية مع عروض متعددة وضمان كامل.')}</p>
             <div class="card-footer">
               <div class="card-price">

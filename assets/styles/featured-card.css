@@ -1,6 +1,6 @@
 /* Shared presentation keeps the editor preview and storefront card consistent. */
 body.mox-motion :is(#heroFeature, #adminHeroPreview) {
-  --feature-accent:#fb7185; --feature-pad:24px; --feature-gap:18px; --feature-title:42px;
+  --feature-accent:#ff5a5e; --feature-pad:24px; --feature-gap:18px; --feature-title:42px;
   container-type:inline-size;
   position:relative; display:flex; flex-direction:column; gap:var(--feature-gap);
   width:var(--feature-width,100%); min-width:min(280px,100%); max-width:100%; min-height:0;

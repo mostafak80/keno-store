@@ -51,7 +51,7 @@ MoxFirebase.saveDesignSettings=async()=>false;
  };
  await scan('home');
  await page.locator('.hero').screenshot({path:path.join(root,'qa/light-home-'+width+'.png')});
- await page.locator('#reviewForm').screenshot({path:path.join(root,'qa/light-review-form-'+width+'.png')});
+ await page.evaluate(()=>{const t=document.getElementById('reviewFormToggle');if(t)t.open=true;});await page.locator('#reviewForm').screenshot({path:path.join(root,'qa/light-review-form-'+width+'.png')});
  const action=page.locator('.hero .button-red').first();await action.hover();await scan('home-hover');
  await action.focus();assert.notEqual(await action.evaluate(e=>getComputedStyle(e).outlineStyle),'none');
  const submit=page.locator('#reviewForm button[type=submit]');await submit.evaluate(e=>e.disabled=true);await page.waitForFunction(()=>getComputedStyle(document.querySelector('#reviewForm button[type=submit]')).color==='rgb(82, 96, 116)');await submit.evaluate(e=>e.disabled=false);

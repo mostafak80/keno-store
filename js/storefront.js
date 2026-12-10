@@ -125,7 +125,7 @@
       const image = imgSrc ? `<img src="${esc(imgSrc)}" alt="" loading="lazy" decoding="async">` : '';
       return `<button type="button" class="pick-card" data-open-service="${esc(s.id)}" data-plan="${esc(p.id)}" aria-label="${esc(`${s.name}، ${p.label}، ${money(p.price)} جنيه`)}">
         <span class="pick-art">${image || `<strong dir="auto">${esc(s.mark || s.name)}</strong>${icon(s.icon)}`}</span>
-        <span class="pick-content"><small>${esc(category?.name || '')}</small><b>${esc(s.name)}</b><span class="pick-plan">${esc(p.label)}</span>
+        <span class="pick-content"><small>${esc(category?.name || '')}</small><b>${(window.MoxServiceNameHtml||esc)(s.name)}</b><span class="pick-plan">${esc(p.label)}</span>
         <span class="pick-bottom"><span class="pick-price"><bdi>${money(p.price)}</bdi> <small>جنيه</small></span><span class="pick-arrow" aria-hidden="true">${icon('arrow-left')}</span></span></span>
       </button>`;
     }).join('');
@@ -142,8 +142,8 @@
     if ($('payments')) $('payments').hidden = methods.length === 0;
     if ($('paymentShowcaseGrid')) $('paymentShowcaseGrid').innerHTML = methods.map(m => `
       <article class="payment-tile"><span class="payment-symbol">${icon(m.icon || 'wallet-cards')}</span>
-        <h3>${esc(m.name.replace(/\s*\(.*?\)/g,''))}</h3><bdi>${esc(m.number || m.accountName || '')}</bdi>
-        ${m.accountName ? `<small>${esc(m.accountName)}</small>` : ''}
+        <h3>${esc(m.name.replace(/\s*\(.*?\)/g,''))}</h3><bdi dir="ltr">${esc(m.number || m.accountName || '')}</bdi>
+        ${m.accountName ? `<small dir="auto">${esc(m.accountName)}</small>` : ''}
         ${m.number ? `<button type="button" data-copy-method="${esc(m.id)}" aria-label="${esc('نسخ بيانات ' + m.name)}">${icon('copy')} نسخ البيانات</button>` : ''}
       </article>`).join('');
     // FAQ follows enabled payment methods, including later admin changes.
