@@ -11,7 +11,7 @@
 .care-benefits .icon { width:16px; height:16px; color:var(--accent-readable); }
 .care-dialog { width:min(850px,calc(100vw - 24px)); max-height:88dvh; padding:0; border:1px solid var(--line); border-radius:24px; background:var(--paper); color:var(--ink); box-shadow:var(--shadow-xl); overflow:hidden; }
 .care-dialog[open] { display:flex; flex-direction:column; }
-.care-dialog::backdrop { background:#03070cbf; backdrop-filter:blur(5px); }
+.care-dialog::backdrop { background:#080707bf; backdrop-filter:blur(5px); }
 .care-dialog-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:24px 28px 16px; flex-shrink:0; }
 .care-dialog-head h2 { font-size:23px; margin:0; }
 .care-hub-tabs { display:flex; gap:8px; padding:0 28px 16px; border-bottom:1px solid var(--line); flex-shrink:0; }

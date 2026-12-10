@@ -1,5 +1,5 @@
 /**
- * Keno Store — Main Application & Storefront Controller
+ * MOX STORE — Main Application & Storefront Controller
  * Integrates modular subsystems: Config, Image, Order, GitHub, CatalogParser, and Search.
  * Implements high-performance storefront, accessible dialogs, and a full-featured admin experience.
  */
@@ -7,17 +7,25 @@
   'use strict';
 
   // Ensure dependencies are loaded
-  const Config = window.KenoConfig || {};
-  const ImageUtils = window.KenoImage || {};
-  const OrderUtils = window.KenoOrder || {};
-  const GitHubClientFactory = window.KenoGitHub || {};
-  const CatalogParser = window.KenoCatalogParser || {};
-  const SearchEngine = window.KenoSearch || {};
+  const Config = window.MoxConfig || {};
+  const ImageUtils = window.MoxImage || {};
+  const OrderUtils = window.MoxOrder || {};
+  const GitHubClientFactory = window.MoxGitHub || {};
+  const CatalogParser = window.MoxCatalogParser || {};
+  const SearchEngine = window.MoxSearch || {};
 
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
+
+  // Bilingual names "عربي — English" show as an Arabic title with a quiet English subtitle.
+  const serviceNameHtml = name => {
+    const [ar, ...rest] = String(name || '').split(' — ');
+    const en = rest.join(' — ');
+    return en && /[A-Za-z]/.test(en) && !/[\u0600-\u06ff]/.test(en) ? `<span class="svc-name-ar">${esc(ar)}</span><span class="svc-name-en" dir="ltr"><span class="sr-only"> — </span>${esc(en)}</span>` : esc(ar);
+  };
+  window.MoxServiceNameHtml = serviceNameHtml;
 
   const money = n => Number(n).toLocaleString('en-US', {
     minimumFractionDigits: 0,
@@ -29,7 +37,7 @@
     plan.originalPrice && plan.originalPrice > plan.price);
 
   const icon = name => {
-    const icons = window.KENO_ICONS || {};
+    const icons = window.MOX_ICONS || {};
     const svgInner = icons[name] || icons['globe'] || '';
     return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${svgInner}</svg>`;
   };
@@ -46,7 +54,7 @@
   // --- Initial Catalog Loading ---
   let live;
   try {
-    live = CatalogParser.validate(window.KENO_CATALOG);
+    live = CatalogParser.validate(window.MOX_CATALOG);
   } catch (error) {
     console.error('Fatal: Failed to parse initial catalog:', error);
     const grid = $('serviceGrid');
@@ -101,7 +109,7 @@
     try { localStorage.setItem(key, value); return true; } catch (_) { return false; }
   }
   function draftKey() {
-    return 'keno.admin.draft.v2:' + (activeRepo || location.host + location.pathname) + ':' + (activeBranch || 'local');
+    return 'mox.admin.draft.v2:' + (activeRepo || location.host + location.pathname) + ':' + (activeBranch || 'local');
   }
   function isDirty() {
     return Boolean(draft && baseData && JSON.stringify(draft) !== JSON.stringify(baseData));
@@ -185,7 +193,7 @@
   async function copyVodafoneNumber() {
     const data = viewData();
     const pm = (data.paymentMethods || []).find(m => (m.id === 'vodafone-cash' || m.id.includes('vodafone')) && m.enabled);
-    const phone = pm?.number || data.settings?.paymentPhone || '01064806213';
+    const phone = pm?.number || data.settings?.paymentPhone || '01064870491';
     await copyPaymentText(phone, 'رقم فودافون كاش');
   }
 
@@ -422,7 +430,7 @@
   function renderTrustAndTestimonials() {
     const badges = viewData().settings.trustBadges || Config.TRUST_BADGES || [];
     $('trustGrid').innerHTML = badges.map(b => '<div class="trust-card"><div class="trust-icon">'+icon(b.icon)+'</div><div class="trust-info"><h3>'+esc(b.title)+'</h3><p>'+esc(b.desc)+'</p></div></div>').join('');
-    KenoReviews.render(viewData());
+    MoxReviews.render(viewData());
   }
 
   // --- Storefront Rendering ---
@@ -475,7 +483,7 @@
     }
 
     document.title = `${s.storeName} | ${s.tagline}`;
-    KenoContent.render(s);
+    MoxContent.render(s);
 
     // Ensure selected category is valid
     if (!data.categories.some(c => c.id === category && c.id !== 'custom')) {
@@ -530,7 +538,7 @@
 
     const targetPlan = (targetService && cardData?.planId)
       ? targetService.plans?.find(p => p.id === cardData.planId && p.available)
-      : (targetService?.plans?.find(p => p.id === 'pubg-3' && p.available) || targetService?.plans?.find(p => p.available));
+      : (targetService?.plans?.find(p => p.id === 'pubg-8' && p.available) || targetService?.plans?.find(p => p.available));
 
     if (!targetService || !targetPlan) {
       heroFeatureEl.hidden = true;
@@ -558,12 +566,12 @@
       $('heroTitleLine1').textContent = cardData?.titleLine1 || 'PLAY MORE';
     }
     if ($('heroTitleLine2')) {
-      $('heroTitleLine2').textContent = cardData?.titleLine2 || 'WITH KENO.';
+      $('heroTitleLine2').textContent = cardData?.titleLine2 || 'WITH MOX.';
     }
 
     // Description
     if ($('heroDescription')) {
-      $('heroDescription').textContent = cardData?.description || (targetService ? targetService.description : 'شحن فوري ومضمون مع كينو.');
+      $('heroDescription').textContent = cardData?.description || (targetService ? targetService.description : 'شحن فوري ومضمون مع موكس.');
     }
 
     // Offer Quantity
@@ -608,7 +616,7 @@
 
     // Tagline
     if ($('heroTagline')) {
-      $('heroTagline').textContent = cardData?.tagline || 'KENO / FEATURED';
+      $('heroTagline').textContent = cardData?.tagline || 'MOX / FEATURED';
     }
   }
 
@@ -616,8 +624,8 @@
   renderFeaturedCard(data.featuredCard, visibleServices);
 
     renderTrustAndTestimonials();
-    window.KenoStorefront?.render(data, { icon, esc, money });
-    KenoContent.render(s);
+    window.MoxStorefront?.render(data, { icon, esc, money });
+    MoxContent.render(s);
     renderGrid();
     renderCart();
   }
@@ -648,15 +656,15 @@
       const cat = data.categories.find(c => c.id === s.category);
       const toneClass = `tone-${s.color || 'red'}`;
 
-      const hasImage = Boolean(s.image || window.KenoServiceArt?.desktop(s.id));
-      const resolvedImage = s.image || window.KenoServiceArt?.desktop(s.id) || '';
+      const hasImage = Boolean(s.image || window.MoxServiceArt?.desktop(s.id));
+      const resolvedImage = s.image || window.MoxServiceArt?.desktop(s.id) || '';
       const desktopVisualHtml = resolvedImage
         ? `<img class="service-image" src="${esc(resolvedImage)}" alt="${esc(s.name)}" loading="lazy" decoding="async" ${ImageUtils.getFallbackAttr?.() || ''}><span class="fallback-icon" style="display:none;">${icon(s.icon)}</span>`
-        : `${icon(s.icon)}<span class="card-mark" dir="auto">${esc(s.mark || 'KENO')}</span>`;
+        : `${icon(s.icon)}<span class="card-mark" dir="auto">${esc(s.mark || 'MOX')}</span>`;
 
       const visualHtml = `
         <div class="desktop-card-visual" aria-hidden="true">${desktopVisualHtml}</div>
-        ${window.KenoMobileUI?.artwork(s) || ''}
+        ${window.MoxMobileUI?.artwork(s) || ''}
       `;
 
       // Check for lowest price plan with discount
@@ -697,9 +705,9 @@
             <div class="card-category">
               <span>${esc(cat?.name || '')}</span>
               ${s.plans?.length ? `<span class="plans-count-tag">${s.plans.length} عروض</span>` : ''}
-              ${s.featured ? '<span class="featured-tag">مختارات كينو</span>' : ''}
+              ${s.featured ? '<span class="featured-tag">مختارات موكس</span>' : ''}
             </div>
-            <h3 dir="auto"><span class="desktop-service-name">${esc(s.name)}</span><span class="mobile-service-name">${esc(s.name)}</span></h3>
+            <h3 dir="auto"><span class="desktop-service-name">${serviceNameHtml(s.name)}</span><span class="mobile-service-name">${serviceNameHtml(s.name)}</span></h3>
             <p class="card-description" dir="auto">${esc(s.description || 'خدمة رقمية فورية مع عروض متعددة وضمان كامل.')}</p>
             <div class="card-footer">
               <div class="card-price">
@@ -715,9 +723,9 @@
         </article>
       `;
     }).join('');
-    window.KenoStorefront?.refresh();
-    window.KenoMobileUI?.refresh(data);
-    window.KenoCare?.refresh(data);
+    window.MoxStorefront?.refresh();
+    window.MoxMobileUI?.refresh(data);
+    window.MoxCare?.refresh(data);
   }
 
   // --- Filtering & Search Event Handlers ---
@@ -739,7 +747,7 @@
       el.setAttribute('aria-pressed', String(el === btn));
     });
     renderGrid();
-    window.KenoStorefront?.scrollToServices();
+    window.MoxStorefront?.scrollToServices();
   });
 
   function resetFilters() {
@@ -776,11 +784,11 @@
       return false;
     }
     if (serviceReviewVersion !== orderVersion(service)) {
-      const values = KenoCheckout.values($('fulfillmentFields'), false);
+      const values = MoxCheckout.values($('fulfillmentFields'), false);
       const note = $('orderNote')?.value || '';
       const quote = $('quoteDetails')?.value || '';
       openService(service, selectedPlan);
-      KenoCheckout.renderFields($('fulfillmentFields'), service, values);
+      MoxCheckout.renderFields($('fulfillmentFields'), service, values);
       if ($('orderNote')) $('orderNote').value = note;
       if ($('quoteDetails')) $('quoteDetails').value = quote;
       toast('اتحدثت بيانات الطلب أو السعر. بياناتك محفوظة؛ راجع العرض وأكد الطلب من جديد.');
@@ -811,7 +819,7 @@
     selectedPlan = (service.plans || []).some(p => p.id === planId && p.available) ? planId : ((service.plans || []).find(p => p.available)?.id || null);
 
     const categoryObj = data.categories.find(c => c.id === service.category);
-    const categoryName = categoryObj?.name || 'خدمات كينو';
+    const categoryName = categoryObj?.name || 'خدمات موكس';
 
     if ($('serviceDialogTitle')) $('serviceDialogTitle').textContent = service.name;
     if ($('summaryServiceName')) $('summaryServiceName').textContent = service.name;
@@ -821,7 +829,7 @@
     const premBadge = $('servicePremiumBadge');
     if (premBadge) {
       premBadge.hidden = service.id === 'pubg';
-      premBadge.textContent = service.badge || (service.featured ? '⭐ مختارات كينو الحصرية' : '🔥 الأكثر طلباً وشعبية');
+      premBadge.textContent = service.badge || (service.featured ? '⭐ مختارات موكس الحصرية' : '🔥 الأكثر طلباً وشعبية');
     }
 
     // Hero Banner: Hidden to maximize view area so customer doesn't have to scroll up and down
@@ -901,8 +909,8 @@
     // Render dynamic enabled payment methods
     dialogSelectedPaymentId = renderPaymentMethodsList($('dialogPaymentMethods'), dialogSelectedPaymentId, 'dialog-payment');
 
-    KenoCheckout.open(service, data.settings, syncCustomerAccount);
-    window.KenoCare?.openService(service);
+    MoxCheckout.open(service, data.settings, syncCustomerAccount);
+    window.MoxCare?.openService(service);
     updateSelectedPlan();
     if (window.Icons && typeof window.Icons.hydrate === 'function') {
       window.Icons.hydrate();
@@ -923,7 +931,7 @@
   });
 
   function updateSelectedPlan() {
-    const service = KenoCheckout.active?.id === selectedService ? KenoCheckout.active : viewData().services.find(s => s.id === selectedService);
+    const service = MoxCheckout.active?.id === selectedService ? MoxCheckout.active : viewData().services.find(s => s.id === selectedService);
     if (!service) return;
 
     const plan = service.plans.find(p => p.id === selectedPlan && p.available);
@@ -937,7 +945,7 @@
     if ($('summaryPlanLabel')) $('summaryPlanLabel').textContent = planName;
     if ($('selectedPrice')) $('selectedPrice').textContent = priceText;
     if ($('footerDisplayPrice')) $('footerDisplayPrice').textContent = priceText;
-    if ($('reviewServiceArt')) $('reviewServiceArt').innerHTML=service.image?`<img src="${esc(service.image)}" alt="" loading="lazy">`:(window.KenoMobileUI?.artwork(service)||'');
+    if ($('reviewServiceArt')) $('reviewServiceArt').innerHTML=service.image?`<img src="${esc(service.image)}" alt="" loading="lazy">`:(window.MoxMobileUI?.artwork(service)||'');
 
     // Update discounts & savings badges
     const origPriceEl = $('selectedOriginalPrice');
@@ -991,9 +999,9 @@
   });
 
   function syncCustomerAccount() {
-    const service = window.KenoCheckout.active;
+    const service = window.MoxCheckout.active;
     if (!service) return;
-    $('customerAccount').value = KenoCheckout.format(service, KenoCheckout.values($('fulfillmentFields')));
+    $('customerAccount').value = MoxCheckout.format(service, MoxCheckout.values($('fulfillmentFields')));
   }
 
   // --- Receipt Image Processing & Upload Helper ---
@@ -1050,7 +1058,7 @@
         if (loadingEl) loadingEl.hidden = false;
         if (promptEl) promptEl.hidden = true;
 
-        const result = await KenoImage.compressReceipt(file);
+        const result = await MoxImage.compressReceipt(file);
         if (previewImgEl) previewImgEl.src = result.dataUrl;
         if (nameEl) nameEl.textContent = result.fileName;
         if (sizeEl) sizeEl.textContent = `${Math.round(result.compressedSize / 1024)} KB (مضغوطة)`;
@@ -1072,10 +1080,10 @@
     if (!adminOpen) return;
     try {
       let orders = [];
-      if (window.KenoFirebase && typeof window.KenoFirebase.getOrders === 'function') {
-        orders = await window.KenoFirebase.getOrders();
+      if (window.MoxFirebase && typeof window.MoxFirebase.getOrders === 'function') {
+        orders = await window.MoxFirebase.getOrders();
       } else {
-        orders = await KenoOrderStore.getOrders();
+        orders = await MoxOrderStore.getOrders();
       }
       const count = orders.length;
       const badge = $('adminOrdersBadge');
@@ -1112,15 +1120,15 @@
 
       syncCustomerAccount();
 
-      if (!KenoCheckout.ready()) { toast('راجع بيانات الطلب وأكد المراجعة.'); return; }
+      if (!MoxCheckout.ready()) { toast('راجع بيانات الطلب وأكد المراجعة.'); return; }
       const options = getOrderOptionsFromDialog();
       const orderCode = OrderUtils.generateOrderCode();
       options.orderCode = orderCode;
 
-      // Save order record to KenoOrderStore
+      // Save order record to MoxOrderStore
       const orderObj = {
         id: orderCode,
-        reviewToken: KenoReviews.newToken(),
+        reviewToken: MoxReviews.newToken(),
         serviceIds: [],
         timestamp: Date.now(),
         dateStr: new Date().toLocaleString('ar-EG'),
@@ -1128,7 +1136,7 @@
         items: [{
           serviceId: service.id,
           planId: plan?.id || '',
-          fulfillment: KenoCheckout.entries(service,KenoCheckout.values($('fulfillmentFields'),false)),
+          fulfillment: MoxCheckout.entries(service,MoxCheckout.values($('fulfillmentFields'),false)),
           serviceName: service?.name || '',
           planLabel: plan?.label || options.quoteDetails || 'خدمة حسب الطلب',
           quantity: 1,
@@ -1145,16 +1153,16 @@
         status: 'pending'
       };
 
-      const authUser = window.KenoFirebase?.getCurrentUser?.();
+      const authUser = window.MoxFirebase?.getCurrentUser?.();
       if (authUser) {
         orderObj.customerEmail = authUser.email || '';
         orderObj.customerName = authUser.displayName || '';
       }
 
       orderObj.serviceIds = [...new Set(orderObj.items.map(it=>it.serviceId))];
-      window.KenoCare?.prepareOrder(orderObj);
-      options.trackingUrl = window.KenoCare?.trackingLink(orderObj);
-      KenoReviews.remember(orderObj);
+      window.MoxCare?.prepareOrder(orderObj);
+      options.trackingUrl = window.MoxCare?.trackingLink(orderObj);
+      MoxReviews.remember(orderObj);
       // 1. Validate WhatsApp number exists and is valid
       const storePhone = data?.settings?.whatsapp;
       if (!OrderUtils.isValidWhatsAppNumber(storePhone)) {
@@ -1176,14 +1184,14 @@
         return;
       }
 
-      // 3. Save order record to KenoOrderStore / Firebase in the background (prevents gesture expiration)
+      // 3. Save order record to MoxOrderStore / Firebase in the background (prevents gesture expiration)
       (async () => {
         try {
-          if (window.KenoFirebase && typeof window.KenoFirebase.createOrder === 'function') {
-            const saved = await window.KenoFirebase.createOrder(orderObj);
+          if (window.MoxFirebase && typeof window.MoxFirebase.createOrder === 'function') {
+            const saved = await window.MoxFirebase.createOrder(orderObj);
             if (!saved.cloud) toast('طلبك جاهز في واتساب، لكن لم يتأكد حفظه بالسحابة. احتفظ بكود الطلب.');
           } else {
-            await KenoOrderStore.saveOrder(orderObj);
+            await MoxOrderStore.saveOrder(orderObj);
           }
           updateOrdersBadgeCount();
         } catch (_) {}
@@ -1191,7 +1199,7 @@
 
       // 4. Open WhatsApp immediately with 1-click
       const opened = OrderUtils.openWhatsApp(url);
-      if (opened) window.KenoCare?.whatsappOpened(orderObj);
+      if (opened) window.MoxCare?.whatsappOpened(orderObj);
       if (!opened) {
         toast('تعذر فتح واتساب، يرجى المحاولة مرة أخرى.');
         return;
@@ -1237,7 +1245,7 @@
   });
 
   // --- Multi-Item Cart Manager (سلة الطلبات المجمعة) ---
-  const CART_STORAGE_KEY = 'keno.cart.v1';
+  const CART_STORAGE_KEY = 'mox.cart.v1';
 
   function getCartItems() {
     try {
@@ -1274,7 +1282,7 @@
     }
 
     const items = getCartItems();
-    const fields = KenoCheckout.active?.id === serviceId ? KenoCheckout.values($('fulfillmentFields'), false) : {};
+    const fields = MoxCheckout.active?.id === serviceId ? MoxCheckout.values($('fulfillmentFields'), false) : {};
     items.push({ lineId: OrderUtils.generateOrderCode(), serviceId, planId: plan?.id || null, quantity: Math.max(1, quantity), fields, quoteDetails: $('quoteDetails')?.value.trim() || '', addedAt: Date.now() });
 
     saveCartItems(items);
@@ -1327,7 +1335,7 @@
   }
 
   function closeCart() {
-    KenoCheckout.stopAudio();
+    MoxCheckout.stopAudio();
     document.body.style.overflow = previousOverflow;
     cartInertNodes.forEach((value, el) => { el.inert = value; });
     cartInertNodes.clear();
@@ -1436,20 +1444,20 @@
       const service = viewData().services.find(s=>s.id===item.serviceId);
       const block = document.createElement('fieldset'); block.dataset.cartLine = String(i);
       const legend = document.createElement('legend'); legend.textContent = (i+1)+'. '+service.name+' — '+(service.plans.find(p=>p.id===item.planId)?.label || 'حسب الطلب');
-      const inputs = document.createElement('div'); KenoCheckout.renderFields(inputs, service, item.fields || {}, 'cart-'+i);
+      const inputs = document.createElement('div'); MoxCheckout.renderFields(inputs, service, item.fields || {}, 'cart-'+i);
       block.append(legend, inputs); host.append(block);
       inputs.addEventListener('input', () => {
         const items = getCartItems(); if (!items[i]) return;
-        items[i].fields = KenoCheckout.values(inputs, false);
+        items[i].fields = MoxCheckout.values(inputs, false);
         storageSet(CART_STORAGE_KEY, JSON.stringify(items)); $('cartReviewConfirmed').checked = false;
       });
     });
   }
-  function validateCart() { return KenoCheckout.validate($('cartFulfillmentFields')); }
+  function validateCart() { return MoxCheckout.validate($('cartFulfillmentFields')); }
   function setCheckoutStep(step) {
     currentCheckoutStep = getCartItems().length ? Math.max(1, Math.min(3, step)) : 1;
     $('cartDrawer').dataset.step=String(currentCheckoutStep);
-    window.KenoCare?.event('cart_step', '', String(currentCheckoutStep));
+    window.MoxCare?.event('cart_step', '', String(currentCheckoutStep));
     for (let s=1;s<=3;s++) {
       $('checkoutStep'+s).hidden = s !== currentCheckoutStep;
       $('stepIndicator'+s)?.classList.toggle('active',s===currentCheckoutStep);
@@ -1468,8 +1476,8 @@
       renderInvoiceSummary(); $('cartReviewConfirmed').checked=false;
       cartReviewVersion = orderVersion();
     }
-    KenoCheckout.stopAudio();
-    KenoCheckout.audioButton($('cartListen'),viewData().settings.stepAudio?.[currentCheckoutStep-1]);
+    MoxCheckout.stopAudio();
+    MoxCheckout.audioButton($('cartListen'),viewData().settings.stepAudio?.[currentCheckoutStep-1]);
     $('cartBody').scrollTop=0;
   }
   document.addEventListener('click',event=>{
@@ -1513,9 +1521,9 @@
     if ($('invoiceItemsSummary')) {
       $('invoiceItemsSummary').innerHTML = validItems.map(it => `
         <div class="invoice-item-row">
-          <div class="invoice-item-art" aria-hidden="true">${it.service.image?`<img src="${esc(it.service.image)}" alt="" loading="lazy">`:(window.KenoMobileUI?.artwork(it.service)||'')}</div>
+          <div class="invoice-item-art" aria-hidden="true">${it.service.image?`<img src="${esc(it.service.image)}" alt="" loading="lazy">`:(window.MoxMobileUI?.artwork(it.service)||'')}</div>
           <div class="invoice-item-name">
-            <strong>${esc(it.service.name)}</strong><pre dir="auto">${esc(KenoCheckout.format(it.service,it.fields || {},true))}</pre>
+            <strong>${esc(it.service.name)}</strong><pre dir="auto">${esc(MoxCheckout.format(it.service,it.fields || {},true))}</pre>
             <span>${esc(it.plan.label)} (${it.quantity} × ${money(it.plan.price)} ج.م)</span>
           </div>
           <span class="invoice-item-price">${it.service.plans.length ? money((it.plan.price || 0) * it.quantity)+' ج.م' : 'يحتاج تسعيرًا'}</span>
@@ -1559,7 +1567,7 @@
   // Add to Cart from Service Dialog
   $('addToCartBtn')?.addEventListener('click', () => {
     if (!ensureServiceCurrent()) return;
-    if (!selectedService || !KenoCheckout.ready()) return;
+    if (!selectedService || !MoxCheckout.ready()) return;
     addToCart(selectedService, selectedPlan, 1);
     closeDialog('serviceDialog');
     currentCheckoutStep = 1;
@@ -1635,10 +1643,10 @@
       const pm = (data.paymentMethods || []).find(m => m.id === cartSelectedPaymentId && m.enabled) || null;
       const orderCode = $('invoiceOrderCode')?.dataset.code || OrderUtils.generateOrderCode();
 
-      // Save Order Record into KenoOrderStore
+      // Save Order Record into MoxOrderStore
       const orderObj = {
         id: orderCode,
-        reviewToken: KenoReviews.newToken(),
+        reviewToken: MoxReviews.newToken(),
         serviceIds: [],
         timestamp: Date.now(),
         dateStr: new Date().toLocaleString('ar-EG'),
@@ -1646,7 +1654,7 @@
         items: validItems.map(it => ({
           serviceId: it.service.id,
           planId: it.plan.id || '',
-          fulfillment: KenoCheckout.entries(it.service,it.fields || {}),
+          fulfillment: MoxCheckout.entries(it.service,it.fields || {}),
           serviceName: it.service.name,
           planLabel: it.plan.label,
           quantity: it.quantity,
@@ -1664,15 +1672,15 @@
         status: 'pending'
       };
 
-      const authUserCart = window.KenoFirebase?.getCurrentUser?.();
+      const authUserCart = window.MoxFirebase?.getCurrentUser?.();
       if (authUserCart) {
         orderObj.customerEmail = authUserCart.email || '';
         orderObj.customerName = authUserCart.displayName || '';
       }
 
       orderObj.serviceIds = [...new Set(orderObj.items.map(it=>it.serviceId))];
-      window.KenoCare?.prepareOrder(orderObj);
-      KenoReviews.remember(orderObj);
+      window.MoxCare?.prepareOrder(orderObj);
+      MoxReviews.remember(orderObj);
       // 1. Validate WhatsApp number exists and is valid
       const storePhone = data?.settings?.whatsapp;
       if (!OrderUtils.isValidWhatsAppNumber(storePhone)) {
@@ -1688,7 +1696,7 @@
         hasReceipt: orderObj.hasReceipt,
         orderNote: orderObj.notes,
         orderCode: orderCode,
-        trackingUrl: window.KenoCare?.trackingLink(orderObj)
+        trackingUrl: window.MoxCare?.trackingLink(orderObj)
       };
 
       // 2. Generate & validate WhatsApp URL synchronously before opening to prevent popup blocking
@@ -1705,14 +1713,14 @@
         return;
       }
 
-      // 3. Save order record to KenoOrderStore / Firebase in the background (prevents gesture expiration)
+      // 3. Save order record to MoxOrderStore / Firebase in the background (prevents gesture expiration)
       (async () => {
         try {
-          if (window.KenoFirebase && typeof window.KenoFirebase.createOrder === 'function') {
-            const saved = await window.KenoFirebase.createOrder(orderObj);
+          if (window.MoxFirebase && typeof window.MoxFirebase.createOrder === 'function') {
+            const saved = await window.MoxFirebase.createOrder(orderObj);
             if (!saved.cloud) toast('طلبك جاهز في واتساب، لكن لم يتأكد حفظه بالسحابة. احتفظ بكود الطلب.');
           } else {
-            await KenoOrderStore.saveOrder(orderObj);
+            await MoxOrderStore.saveOrder(orderObj);
           }
           updateOrdersBadgeCount();
         } catch (_) {}
@@ -1726,7 +1734,7 @@
       }
 
       // Clear cart, reset stepper, close drawer
-      window.KenoCare?.whatsappOpened(orderObj);
+      window.MoxCare?.whatsappOpened(orderObj);
       saveCartItems([]);
       currentCheckoutStep = 1;
       if ($('invoiceOrderCode')) $('invoiceOrderCode').dataset.code = '';
@@ -1800,7 +1808,7 @@
         toast('تعذر فتح واتساب، يرجى المحاولة مرة أخرى.');
         return;
       }
-      const storeName = data?.settings?.storeName || 'Keno Store';
+      const storeName = data?.settings?.storeName || 'MOX STORE';
       const text = `أهلًا ${storeName}، هبعتلكم فويس بتفاصيل طلبي.`.normalize('NFC');
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
       const opened = OrderUtils.openWhatsApp(url);
@@ -1824,7 +1832,7 @@
   }
 
   const lastConnection = (() => {
-    try { return JSON.parse(storageGet('keno.admin.connection.v2') || 'null'); } catch (_) { return null; }
+    try { return JSON.parse(storageGet('mox.admin.connection.v2') || 'null'); } catch (_) { return null; }
   })();
 
   if ($('repoInput')) $('repoInput').value = inferRepo() || lastConnection?.repo || '';
@@ -1842,28 +1850,28 @@
     }
   }
   function loadAdminScript() {
-    if (window.KenoAdmin) return Promise.resolve(window.KenoAdmin);
+    if (window.MoxAdmin) return Promise.resolve(window.MoxAdmin);
     if (adminScriptPromise) return adminScriptPromise;
     adminScriptPromise = loadAdminAssets().then(() => new Promise((resolve, reject) => {
-      if (window.KenoAdmin) return resolve(window.KenoAdmin);
-      const existing = document.getElementById('keno-admin-script');
+      if (window.MoxAdmin) return resolve(window.MoxAdmin);
+      const existing = document.getElementById('mox-admin-script');
       if (existing) {
-        if (window.KenoAdmin) return resolve(window.KenoAdmin);
+        if (window.MoxAdmin) return resolve(window.MoxAdmin);
         let attempts = 0;
         const checkTimer = setInterval(() => {
           attempts++;
-          if (window.KenoAdmin) {
+          if (window.MoxAdmin) {
             clearInterval(checkTimer);
-            resolve(window.KenoAdmin);
+            resolve(window.MoxAdmin);
           } else if (attempts > 50) {
             clearInterval(checkTimer);
-            if (window.KenoAdmin) resolve(window.KenoAdmin);
-            else reject(new Error('KenoAdmin load timeout'));
+            if (window.MoxAdmin) resolve(window.MoxAdmin);
+            else reject(new Error('MoxAdmin load timeout'));
           }
         }, 50);
         existing.addEventListener('load', () => {
           clearInterval(checkTimer);
-          resolve(window.KenoAdmin);
+          resolve(window.MoxAdmin);
         });
         existing.addEventListener('error', err => {
           clearInterval(checkTimer);
@@ -1873,10 +1881,10 @@
         return;
       }
       const script = document.createElement('script');
-      script.id = 'keno-admin-script';
+      script.id = 'mox-admin-script';
       script.src = './js/admin.js';
       script.async = true;
-      script.onload = () => resolve(window.KenoAdmin);
+      script.onload = () => resolve(window.MoxAdmin);
       script.onerror = err => {
         console.error('Failed to load admin module:', err);
         toast('تعذّر تحميل وحدة الإدارة.');
@@ -1890,7 +1898,7 @@
 
   let verifiedAdminEmail = '';
   function isAuthorizedAdmin() {
-    const email = String(window.KenoFirebase?.getCurrentUser?.()?.email || '').toLowerCase().trim();
+    const email = String(window.MoxFirebase?.getCurrentUser?.()?.email || '').toLowerCase().trim();
     if (!email) return false;
     return email === verifiedAdminEmail || (Config.ADMIN_EMAILS || []).includes(email) || Boolean(Config.AUTHORIZED_ADMINS?.[email]);
   }
@@ -2047,7 +2055,7 @@
         client = candidate;
         activeRepo = creds.repo;
         activeBranch = creds.branch || 'main';
-        storageSet('keno.admin.connection.v2', JSON.stringify({ repo: creds.repo, branch: creds.branch || 'main' }));
+        storageSet('mox.admin.connection.v2', JSON.stringify({ repo: creds.repo, branch: creds.branch || 'main' }));
         await startWorkspace(remote.data, remote.sha);
         showAdminMessage('تم الاتصال بـ GitHub وتحميل أحدث نسخة بنجاح. عدّل كما تشاء، ثم اضغط «نشر التعديلات».');
         return draft;
@@ -2061,7 +2069,7 @@
   };
   window.showToast = msg => toast(msg);
   window.getStoreCatalog = () => viewData();
-  window.repeatKenoOrder = order => {
+  window.repeatMoxOrder = order => {
     const items = (order.items || []).map(it => {
       const service = viewData().services.find(s => s.id === it.serviceId && OrderUtils.isAvailable(s));
       if (!service) return null;
@@ -2071,7 +2079,7 @@
       return {lineId:OrderUtils.generateOrderCode(),addedAt:Date.now(),serviceId:service.id, planId:plan?.id || null, quantity:Math.min(99,Math.max(1,Number(it.quantity)||1)),
         quoteDetails:plan ? '' : it.planLabel, fields:Object.fromEntries((it.fulfillment || []).filter(f => allowed.has(f.id)).map(f => [f.id,f.value]))};
     }).filter(Boolean);
-    if (!items.length) { toast('عروض الطلب غير متاحة الآن. اختار باقة أخرى من المتجر.'); return false; }
+    if (!items.length) { toast('عروض الطلب غير متاحة الآن. اختار عرض تاني من المتجر.'); return false; }
     saveCartItems([...getCartItems(), ...items]); currentCheckoutStep = 1; openCart();
     toast(items.length < order.items.length ? 'أضفنا العروض المتاحة فقط بالسعر الحالي. راجع السلة وبيانات الحساب.' : 'أضفنا طلبك بالسعر الحالي. راجع السلة وبيانات الحساب قبل التأكيد.');
     return true;
@@ -2115,7 +2123,7 @@
     // Populate Settings Form
     if (!settingsDirty && $('settingsForm')) {
       const form = $('settingsForm');
-      KenoContent.loadEditor(draft.settings);
+      MoxContent.loadEditor(draft.settings);
       for (const field of ['storeName', 'tagline', 'whatsapp', 'paymentPhone', 'instapay', 'workingHours', 'facebook', 'instagram', 'tiktok', 'telegram', 'announcement']) {
         if (form.elements[field]) {
           form.elements[field].value = draft.settings[field] || '';
@@ -2361,7 +2369,7 @@
     if (button.dataset.adminTab === 'adminOrders') {
       renderAdminOrders();
     }
-    if (button.dataset.adminTab === 'adminCare') window.KenoCare?.renderAdmin();
+    if (button.dataset.adminTab === 'adminCare') window.MoxCare?.renderAdmin();
     if (button.dataset.adminTab === 'adminTexts' && typeof window.initTextsAdminPanel === 'function') {
       window.initTextsAdminPanel();
     }
@@ -2511,7 +2519,7 @@
             ${specLabel}
           </div>
           <div class="simg-upload-actions">
-            ${window.KenoServiceArt?.desktop(s.id) ? `<button type="button" class="button button-outline small" data-simg-default="${esc(s.id)}" data-simg-device="${activeDevice}">استعادة الصورة الأصلية</button>` : ''}
+            ${window.MoxServiceArt?.desktop(s.id) ? `<button type="button" class="button button-outline small" data-simg-default="${esc(s.id)}" data-simg-device="${activeDevice}">استعادة الصورة الأصلية</button>` : ''}
             <label class="simg-upload-btn ${hasCurrentImg ? 'has-image' : ''}" title="${specLabel}" style="cursor:pointer;">
               <i data-icon="${hasCurrentImg ? 'refresh-cw' : 'upload'}"></i>
               <span>${uploadLabel}</span>
@@ -2543,8 +2551,8 @@
     card.querySelector('[data-simg-default]')?.addEventListener('click', event => {
       const service = draft.services.find(s => s.id === serviceId);
       if (!service) return;
-      if (event.currentTarget.dataset.simgDevice === 'mobile') service.mobileImage = window.KenoServiceArt.mobile(serviceId);
-      else service.image = window.KenoServiceArt.desktop(serviceId);
+      if (event.currentTarget.dataset.simgDevice === 'mobile') service.mobileImage = window.MoxServiceArt.mobile(serviceId);
+      else service.image = window.MoxServiceArt.desktop(serviceId);
       service.mobileShowWordmark = false;
       saveDraft(); _refreshSimgGrid();
       toast('تمت استعادة الصورة الأصلية في المسودة. انشر التعديلات لإظهارها للعملاء.');
@@ -3045,23 +3053,23 @@
   let activeViewerReceipt = null;
 
   async function renderAdminOrders() {
-    KenoReviews.admin();
+    MoxReviews.admin();
     const tbody = $('adminOrdersTableBody');
     const emptyState = $('adminOrdersEmptyState');
     if (!tbody) return;
 
     try {
       let orders = [];
-      if (window.KenoFirebase && typeof window.KenoFirebase.getOrders === 'function') {
-        orders = await window.KenoFirebase.getOrders();
+      if (window.MoxFirebase && typeof window.MoxFirebase.getOrders === 'function') {
+        orders = await window.MoxFirebase.getOrders();
       } else {
-        orders = await KenoOrderStore.getOrders();
+        orders = await MoxOrderStore.getOrders();
       }
       updateOrdersBadgeCount();
 
       // Update KPI Cards
-      if (window.KenoFirebase && typeof window.KenoFirebase.computeKPIs === 'function') {
-        const kpi = window.KenoFirebase.computeKPIs(orders);
+      if (window.MoxFirebase && typeof window.MoxFirebase.computeKPIs === 'function') {
+        const kpi = window.MoxFirebase.computeKPIs(orders);
         if ($('kpiTotalOrders')) $('kpiTotalOrders').textContent = kpi.totalOrders;
         if ($('kpiPendingOrders')) $('kpiPendingOrders').textContent = kpi.pendingOrders;
         if ($('kpiDeliveredOrders')) $('kpiDeliveredOrders').textContent = kpi.deliveredOrders;
@@ -3192,10 +3200,10 @@
       const orderId = statusSelect.dataset.orderId;
       const newStatus = statusSelect.value;
       try {
-        if (window.KenoFirebase && typeof window.KenoFirebase.updateOrderStatus === 'function') {
-          await window.KenoFirebase.updateOrderStatus(orderId, newStatus);
+        if (window.MoxFirebase && typeof window.MoxFirebase.updateOrderStatus === 'function') {
+          await window.MoxFirebase.updateOrderStatus(orderId, newStatus);
         } else {
-          await KenoOrderStore.updateOrderStatus(orderId, newStatus);
+          await MoxOrderStore.updateOrderStatus(orderId, newStatus);
         }
         toast(`تم تحديث حالة الطلب ${orderId} إلى: ${statusSelect.options[statusSelect.selectedIndex]?.text}`);
         await renderAdminOrders();
@@ -3211,18 +3219,18 @@
     if (detailsBtn) {
       const orderId = detailsBtn.dataset.orderId;
       let order = null;
-      if (window.KenoFirebase && typeof window.KenoFirebase.getOrder === 'function') {
-        order = await window.KenoFirebase.getOrder(orderId);
+      if (window.MoxFirebase && typeof window.MoxFirebase.getOrder === 'function') {
+        order = await window.MoxFirebase.getOrder(orderId);
       }
-      if (!order) order = await KenoOrderStore.getOrder(orderId);
+      if (!order) order = await MoxOrderStore.getOrder(orderId);
       if (!order) {
         toast('لم يتم العثور على بيانات الطلب.');
         return;
       }
 
       if ($('orderModalCode')) $('orderModalCode').textContent = '#' + order.id;
-      window.KenoCare?.renderOrderAdmin(order);
-      if ($('orderModalCustomerName')) $('orderModalCustomerName').textContent = order.customerName || 'عميل كينو';
+      window.MoxCare?.renderOrderAdmin(order);
+      if ($('orderModalCustomerName')) $('orderModalCustomerName').textContent = order.customerName || 'عميل موكس';
       if ($('orderModalCustomerPhone')) $('orderModalCustomerPhone').textContent = order.customerPhone || '—';
       
       const emailRow = $('orderModalEmailRow');
@@ -3250,7 +3258,7 @@
 
       const statusBadge = $('orderModalStatusBadge');
       if (statusBadge) {
-        const statuses = window.KenoConfig?.ORDER_STATUSES || {};
+        const statuses = window.MoxConfig?.ORDER_STATUSES || {};
         const stInfo = statuses[order.status || 'pending'] || { label: order.status || 'قيد الانتظار', class: 'status-pending' };
         statusBadge.textContent = stInfo.label;
         statusBadge.className = `status-pill ${stInfo.class || 'status-pending'}`;
@@ -3262,13 +3270,13 @@
         statusSelect.onchange = async () => {
           const newSt = statusSelect.value;
           try {
-            if (window.KenoFirebase && typeof window.KenoFirebase.updateOrderStatus === 'function') {
-              await window.KenoFirebase.updateOrderStatus(order.id, newSt);
+            if (window.MoxFirebase && typeof window.MoxFirebase.updateOrderStatus === 'function') {
+              await window.MoxFirebase.updateOrderStatus(order.id, newSt);
             } else {
-              await KenoOrderStore.updateOrderStatus(order.id, newSt);
+              await MoxOrderStore.updateOrderStatus(order.id, newSt);
             }
             order.status = newSt;
-            const statuses = window.KenoConfig?.ORDER_STATUSES || {};
+            const statuses = window.MoxConfig?.ORDER_STATUSES || {};
             const stInfo = statuses[newSt] || { label: newSt, class: 'status-pending' };
             if (statusBadge) {
               statusBadge.textContent = stInfo.label;
@@ -3347,7 +3355,7 @@
         const phone = order.customerPhone ? OrderUtils.cleanWhatsAppNumber(order.customerPhone) : '';
         if (phone) {
           waBtn.hidden = false;
-          const msg = `مرحبًا بك من متجر Keno Store\nبخصوص طلبك رقم #${order.id}:`.normalize('NFC');
+          const msg = `مرحبًا بك من متجر MOX STORE\nبخصوص طلبك رقم #${order.id}:`.normalize('NFC');
           waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
         } else {
           waBtn.hidden = true;
@@ -3359,10 +3367,10 @@
       if (modalDelBtn) {
         modalDelBtn.onclick = async () => {
           if (await confirmAction('حذف الطلب؟', `هل أنت متأكد من حذف الطلب ${order.id}؟`, 'حذف الطلب')) {
-            if (window.KenoFirebase && typeof window.KenoFirebase.deleteOrder === 'function') {
-              await window.KenoFirebase.deleteOrder(order.id);
+            if (window.MoxFirebase && typeof window.MoxFirebase.deleteOrder === 'function') {
+              await window.MoxFirebase.deleteOrder(order.id);
             } else {
-              await KenoOrderStore.deleteOrder(order.id);
+              await MoxOrderStore.deleteOrder(order.id);
             }
             closeDialog('orderDetailsDialog');
             await renderAdminOrders();
@@ -3380,10 +3388,10 @@
     if (viewBtn) {
       const orderId = viewBtn.dataset.orderId;
       let order = null;
-      if (window.KenoFirebase && typeof window.KenoFirebase.getOrder === 'function') {
-        order = await window.KenoFirebase.getOrder(orderId);
+      if (window.MoxFirebase && typeof window.MoxFirebase.getOrder === 'function') {
+        order = await window.MoxFirebase.getOrder(orderId);
       }
-      if (!order) order = await KenoOrderStore.getOrder(orderId);
+      if (!order) order = await MoxOrderStore.getOrder(orderId);
       if (!order || !order.receipt?.dataUrl) {
         toast('لم يتم العثور على صورة الإيصال.');
         return;
@@ -3420,10 +3428,10 @@
     if (downloadBtn) {
       const orderId = downloadBtn.dataset.orderId;
       let order = null;
-      if (window.KenoFirebase && typeof window.KenoFirebase.getOrder === 'function') {
-        order = await window.KenoFirebase.getOrder(orderId);
+      if (window.MoxFirebase && typeof window.MoxFirebase.getOrder === 'function') {
+        order = await window.MoxFirebase.getOrder(orderId);
       }
-      if (!order) order = await KenoOrderStore.getOrder(orderId);
+      if (!order) order = await MoxOrderStore.getOrder(orderId);
       if (order && OrderUtils.safeReceiptUrl(order.receipt?.dataUrl)) {
         const link = document.createElement('a');
         link.href = OrderUtils.safeReceiptUrl(order.receipt.dataUrl);
@@ -3440,10 +3448,10 @@
     if (delBtn) {
       const orderId = delBtn.dataset.orderId;
       if (await confirmAction('حذف الطلب؟', `هل أنت متأكد من حذف الطلب ${orderId} والإيصال المرفق به؟`, 'حذف الطلب')) {
-        if (window.KenoFirebase && typeof window.KenoFirebase.deleteOrder === 'function') {
-          await window.KenoFirebase.deleteOrder(orderId);
+        if (window.MoxFirebase && typeof window.MoxFirebase.deleteOrder === 'function') {
+          await window.MoxFirebase.deleteOrder(orderId);
         } else {
-          await KenoOrderStore.deleteOrder(orderId);
+          await MoxOrderStore.deleteOrder(orderId);
         }
         await renderAdminOrders();
         toast(`تم حذف الطلب ${orderId} بنجاح.`);
@@ -3472,7 +3480,7 @@
   // Clear All Orders
   $('clearOrdersHistoryBtn')?.addEventListener('click', async () => {
     if (await confirmAction('مسح سجل الطلبات بالكامل؟', 'هل أنت متأكد من مسح كافة الطلبات والإيصالات المحفوظة محليًا؟ لن يمكن استرجاعها.', 'مسح السجل بالكامل')) {
-      await KenoOrderStore.clearOrders();
+      await MoxOrderStore.clearOrders();
       await renderAdminOrders();
       toast('تم مسح سجل الطلبات بالكامل.');
     }
@@ -3492,7 +3500,7 @@
       const next = JSON.parse(JSON.stringify(draft));
       const form = $('settingsForm');
       if (!form) return;
-      Object.assign(next.settings, KenoContent.readEditor());
+      Object.assign(next.settings, MoxContent.readEditor());
       for (const field of ['storeName', 'tagline', 'whatsapp', 'paymentPhone', 'instapay', 'workingHours', 'facebook', 'instagram', 'tiktok', 'telegram', 'announcement']) {
         if (form.elements[field]) {
           next.settings[field] = form.elements[field].value.trim();
@@ -3833,7 +3841,7 @@
     $('planGroupInput').value = plan?.group || (currentEditorPlans[0]?.group || 'العروض');
     $('planNoteInput').value = plan?.note || '';
     $('planAvailableInput').checked = plan ? Boolean(plan.available) : true;
-    window.KenoCare?.loadPlanEditor(plan);
+    window.MoxCare?.loadPlanEditor(plan);
 
     $('planDialog').showModal();
     $('planLabelInput').focus();
@@ -3849,7 +3857,7 @@
       name: '',
       category: draft.categories[0]?.id || 'games',
       description: '',
-      mark: 'KENO',
+      mark: 'MOX',
       badge: '',
       icon: 'globe',
       image: '',
@@ -3885,7 +3893,7 @@
       if (form.elements[field]) form.elements[field].value = service[field] || '';
     }
 
-    KenoCheckout.loadEditor(service);
+    MoxCheckout.loadEditor(service);
     form.elements.image.value = service.image || '';
     if (form.elements.mobileImage) form.elements.mobileImage.value = service.mobileImage || '';
     if (form.elements.mobileShowWordmark) form.elements.mobileShowWordmark.checked = service.mobileShowWordmark !== false;
@@ -4042,7 +4050,7 @@
     const group = $('planGroupInput').value.trim() || 'العروض';
     const note = $('planNoteInput').value.trim();
     const available = $('planAvailableInput').checked;
-    const details = window.KenoCare?.readPlanEditor() || {};
+    const details = window.MoxCare?.readPlanEditor() || {};
 
     if (!label) {
       toast('يرجى كتابة اسم العرض.');
@@ -4265,11 +4273,11 @@
     const form = $('serviceForm');
     const tempService = {
       id: editingServiceId || 'preview-temp-service',
-      fulfillment: KenoCheckout.readEditor(),
+      fulfillment: MoxCheckout.readEditor(),
       name: form?.elements.name?.value.trim() || 'معاينة الخدمة',
       category: form?.elements.category?.value || 'games',
       description: form?.elements.description?.value.trim() || '',
-      mark: form?.elements.mark?.value.trim() || 'KENO',
+      mark: form?.elements.mark?.value.trim() || 'MOX',
       badge: form?.elements.badge?.value.trim() || '',
       icon: form?.elements.icon?.value || 'globe',
       color: form?.elements.color?.value || 'red',
@@ -4314,7 +4322,7 @@
       service.status = st;
       service.featured = Boolean(form.elements.featured?.checked);
 
-      service.fulfillment = KenoCheckout.readEditor();
+      service.fulfillment = MoxCheckout.readEditor();
       service.notes = form.elements.notes.value.split('\n').map(n => n.trim()).filter(Boolean);
       service.plans = JSON.parse(JSON.stringify(currentEditorPlans));
 
@@ -4349,7 +4357,7 @@
       const clonedId = newId('service');
       const service = {
         id: clonedId,
-        fulfillment: KenoCheckout.readEditor(),
+        fulfillment: MoxCheckout.readEditor(),
         name: form.elements.name.value.trim() + ' (نسخة)',
         category: form.elements.category.value,
         description: form.elements.description.value.trim(),
@@ -4657,7 +4665,7 @@
 
   $('exportJson')?.addEventListener('click', () => {
     if (draft) {
-      downloadFile(`keno-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(draft, null, 2), 'application/json');
+      downloadFile(`mox-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(draft, null, 2), 'application/json');
     }
   });
 
@@ -4683,7 +4691,7 @@
         return;
       }
 
-      downloadFile('keno-before-import.json', JSON.stringify(draft, null, 2), 'application/json');
+      downloadFile('mox-before-import.json', JSON.stringify(draft, null, 2), 'application/json');
       draft = next;
       settingsDirty = false;
       saveDraft();
@@ -4724,7 +4732,7 @@
       if (!await confirmAction('ربط المسودة بـ GitHub', 'سنقوم بتنزيل نسخة JSON احتياطية من مسودتك الحالية أولاً.', 'تنزيل ومتابعة')) {
         return;
       }
-      downloadFile('keno-local-draft.json', JSON.stringify(draft, null, 2), 'application/json');
+      downloadFile('mox-local-draft.json', JSON.stringify(draft, null, 2), 'application/json');
     }
     adminOpen = false;
     if ($('adminWorkspace')) $('adminWorkspace').hidden = true;
@@ -4741,7 +4749,7 @@
     button.disabled = true;
     try {
       if (isDirty()) {
-        downloadFile('keno-before-reload.json', JSON.stringify(draft, null, 2), 'application/json');
+        downloadFile('mox-before-reload.json', JSON.stringify(draft, null, 2), 'application/json');
       }
       const remote = await client.load();
       settingsDirty = false;
@@ -4799,8 +4807,8 @@
       };
 
       // Validate before publishing
-      if (window.KenoCatalogParser || CatalogParser) {
-        updated = (window.KenoCatalogParser || CatalogParser).validate(updated, { deferSizeCheck: true });
+      if (window.MoxCatalogParser || CatalogParser) {
+        updated = (window.MoxCatalogParser || CatalogParser).validate(updated, { deferSizeCheck: true });
       }
 
       // --- PRE-PUBLISH: Auto-compress oversized images ---
@@ -4851,7 +4859,7 @@
       }
 
       // Final size check after compression
-      const serializer2 = window.KenoCatalogParser || CatalogParser;
+      const serializer2 = window.MoxCatalogParser || CatalogParser;
       const testSerialized = JSON.stringify(updated);
       const testBytes = new TextEncoder().encode(testSerialized).length;
 
@@ -4878,9 +4886,9 @@
 
       // --- TIER 1: Publish to Firestore (instant for visitors) ---
       let firestoreOK = false;
-      if (window.KenoFirebase && typeof window.KenoFirebase.publishCatalog === 'function') {
+      if (window.MoxFirebase && typeof window.MoxFirebase.publishCatalog === 'function') {
         try {
-          await window.KenoFirebase.publishCatalog(updated);
+          await window.MoxFirebase.publishCatalog(updated);
           firestoreOK = true;
         } catch (fsErr) {
           console.warn('Firestore publish skipped:', fsErr);
@@ -4890,15 +4898,15 @@
       // --- TIER 2: Commit to GitHub via Vercel Serverless API (permanent) ---
       let githubOK = false;
       try {
-        const idToken = window.KenoFirebase
-          ? await window.KenoFirebase.getIdToken()
+        const idToken = window.MoxFirebase
+          ? await window.MoxFirebase.getIdToken()
           : null;
 
         if (idToken) {
-          const serializer = window.KenoCatalogParser || CatalogParser;
+          const serializer = window.MoxCatalogParser || CatalogParser;
           const catalogSource = serializer
             ? serializer.serialize(updated)
-            : '// Keno Store Catalog\nwindow.KENO_CATALOG = ' + JSON.stringify(updated, null, 2) + ';';
+            : '// MOX STORE Catalog\nwindow.MOX_CATALOG = ' + JSON.stringify(updated, null, 2) + ';';
 
           if (pubBtn) {
             pubBtn.innerHTML = '<i data-icon="loader" class="spin"></i> <span>جاري النشر على GitHub...</span>';
@@ -4915,7 +4923,7 @@
               catalogSource,
               expectedSha: sha || null,
               baseUpdatedAt: baseData?.updatedAt || null,
-              commitMessage: 'Update Keno Store catalog — ' + new Date().toISOString()
+              commitMessage: 'Update MOX STORE catalog — ' + new Date().toISOString()
             })
           });
 
@@ -4932,7 +4940,7 @@
         console.warn('GitHub publish skipped:', ghErr);
       }
 
-      // --- Fallback: Use existing KenoGitHub client if available ---
+      // --- Fallback: Use existing MoxGitHub client if available ---
       if (!githubOK && client && sha) {
         try {
           const result = await client.publish(updated, sha);
@@ -5085,9 +5093,9 @@
     };
 
     register({
-      name: 'search_keno_services',
-      title: 'البحث في خدمات كينو',
-      description: 'البحث في كتالوج خدمات كينو المتاحة وأسعارها.',
+      name: 'search_mox_services',
+      title: 'البحث في خدمات موكس',
+      description: 'البحث في كتالوج خدمات موكس المتاحة وأسعارها.',
       inputSchema: {
         type: 'object',
         properties: { query: { type: 'string', maxLength: 200 } },
@@ -5162,8 +5170,8 @@
       let isAdmin = false;
       let role = null;
       try {
-        if (window.KenoFirebase && typeof window.KenoFirebase.checkAdminAuthorization === 'function') {
-          const authCheck = await window.KenoFirebase.checkAdminAuthorization(user.email);
+        if (window.MoxFirebase && typeof window.MoxFirebase.checkAdminAuthorization === 'function') {
+          const authCheck = await window.MoxFirebase.checkAdminAuthorization(user.email);
           if (authCheck && authCheck.authorized) {
             isAdmin = true;
             role = String(authCheck.role || 'OWNER').toUpperCase();
@@ -5192,12 +5200,12 @@
           expiresAt: Date.now() + timeoutMs
         };
         try {
-          sessionStorage.setItem('keno_admin_session_v3', JSON.stringify(sessionPayload));
-          localStorage.setItem('keno_admin_session_v3', JSON.stringify(sessionPayload));
+          sessionStorage.setItem('mox_admin_session_v3', JSON.stringify(sessionPayload));
+          localStorage.setItem('mox_admin_session_v3', JSON.stringify(sessionPayload));
         } catch (_) {}
 
-        if (window.KenoAdminAuth && typeof window.KenoAdminAuth.setSession === 'function') {
-          window.KenoAdminAuth.setSession(role, sessionPayload, true);
+        if (window.MoxAdminAuth && typeof window.MoxAdminAuth.setSession === 'function') {
+          window.MoxAdminAuth.setSession(role, sessionPayload, true);
         }
 
         // Preload admin script in background so clicking is instantaneous!
@@ -5205,8 +5213,8 @@
 
         // If user is currently on #admin or enters admin view, open workspace immediately!
         if (location.hash === '#admin' || location.hash.startsWith('#admin/')) {
-          if (window.KenoAdmin && typeof window.KenoAdmin.init === 'function') {
-            window.KenoAdmin.init();
+          if (window.MoxAdmin && typeof window.MoxAdmin.init === 'function') {
+            window.MoxAdmin.init();
           } else {
             loadAdminScript().then(a => a?.init?.());
           }
@@ -5216,8 +5224,8 @@
         if (adminBtn) adminBtn.hidden = true;
         if (navAdminLink) navAdminLink.hidden = true;
         try {
-          sessionStorage.removeItem('keno_admin_session_v3');
-          localStorage.removeItem('keno_admin_session_v3');
+          sessionStorage.removeItem('mox_admin_session_v3');
+          localStorage.removeItem('mox_admin_session_v3');
         } catch (_) {}
         if (location.hash === '#admin' || location.hash.startsWith('#admin/')) {
           location.hash = '#catalog';
@@ -5264,16 +5272,16 @@
 
     if (loginBtn) {
       loginBtn.addEventListener('click', async () => {
-        if (!window.KenoFirebase || typeof window.KenoFirebase.signInWithGoogle !== 'function') {
+        if (!window.MoxFirebase || typeof window.MoxFirebase.signInWithGoogle !== 'function') {
           toast('خدمة تسجيل الدخول غير متوفرة حالياً.');
           return;
         }
         try {
           loginBtn.disabled = true;
-          const user = await window.KenoFirebase.signInWithGoogle();
+          const user = await window.MoxFirebase.signInWithGoogle();
           if (user) {
             await applyAuthState(user);
-            const check = await window.KenoFirebase.checkAdminAuthorization(user.email);
+            const check = await window.MoxFirebase.checkAdminAuthorization(user.email);
             if (check?.authorized) {
               toast(`مرحبًا بك يا أدمن (${user.displayName || user.email})! تم إظهار زر لوحة التحكم.`);
             } else {
@@ -5292,12 +5300,12 @@
     if (signOutBtn) {
       signOutBtn.addEventListener('click', async () => {
         try {
-          if (window.KenoFirebase && typeof window.KenoFirebase.signOut === 'function') {
-            await window.KenoFirebase.signOut();
+          if (window.MoxFirebase && typeof window.MoxFirebase.signOut === 'function') {
+            await window.MoxFirebase.signOut();
           }
           try {
-            sessionStorage.removeItem('keno_admin_session_v3');
-            localStorage.removeItem('keno_admin_session_v3');
+            sessionStorage.removeItem('mox_admin_session_v3');
+            localStorage.removeItem('mox_admin_session_v3');
           } catch (_) {}
           if (adminBtn) adminBtn.hidden = true;
           if (navAdminLink) navAdminLink.hidden = true;
@@ -5315,8 +5323,8 @@
     // Subscribe to Firebase Auth state updates
     (async () => {
       try {
-        if (window.KenoFirebase && typeof window.KenoFirebase.onAuthStateChanged === 'function') {
-          await window.KenoFirebase.onAuthStateChanged(async (user) => {
+        if (window.MoxFirebase && typeof window.MoxFirebase.onAuthStateChanged === 'function') {
+          await window.MoxFirebase.onAuthStateChanged(async (user) => {
             await applyAuthState(user);
           });
         }
@@ -5338,8 +5346,8 @@
   // This ensures visitors see admin changes instantly without waiting for Vercel redeployment.
   (async () => {
     try {
-      if (window.KenoFirebase && typeof window.KenoFirebase.fetchLiveCatalog === 'function') {
-        const liveCatalog = await window.KenoFirebase.fetchLiveCatalog();
+      if (window.MoxFirebase && typeof window.MoxFirebase.fetchLiveCatalog === 'function') {
+        const liveCatalog = await window.MoxFirebase.fetchLiveCatalog();
         if (liveCatalog && liveCatalog.updatedAt) {
           const staticUpdatedAt = live?.updatedAt || '';
           if (liveCatalog.updatedAt > staticUpdatedAt) {

@@ -17,7 +17,7 @@
 
 /* Individual sections */
 .design-section {
-  background: var(--paper, #191b20);
+  background: var(--paper, #1e1b1b);
   border: 1px solid var(--line, #ffffff16);
   border-radius: 14px;
   padding: 20px;
@@ -37,7 +37,7 @@
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line, #ffffff16);
 }
-.design-section-header i { color: var(--accent, #ffce50); flex-shrink: 0; }
+.design-section-header i { color: var(--accent, #ff3d41); flex-shrink: 0; }
 .design-section-header h4 {
   margin: 0;
   font-size: 13px;
@@ -58,7 +58,7 @@
   color: var(--muted, #b2b3bc);
   margin-bottom: 8px;
 }
-.design-label span { color: var(--accent, #ffce50); font-weight: 700; }
+.design-label span { color: var(--accent, #ff3d41); font-weight: 700; }
 
 /* Range slider */
 .design-range {
@@ -76,12 +76,12 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--accent, #ffce50);
+  background: var(--accent, #ff3d41);
   cursor: pointer;
-  box-shadow: 0 0 0 3px #ffce5030;
+  box-shadow: 0 0 0 3px #ff3d4130;
   transition: box-shadow .2s;
 }
-.design-range::-webkit-slider-thumb:hover { box-shadow: 0 0 0 6px #ffce5040; }
+.design-range::-webkit-slider-thumb:hover { box-shadow: 0 0 0 6px #ff3d4140; }
 .design-range-labels {
   display: flex;
   justify-content: space-between;
@@ -102,7 +102,7 @@
   height: 34px;
   border-radius: 8px;
   border: 1.5px solid var(--line, #ffffff20);
-  background: var(--bg, #101114);
+  background: var(--bg, #131111);
   color: var(--muted, #b2b3bc);
   font-size: 13px;
   font-weight: 700;
@@ -110,13 +110,13 @@
   transition: all .15s;
 }
 .design-col-btn:hover {
-  border-color: var(--accent, #ffce50);
-  color: var(--accent, #ffce50);
+  border-color: var(--accent, #ff3d41);
+  color: var(--accent, #ff3d41);
 }
 .design-col-btn.active {
-  background: var(--accent, #ffce50);
-  border-color: var(--accent, #ffce50);
-  color: #1a1a00;
+  background: var(--accent, #ff3d41);
+  border-color: var(--accent, #ff3d41);
+  color: #ffffff;
 }
 
 /* Card style selection grid */
@@ -135,7 +135,7 @@
   padding: 8px 6px;
   text-align: center;
   transition: all .15s;
-  background: var(--bg, #101114);
+  background: var(--bg, #131111);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -144,8 +144,8 @@
 .design-card-style-opt:hover { border-color: #ffffff40; }
 .design-card-style-opt.active,
 .design-card-style-opt:has(input:checked) {
-  border-color: var(--accent, #ffce50);
-  background: #ffce5010;
+  border-color: var(--accent, #ff3d41);
+  background: #ff3d4110;
 }
 .design-card-style-opt span {
   font-size: 10px;
@@ -154,7 +154,7 @@
 }
 .design-card-style-opt.active span,
 .design-card-style-opt:has(input:checked) span {
-  color: var(--accent, #ffce50);
+  color: var(--accent, #ff3d41);
 }
 
 /* Mini card previews (dcs = design card style) */
@@ -196,16 +196,16 @@
   padding: 5px 10px;
   border-radius: 7px;
   border: 1.5px solid var(--line, #ffffff20);
-  background: var(--bg, #101114);
+  background: var(--bg, #131111);
   cursor: pointer;
   font-size: 12px;
   transition: all .15s;
 }
-.design-radio-row label:hover { border-color: var(--accent, #ffce50); }
+.design-radio-row label:hover { border-color: var(--accent, #ff3d41); }
 .design-radio-row label:has(input:checked) {
-  border-color: var(--accent, #ffce50);
-  background: #ffce5015;
-  color: var(--accent, #ffce50);
+  border-color: var(--accent, #ff3d41);
+  background: #ff3d4115;
+  color: var(--accent, #ff3d41);
 }
 
 /* Color inputs */
@@ -242,7 +242,7 @@
 .design-color-text {
   flex: 1;
   height: 34px;
-  background: var(--bg, #101114);
+  background: var(--bg, #131111);
   border: 1.5px solid var(--line, #ffffff20);
   border-radius: 8px;
   color: var(--ink, #f7f6f2);
@@ -252,7 +252,7 @@
   transition: border-color .15s;
 }
 .design-color-text:focus {
-  border-color: var(--accent, #ffce50);
+  border-color: var(--accent, #ff3d41);
   outline: none;
 }
 
@@ -272,7 +272,7 @@
   padding: 10px 6px;
   text-align: center;
   transition: all .15s;
-  background: var(--bg, #101114);
+  background: var(--bg, #131111);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -281,12 +281,12 @@
 .design-font-opt:hover { border-color: #ffffff40; }
 .design-font-opt.active,
 .design-font-opt:has(input:checked) {
-  border-color: var(--accent, #ffce50);
-  background: #ffce5010;
+  border-color: var(--accent, #ff3d41);
+  background: #ff3d4110;
 }
 .design-font-opt span { font-size: 14px; color: var(--ink, #f7f6f2); }
 .design-font-opt.active span,
-.design-font-opt:has(input:checked) span { color: var(--accent, #ffce50); }
+.design-font-opt:has(input:checked) span { color: var(--accent, #ff3d41); }
 .design-font-opt small { font-size: 9px; color: var(--muted, #b2b3bc); }
 
 /* Toggle switch */
@@ -315,7 +315,7 @@
   transition: background .2s;
   position: relative;
 }
-.design-toggle input:checked + .design-toggle-track { background: var(--accent, #ffce50); }
+.design-toggle input:checked + .design-toggle-track { background: var(--accent, #ff3d41); }
 .design-toggle-thumb {
   position: absolute;
   top: 3px;
@@ -333,7 +333,7 @@
 .design-select {
   width: 100%;
   height: 36px;
-  background: var(--bg, #101114);
+  background: var(--bg, #131111);
   border: 1.5px solid var(--line, #ffffff20);
   border-radius: 8px;
   color: var(--ink, #f7f6f2);
@@ -343,7 +343,7 @@
   font-family: inherit;
   transition: border-color .15s;
 }
-.design-select:focus { border-color: var(--accent, #ffce50); outline: none; }
+.design-select:focus { border-color: var(--accent, #ff3d41); outline: none; }
 
 /* Presets grid */
 .design-presets-grid {
@@ -366,15 +366,15 @@
   padding: 14px 8px;
   border-radius: 12px;
   border: 1.5px solid var(--line, #ffffff20);
-  background: var(--bg, #101114);
+  background: var(--bg, #131111);
   cursor: pointer;
   transition: all .2s;
   text-align: center;
 }
 .design-preset-btn:hover {
-  border-color: var(--accent, #ffce50);
+  border-color: var(--accent, #ff3d41);
   transform: translateY(-2px);
-  background: #ffce5008;
+  background: #ff3d4108;
 }
 .preset-icon { font-size: 24px; }
 .design-preset-btn strong {
@@ -392,14 +392,14 @@
 /* ── Mobile Display Admin Section Styles ───────────────────────── */
 .design-section-mobile {
   position: relative;
-  border: 1.5px solid rgba(255, 206, 80, 0.4) !important;
+  border: 1.5px solid rgba(255, 61, 65, 0.4) !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 .design-badge-new {
   font-size: 11px;
-  background: rgba(255, 206, 80, 0.15);
-  color: var(--accent, #ffce50);
-  border: 1px solid rgba(255, 206, 80, 0.4);
+  background: rgba(255, 61, 65, 0.15);
+  color: var(--accent, #ff3d41);
+  border: 1px solid rgba(255, 61, 65, 0.4);
   border-radius: 20px;
   padding: 2px 10px;
   font-weight: 700;
@@ -419,19 +419,19 @@
   padding: 12px 10px;
   border-radius: 10px;
   border: 1.5px solid var(--line, #ffffff20);
-  background: var(--bg, #101114);
+  background: var(--bg, #131111);
   cursor: pointer;
   transition: all .2s;
   text-align: center;
 }
 .design-layout-opt:hover {
-  border-color: var(--accent, #ffce50);
-  background: rgba(255, 206, 80, 0.05);
+  border-color: var(--accent, #ff3d41);
+  background: rgba(255, 61, 65, 0.05);
 }
 .design-layout-opt.active {
-  border-color: var(--accent, #ffce50);
-  background: rgba(255, 206, 80, 0.12);
-  box-shadow: 0 0 10px rgba(255, 206, 80, 0.25);
+  border-color: var(--accent, #ff3d41);
+  background: rgba(255, 61, 65, 0.12);
+  box-shadow: 0 0 10px rgba(255, 61, 65, 0.25);
 }
 .design-layout-opt strong {
   font-size: 12px;
@@ -458,7 +458,7 @@
   transition: background .2s;
 }
 .design-layout-opt.active .dlo-box {
-  background: var(--accent, #ffce50);
+  background: var(--accent, #ff3d41);
 }
 .dlo-icon.vertical {
   flex-direction: column;
@@ -472,7 +472,7 @@
   transition: background .2s;
 }
 .design-layout-opt.active .dlo-bar {
-  background: var(--accent, #ffce50);
+  background: var(--accent, #ff3d41);
 }
 
 /* Mobile columns 1 to 10 selector */
@@ -490,7 +490,7 @@
 }
 .design-mcol-btn {
   height: 36px;
-  background: var(--bg, #101114);
+  background: var(--bg, #131111);
   border: 1.5px solid var(--line, #ffffff20);
   border-radius: 8px;
   color: var(--ink, #f7f6f2);
@@ -503,20 +503,20 @@
   justify-content: center;
 }
 .design-mcol-btn:hover {
-  border-color: var(--accent, #ffce50);
+  border-color: var(--accent, #ff3d41);
 }
 .design-mcol-btn.active {
-  background: var(--accent, #ffce50);
-  color: #101114;
-  border-color: var(--accent, #ffce50);
-  box-shadow: 0 0 8px rgba(255, 206, 80, 0.4);
+  background: var(--accent, #ff3d41);
+  color: #131111;
+  border-color: var(--accent, #ff3d41);
+  box-shadow: 0 0 8px rgba(255, 61, 65, 0.4);
 }
 
 /* Mobile preview toggle active state */
 #toggleMobilePreviewBtn.is-active {
-  background: var(--accent, #ffce50);
-  color: #101114;
-  border-color: var(--accent, #ffce50);
+  background: var(--accent, #ff3d41);
+  color: #131111;
+  border-color: var(--accent, #ff3d41);
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -571,9 +571,9 @@
   font-size: 10px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(255, 206, 80, 0.2);
-  color: #ffce50;
-  border: 1px solid rgba(255, 206, 80, 0.3);
+  background: rgba(255, 61, 65, 0.2);
+  color: #ff3d41;
+  border: 1px solid rgba(255, 61, 65, 0.3);
 }
 
 .dual-media-panel {
@@ -666,7 +666,7 @@
 }
 
 .mobile-media-mode-selector .radio-label input:checked + span {
-  color: #ffce50;
+  color: #ff3d41;
   font-weight: 700;
 }
 
@@ -674,8 +674,8 @@
 .mobile-mock-card {
   width: 170px;
   border-radius: 16px;
-  background: #090f20;
-  border: 1.5px solid #543499;
+  background: #161313;
+  border: 1.5px solid #bb1215;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   margin: 10px auto;
@@ -686,7 +686,7 @@
   position: relative;
   width: 100%;
   height: 120px;
-  background: #080c25;
+  background: #181515;
   overflow: hidden;
 }
 
@@ -702,8 +702,8 @@
   left: 50%;
   transform: translateX(-50%);
   background: rgba(0, 0, 0, 0.7);
-  color: #ffc72c;
-  border: 1.5px solid #ffc72c;
+  color: #ff2c30;
+  border: 1.5px solid #ff2c30;
   padding: 1px 6px;
   font-size: 11px;
   font-weight: 900;
@@ -725,6 +725,6 @@
 .mobile-mock-price {
   font-size: 11px;
   font-weight: 800;
-  color: #ffce50;
+  color: #ff3d41;
 }
 

@@ -35,7 +35,7 @@ service cloud.firestore {
     function validTracking(data) {
       return data is map && data.keys().hasAll(['id','status','timestamp','updatedAt','expectedAt','total','items'])
         && data.keys().hasOnly(['id','status','timestamp','updatedAt','expectedAt','total','items'])
-        && data.id is string && data.id.matches('KENO-[A-Z0-9-]{8,60}')
+        && data.id is string && data.id.matches('(MOX|KENO)-[A-Z0-9-]{8,60}')
         && data.status in ['pending','paid','processing','delivered','cancelled']
         && data.timestamp is number && data.updatedAt is number
         && data.expectedAt is number && data.expectedAt >= 0
@@ -64,7 +64,7 @@ service cloud.firestore {
                     && request.resource.data.keys().hasOnly(['id','trackingToken','trackingSummary','reviewToken','serviceIds','timestamp','dateStr','type','items','total','paymentMethod','paymentMethodId','customerAccount','customerPhone','transferNumber','hasReceipt','receipt','notes','status','createdAt','updatedAt'])
                     && request.resource.data.status == 'pending'
                     && request.resource.data.id == orderId
-                    && orderId.matches('KENO-[A-Z0-9-]{8,60}')
+                    && orderId.matches('(MOX|KENO)-[A-Z0-9-]{8,60}')
                     && request.resource.data.createdAt == request.time
                     && request.resource.data.updatedAt == request.time
                     && shortText('dateStr', 100) && shortText('type', 20)

@@ -2,12 +2,12 @@
 @font-face { font-family: Cairo; src: url("../cairo.woff") format("woff"); font-style: normal; font-weight: 200 1000; font-display: swap; }
 
 :root {
-  --bg: #0a0e17;
-  --paper: #121726;
-  --paper-hover: #182033;
-  --paper-elevated: #1e273d;
-  --paper-glass: #121726;
-  --paper-glass-hover: #182033;
+  --bg: #111010;
+  --paper: #1e1a1a;
+  --paper-hover: #282323;
+  --paper-elevated: #302b2b;
+  --paper-glass: #1e1a1a;
+  --paper-glass-hover: #282323;
   --ink: #f8fafc;
   --ink-heading: #ffffff;
   --muted: #9ab0cc;
@@ -28,8 +28,8 @@
   --yellow-hover: #d97706;
   --yellow-soft: rgba(245, 158, 11, 0.12);
   --yellow-border: rgba(245, 158, 11, 0.3);
-  --dark: #060911;
-  --dark-surface: #0e1320;
+  --dark: #0c0b0b;
+  --dark-surface: #181616;
   --dark-border: rgba(255, 255, 255, 0.08);
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -401,20 +401,20 @@ svg.icon {
   animation-direction: normal;
   animation-fill-mode: none;
   animation-play-state: running;
-  animation-name: keno-spin;
+  animation-name: mox-spin;
   animation-timeline: auto;
   animation-range-start: normal;
   animation-range-end: normal;
   display: inline-block;
 }
 
-@keyframes keno-spin { 
+@keyframes mox-spin { 
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
 .button-yellow {
-  color: rgb(30, 24, 3);
+  color: rgb(29, 4, 5);
 }
 
 .button-yellow:hover:not(:disabled) {
@@ -754,7 +754,7 @@ svg.icon {
 }
 
 .hero-feature {
-  background-image: linear-gradient(135deg, rgb(24, 25, 38) 0%, rgb(32, 19, 29) 50%, rgb(13, 15, 23) 100%);
+  background-image: linear-gradient(135deg, rgb(33, 29, 29) 0%, rgb(32, 19, 29) 50%, rgb(19, 17, 17) 100%);
   background-position-x: initial;
   background-position-y: initial;
   background-size: initial;
@@ -851,7 +851,7 @@ svg.icon {
   background-origin: initial;
   background-clip: initial;
   background-color: rgba(255, 255, 255, 0.08);
-  color: rgb(253, 230, 138);
+  color: rgb(252, 64, 68);
   border-top-width: 1px;
   border-right-width: 1px;
   border-bottom-width: 1px;
@@ -860,10 +860,10 @@ svg.icon {
   border-right-style: solid;
   border-bottom-style: solid;
   border-left-style: solid;
-  border-top-color: rgba(253, 230, 138, 0.25);
-  border-right-color: rgba(253, 230, 138, 0.25);
-  border-bottom-color: rgba(253, 230, 138, 0.25);
-  border-left-color: rgba(253, 230, 138, 0.25);
+  border-top-color: rgba(252, 64, 68, 0.25);
+  border-right-color: rgba(252, 64, 68, 0.25);
+  border-bottom-color: rgba(252, 64, 68, 0.25);
+  border-left-color: rgba(252, 64, 68, 0.25);
   border-image-source: none;
   border-image-slice: 100%;
   border-image-width: 1;
@@ -932,7 +932,7 @@ svg.icon {
 }
 
 .feature-button {
-  color: rgb(30, 24, 3);
+  color: rgb(29, 4, 5);
   width: 100%;
   justify-content: space-between;
   margin-top: 22px;
@@ -950,7 +950,7 @@ svg.icon {
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgb(252, 211, 77);
+  background-color: rgb(252, 64, 68);
 }
 
 .feature-index {
@@ -965,7 +965,7 @@ svg.icon {
 }
 
 .hero-feature.hero-theme-red {
-  background-image: linear-gradient(135deg, rgb(24, 25, 38) 0%, rgb(32, 19, 29) 50%, rgb(13, 15, 23) 100%);
+  background-image: linear-gradient(135deg, rgb(33, 29, 29) 0%, rgb(32, 19, 29) 50%, rgb(19, 17, 17) 100%);
   background-position-x: initial;
   background-position-y: initial;
   background-size: initial;
@@ -989,11 +989,11 @@ svg.icon {
 }
 
 .hero-feature.hero-theme-red .feature-word span, .hero-feature.hero-theme-red .feature-offer strong:last-child {
-  color: rgb(253, 230, 138);
+  color: rgb(252, 64, 68);
 }
 
 .hero-feature.hero-theme-red .feature-top > .icon {
-  color: rgb(251, 191, 36);
+  color: rgb(251, 36, 40);
 }
 
 .hero-feature.hero-theme-red .feature-button {
@@ -1006,7 +1006,7 @@ svg.icon {
   background-origin: initial;
   background-clip: initial;
   background-color: rgb(245, 158, 11);
-  color: rgb(30, 24, 3);
+  color: rgb(29, 4, 5);
 }
 
 .hero-feature.hero-theme-red .feature-button:hover:not(:disabled) {
@@ -1018,11 +1018,11 @@ svg.icon {
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgb(251, 191, 36);
+  background-color: rgb(251, 36, 40);
 }
 
 .hero-feature.hero-theme-purple {
-  background-image: linear-gradient(135deg, rgb(23, 19, 36) 0%, rgb(37, 20, 58) 50%, rgb(13, 10, 20) 100%);
+  background-image: linear-gradient(135deg, rgb(44, 11, 11) 0%, rgb(68, 10, 11) 50%, rgb(24, 6, 6) 100%);
   background-position-x: initial;
   background-position-y: initial;
   background-size: initial;
@@ -1031,14 +1031,14 @@ svg.icon {
   background-origin: initial;
   background-clip: initial;
   background-color: initial;
-  border-top-color: rgba(168, 85, 247, 0.3);
-  border-right-color: rgba(168, 85, 247, 0.3);
-  border-bottom-color: rgba(168, 85, 247, 0.3);
-  border-left-color: rgba(168, 85, 247, 0.3);
+  border-top-color: rgba(246, 70, 73, 0.3);
+  border-right-color: rgba(246, 70, 73, 0.3);
+  border-bottom-color: rgba(246, 70, 73, 0.3);
+  border-left-color: rgba(246, 70, 73, 0.3);
 }
 
 .hero-feature.hero-theme-purple::after {
-  background-image: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, transparent 70%);
+  background-image: radial-gradient(circle, rgba(246, 70, 73, 0.25) 0%, transparent 70%);
   background-position-x: initial;
   background-position-y: initial;
   background-size: initial;
@@ -1050,11 +1050,11 @@ svg.icon {
 }
 
 .hero-feature.hero-theme-purple .feature-word span, .hero-feature.hero-theme-purple .feature-offer strong:last-child {
-  color: rgb(245, 208, 254);
+  color: rgb(253, 180, 181);
 }
 
 .hero-feature.hero-theme-purple .feature-top > .icon {
-  color: rgb(192, 132, 252);
+  color: rgb(250, 66, 69);
 }
 
 .hero-feature.hero-theme-purple .pill-light {
@@ -1066,12 +1066,12 @@ svg.icon {
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgba(168, 85, 247, 0.15);
-  color: rgb(245, 208, 254);
-  border-top-color: rgba(168, 85, 247, 0.4);
-  border-right-color: rgba(168, 85, 247, 0.4);
-  border-bottom-color: rgba(168, 85, 247, 0.4);
-  border-left-color: rgba(168, 85, 247, 0.4);
+  background-color: rgba(246, 70, 73, 0.15);
+  color: rgb(253, 180, 181);
+  border-top-color: rgba(246, 70, 73, 0.4);
+  border-right-color: rgba(246, 70, 73, 0.4);
+  border-bottom-color: rgba(246, 70, 73, 0.4);
+  border-left-color: rgba(246, 70, 73, 0.4);
 }
 
 .hero-feature.hero-theme-purple .feature-button {
@@ -1083,7 +1083,7 @@ svg.icon {
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgb(168, 85, 247);
+  background-color: rgb(246, 70, 73);
   color: rgb(255, 255, 255);
 }
 
@@ -1096,11 +1096,11 @@ svg.icon {
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgb(147, 51, 234);
+  background-color: rgb(235, 50, 54);
 }
 
 .hero-feature.hero-theme-blue {
-  background-image: linear-gradient(135deg, rgb(12, 27, 47) 0%, rgb(17, 42, 69) 50%, rgb(7, 16, 28) 100%);
+  background-image: linear-gradient(135deg, rgb(31, 28, 28) 0%, rgb(46, 40, 40) 50%, rgb(19, 16, 16) 100%);
   background-position-x: initial;
   background-position-y: initial;
   background-size: initial;
@@ -1286,11 +1286,11 @@ svg.icon {
 }
 
 .hero-feature.hero-theme-amber .feature-word span, .hero-feature.hero-theme-amber .feature-offer strong:last-child {
-  color: rgb(253, 230, 138);
+  color: rgb(252, 64, 68);
 }
 
 .hero-feature.hero-theme-amber .feature-top > .icon {
-  color: rgb(251, 191, 36);
+  color: rgb(251, 36, 40);
 }
 
 .hero-feature.hero-theme-amber .pill-light {
@@ -1303,7 +1303,7 @@ svg.icon {
   background-origin: initial;
   background-clip: initial;
   background-color: rgba(245, 158, 11, 0.15);
-  color: rgb(254, 243, 199);
+  color: rgb(254, 180, 181);
   border-top-color: rgba(245, 158, 11, 0.4);
   border-right-color: rgba(245, 158, 11, 0.4);
   border-bottom-color: rgba(245, 158, 11, 0.4);
@@ -1320,7 +1320,7 @@ svg.icon {
   background-origin: initial;
   background-clip: initial;
   background-color: rgb(245, 158, 11);
-  color: rgb(30, 24, 3);
+  color: rgb(29, 4, 5);
 }
 
 .hero-feature.hero-theme-amber .feature-button:hover:not(:disabled) {
@@ -1337,7 +1337,7 @@ svg.icon {
 }
 
 .hero-feature.hero-theme-dark {
-  background-image: linear-gradient(135deg, rgb(17, 19, 24) 0%, rgb(26, 29, 36) 50%, rgb(10, 11, 14) 100%);
+  background-image: linear-gradient(135deg, rgb(22, 19, 19) 0%, rgb(33, 29, 29) 50%, rgb(13, 11, 11) 100%);
   background-position-x: initial;
   background-position-y: initial;
   background-size: initial;
@@ -1382,7 +1382,7 @@ svg.icon {
   background-origin: initial;
   background-clip: initial;
   background-color: rgb(255, 255, 255);
-  color: rgb(15, 23, 42);
+  color: rgb(30, 27, 27);
 }
 
 .hero-feature.hero-theme-dark .feature-button:hover:not(:disabled) {
@@ -2191,11 +2191,11 @@ svg.icon {
 }
 
 .footer-social-btn.tiktok-btn:hover {
-  border-top-color: rgb(37, 244, 238);
-  border-right-color: rgb(37, 244, 238);
-  border-bottom-color: rgb(37, 244, 238);
-  border-left-color: rgb(37, 244, 238);
-  box-shadow: rgba(37, 244, 238, 0.35) 0px 4px 14px, rgba(254, 44, 85, 0.35) 0px 0px 8px;
+  border-top-color: rgb(244, 37, 41);
+  border-right-color: rgb(244, 37, 41);
+  border-bottom-color: rgb(244, 37, 41);
+  border-left-color: rgb(244, 37, 41);
+  box-shadow: rgba(244, 37, 41, 0.35) 0px 4px 14px, rgba(254, 44, 85, 0.35) 0px 0px 8px;
 }
 
 .footer-social-btn.telegram-btn:hover {

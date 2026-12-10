@@ -1,0 +1,74 @@
+/* MOX STORE brand layer: black + red identity and the MOX mascot. Loaded last. */
+body.mox-motion { --mox-red:#e3141b; --mox-red-bright:#ff3d41; }
+body.mox-motion .mox-brand-banner { margin-block:18px 8px; }
+body.mox-motion .mox-brand-banner img { display:block; width:100%; height:auto; border-radius:22px; border:1px solid #ff3d4133; box-shadow:0 18px 50px #e3141b22; }
+body.mox-motion :is(.button-yellow,.header-actions .contact-trigger,.button-red) { background:var(--mox-red) !important; border-color:var(--mox-red) !important; color:#fff !important; }
+body.mox-motion :is(.button-yellow,.header-actions .contact-trigger,.button-red):hover { background:#c10f15 !important; }
+@media (max-width:780px) {
+  body.mox-motion .brand:not(.has-custom-logo) .mobile-brand-name { display:flex; align-items:center; gap:8px; color:var(--ink-heading,#fff); }
+  body.mox-motion .brand:not(.has-custom-logo) .mobile-brand-name::first-letter { color:inherit; text-shadow:none; }
+  body.mox-motion .brand:not(.has-custom-logo) .mobile-brand-name::before { content:''; flex:none; width:36px; height:36px; border-radius:50%; background:url("../icons/logo-192.png") center/cover no-repeat; }
+  body.mox-motion .mox-brand-banner { margin-block:10px 4px; } body.mox-motion .mox-brand-banner img { border-radius:16px; } }
+/* Footer now carries Facebook, Instagram and InstaPay; let the row wrap instead of overflowing small screens. */
+body.mox-motion .footer-links, body.mox-motion .footer-social-links { flex-wrap:wrap; max-width:100%; min-width:0; }
+body.mox-motion .footer-links > * { max-width:100%; min-width:0; }
+body.mox-motion .footer-links .copy-instapay-quick { overflow-wrap:anywhere; white-space:normal; }
+/* White text on red fills uses the deeper MOX red for readable contrast. */
+body.mox-motion .design-col-btn.active { background:var(--mox-red) !important; border-color:var(--mox-red) !important; color:#fff !important; }
+body.mox-motion :is(.category-tabs button[aria-pressed="true"],.pick-arrow,.content-section-count) { background:var(--mox-red) !important; border-color:var(--mox-red) !important; color:#fff !important; }
+
+/* ---------- Layout order: brand banner first, order tracking after the catalog ---------- */
+body.mox-motion .mox-brand-banner { order:-1; }
+body.mox-motion #customerCare { order:var(--sec-order-care, 6); margin-block:8px 32px; }
+
+/* ---------- Hero: crisp white headline with one red accent line ---------- */
+body.mox-motion .hero-copy h1 { color:#fff !important; background:none !important; -webkit-text-fill-color:currentColor !important; }
+body.mox-motion .hero-copy h1 > span { color:var(--mox-red-bright) !important; -webkit-text-fill-color:currentColor !important; }
+html[data-theme="light"] body.mox-motion .hero-copy h1 { color:#141111 !important; }
+html[data-theme="light"] body.mox-motion .hero-copy h1 > span { color:#b30f14 !important; }
+body.mox-motion :is(#heroFeature,#adminHeroPreview) .feature-button { background:var(--mox-red) !important; border-color:var(--mox-red) !important; color:#fff !important; }
+body.mox-motion :is(#heroFeature,#adminHeroPreview) .feature-button:hover { background:#c10f15 !important; }
+
+/* ---------- Service names: Arabic title, English subtitle ---------- */
+body.mox-motion .svc-name-ar { display:block; }
+body.mox-motion .svc-name-en { display:block; margin-top:2px; font-size:.78em; font-weight:650; color:var(--muted); letter-spacing:0; line-height:1.35; text-align:start; unicode-bidi:plaintext; }
+body.mox-motion .pick-content b .svc-name-en { font-size:.72em; }
+body.mox-motion .quote-price { font-size:16px !important; line-height:1.3 !important; white-space:nowrap; }
+
+/* ---------- One accent family for icons and tiles ---------- */
+body.mox-motion :is(.custom-icon,.collection-tile > .collection-symbol,.payment-tile .payment-symbol,.trust-icon) { background:#e3141b1f !important; color:var(--mox-red-bright) !important; border-color:#e3141b40 !important; }
+html[data-theme="light"] body.mox-motion :is(.custom-icon,.collection-tile > .collection-symbol,.payment-tile .payment-symbol,.trust-icon) { background:#fde8e9 !important; color:#b30f14 !important; }
+body.mox-motion .payment-tile { display:flex; flex-direction:column; align-items:center; text-align:center; }
+body.mox-motion .payment-tile :is(bdi,small,span) { overflow-wrap:anywhere; }
+
+/* ---------- Reviews: compact entry point instead of a long open form ---------- */
+body.mox-motion .review-form-toggle { margin-top:24px; border:1px solid var(--line); border-radius:20px; background:var(--paper); }
+body.mox-motion .review-form-toggle > summary { display:flex; align-items:center; gap:16px; padding:18px 22px; cursor:pointer; list-style:none; }
+body.mox-motion .review-form-toggle > summary::-webkit-details-marker { display:none; }
+body.mox-motion .review-form-toggle > summary::after { content:'+'; margin-inline-start:auto; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--mox-red); color:#fff; font-size:22px; font-weight:700; transition:transform .2s; }
+body.mox-motion .review-form-toggle[open] > summary::after { transform:rotate(45deg); }
+body.mox-motion .review-form-toggle > summary b { display:block; font-size:17px; color:var(--ink-heading); }
+body.mox-motion .review-form-toggle > summary small { display:block; color:var(--muted); font-size:13px; margin-top:2px; }
+body.mox-motion .review-form-toggle > summary .review-form-icon { width:46px; height:46px; font-size:24px; color:var(--mox-red-bright); }
+body.mox-motion .review-form-toggle .purchase-review-form { margin:0; border:0; border-top:1px solid var(--line); border-radius:0 0 20px 20px; box-shadow:none; }
+body.mox-motion .review-form-toggle .purchase-review-form .review-form-heading { display:none; }
+
+@media (max-width:780px) {
+  body.mox-motion .payment-showcase-grid { grid-template-columns:1fr !important; }
+  body.mox-motion .payment-tile { display:grid !important; grid-template-columns:44px 1fr; grid-template-areas:"icon name" "icon num" "icon acc" "btn btn"; align-items:center; text-align:start; gap:2px 12px; padding:14px !important; }
+  body.mox-motion .payment-tile .payment-symbol { grid-area:icon; margin:0 !important; align-self:start; }
+  body.mox-motion .payment-tile h3 { grid-area:name; margin:0 !important; font-size:15px !important; }
+  body.mox-motion .payment-tile bdi { grid-area:num; font-size:14px !important; font-weight:700; color:var(--ink); justify-self:start; }
+  body.mox-motion .payment-tile small { grid-area:acc; font-size:12px !important; color:var(--muted); justify-self:start; }
+  body.mox-motion .payment-tile button { grid-area:btn; width:100%; margin-top:10px !important; min-height:42px; font-size:13px !important; }
+  body.mox-motion .quote-price { font-size:13px !important; }
+  body.mox-motion .svc-name-en { font-size:.74em; }
+  body.mox-motion .site-footer .footer-main { display:flex !important; flex-direction:column; align-items:center; text-align:center; gap:18px; }
+  body.mox-motion .site-footer .footer-main .brand { display:block; }
+  body.mox-motion .site-footer .footer-main .brand img { display:block !important; height:52px; width:auto; margin-inline:auto; }
+  body.mox-motion .site-footer { padding-bottom:calc(120px + env(safe-area-inset-bottom)) !important; }
+  body.mox-motion .site-footer .footer-links { display:flex !important; flex-wrap:wrap; justify-content:center; gap:10px 18px; }
+  body.mox-motion .site-footer .footer-social-links { width:100%; display:flex !important; justify-content:center; gap:10px; }
+  body.mox-motion .site-footer .footer-bottom { flex-direction:column; align-items:center; text-align:center; gap:6px; }
+  body.mox-motion .review-form-toggle > summary { padding:14px 16px; }
+}

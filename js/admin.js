@@ -1,5 +1,5 @@
 /**
- * Keno Store — Secure Admin Controller & Management Engine
+ * MOX STORE — Secure Admin Controller & Management Engine
  * Provides Role-Based Access Control (RBAC: Owner, Editor, Viewer),
  * cryptographic session management with 60-minute auto-lock,
  * dynamic Featured Card editor with instant live preview,
@@ -15,8 +15,8 @@
   }[m]));
 
   // --- Role-Based Access Control (RBAC) & Session Management ---
-  const KenoAdminAuth = {
-    SESSION_KEY: 'keno_admin_session_v3',
+  const MoxAdminAuth = {
+    SESSION_KEY: 'mox_admin_session_v3',
 
     getSession() {
       try {
@@ -39,13 +39,13 @@
     setSession(role, credentials = {}, remember = false) {
       const timeoutMs = remember
         ? 30 * 24 * 60 * 60 * 1000 // 30 days when "Remember me" is checked
-        : (root.KenoConfig?.SESSION_TIMEOUT_MINUTES || 60) * 60 * 1000;
+        : (root.MoxConfig?.SESSION_TIMEOUT_MINUTES || 60) * 60 * 1000;
       const session = {
         role,
         repo: credentials.repo || '',
         branch: credentials.branch || 'main',
         token: credentials.token || '',
-        email: credentials.email || 'admin@keno-store.local',
+        email: credentials.email || 'admin@mox-store.local',
         name: credentials.name || 'مدير المتجر',
         photo: credentials.photo || '',
         loginMethod: credentials.loginMethod || 'pin',
@@ -73,8 +73,8 @@
 
     loginWithPin(pin, remember = true) {
       const cleanPin = String(pin || '').trim();
-      const configPin = String(root.KenoConfig?.ADMIN_PIN || '2026').trim();
-      const backupPins = (root.KenoConfig?.ADMIN_BACKUP_PINS || ['2026', '123456']).map(p => String(p).trim());
+      const configPin = String(root.MoxConfig?.ADMIN_PIN || '2026').trim();
+      const backupPins = (root.MoxConfig?.ADMIN_BACKUP_PINS || ['2026', '123456']).map(p => String(p).trim());
 
       if (!cleanPin) {
         throw new Error('يرجى إدخال رمز المرور السري للمدير.');
@@ -85,7 +85,7 @@
       }
 
       const session = this.setSession('OWNER', {
-        email: 'admin@keno-store.local',
+        email: 'admin@mox-store.local',
         name: 'مدير المتجر (رمز المرور)',
         loginMethod: 'pin'
       }, remember);
@@ -104,29 +104,29 @@
       if (hBtn) hBtn.hidden = true;
       if (nLink) nLink.hidden = true;
 
-      if (root.KenoFirebase && typeof root.KenoFirebase.signOut === 'function') {
-        root.KenoFirebase.signOut().catch(() => {});
+      if (root.MoxFirebase && typeof root.MoxFirebase.signOut === 'function') {
+        root.MoxFirebase.signOut().catch(() => {});
       }
       if (isTimeout) {
         alert('انتهت صلاحية الجلسة بسبب عدم النشاط. تم قفل لوحة الإدارة تلقائيًا لحماية المتجر.');
       }
       location.hash = '#catalog';
-      if (typeof window !== 'undefined' && window.__KENO_TEST_ENV__) return;
+      if (typeof window !== 'undefined' && window.__MOX_TEST_ENV__) return;
       location.reload();
     },
 
     hasPermission(action) {
       const session = this.getSession();
       if (!session) return false;
-      const roleConfig = (root.KenoConfig?.ADMIN_ROLES || {})[session.role.toUpperCase()];
+      const roleConfig = (root.MoxConfig?.ADMIN_ROLES || {})[session.role.toUpperCase()];
       if (!roleConfig) return false;
       return (roleConfig.permissions || []).includes(action);
     }
   };
 
   // --- Admin Controller Definition ---
-  const KenoAdmin = {
-    auth: KenoAdminAuth,
+  const MoxAdmin = {
+    auth: MoxAdminAuth,
     timerInterval: null,
     initialized: false,
 
@@ -140,24 +140,24 @@
         let lastTouch = 0;
         const touch = () => {
           if ($('adminView')?.hidden || Date.now() - lastTouch < 15000) return;
-          const active = KenoAdminAuth.getSession();
+          const active = MoxAdminAuth.getSession();
           if (!active) return;
           lastTouch = Date.now();
-          active.expiresAt = lastTouch + (root.KenoConfig?.SESSION_TIMEOUT_MINUTES || 60) * 60000;
-          try { sessionStorage.setItem(KenoAdminAuth.SESSION_KEY, JSON.stringify(active)); } catch (_) {}
+          active.expiresAt = lastTouch + (root.MoxConfig?.SESSION_TIMEOUT_MINUTES || 60) * 60000;
+          try { sessionStorage.setItem(MoxAdminAuth.SESSION_KEY, JSON.stringify(active)); } catch (_) {}
         };
         document.addEventListener('pointerdown', touch, { passive:true });
         document.addEventListener('keydown', touch);
       }
 
-      let session = KenoAdminAuth.getSession();
-      const currentFbUser = root.KenoFirebase?.getCurrentUser?.();
-      if (!session && currentFbUser?.email && root.KenoFirebase?.checkAdminAuthorization) {
+      let session = MoxAdminAuth.getSession();
+      const currentFbUser = root.MoxFirebase?.getCurrentUser?.();
+      if (!session && currentFbUser?.email && root.MoxFirebase?.checkAdminAuthorization) {
         try {
-          const authCheck = await root.KenoFirebase.checkAdminAuthorization(currentFbUser.email);
+          const authCheck = await root.MoxFirebase.checkAdminAuthorization(currentFbUser.email);
           if (authCheck && authCheck.authorized) {
             const role = String(authCheck.role || 'OWNER').toUpperCase();
-            session = KenoAdminAuth.setSession(role, {
+            session = MoxAdminAuth.setSession(role, {
               email: currentFbUser.email,
               name: currentFbUser.displayName || currentFbUser.email,
               photo: currentFbUser.photoURL || ''
@@ -198,13 +198,13 @@
     startSessionTimer() {
       if (this.timerInterval) clearInterval(this.timerInterval);
       this.timerInterval = setInterval(() => {
-        const session = KenoAdminAuth.getSession();
+        const session = MoxAdminAuth.getSession();
         const timerText = $('sessionTimerText');
         if (!session || !timerText) return;
 
         const remainingMs = Math.max(0, session.expiresAt - Date.now());
         if (remainingMs <= 0) {
-          KenoAdminAuth.logout(true);
+          MoxAdminAuth.logout(true);
           return;
         }
 
@@ -229,10 +229,10 @@
 
       const errEl = $('loginError');
       const errText = $('loginErrorText') || errEl;
-      const currentFbUser = root.KenoFirebase?.getCurrentUser?.();
-      if (currentFbUser && currentFbUser.email && root.KenoFirebase?.checkAdminAuthorization) {
+      const currentFbUser = root.MoxFirebase?.getCurrentUser?.();
+      if (currentFbUser && currentFbUser.email && root.MoxFirebase?.checkAdminAuthorization) {
         try {
-          const authCheck = await root.KenoFirebase.checkAdminAuthorization(currentFbUser.email);
+          const authCheck = await root.MoxFirebase.checkAdminAuthorization(currentFbUser.email);
           if (!authCheck?.authorized && errEl) {
             errText.textContent = `أنت مسجّل الدخول بحساب (${currentFbUser.email}) وهو حساب عميل. لوحة التحكم مخصصة للمشرفين والمسؤولين فقط.`;
             errEl.hidden = false;
@@ -261,7 +261,7 @@
       // Update Role Badge (OWNER, EDITOR, VIEWER)
       const badge = $('adminRoleBadge');
       if (badge) {
-        const roles = root.KenoConfig?.ADMIN_ROLES || {};
+        const roles = root.MoxConfig?.ADMIN_ROLES || {};
         const roleKey = String(session.role || 'OWNER').toUpperCase();
         const roleInfo = roles[roleKey] || { label: roleKey, badgeClass: 'owner-role-badge' };
         badge.textContent = roleInfo.label;
@@ -385,14 +385,14 @@
               submitBtn.style.opacity = '0.7';
             }
 
-            const session = KenoAdminAuth.loginWithPin(pin, remember);
+            const session = MoxAdminAuth.loginWithPin(pin, remember);
             if (typeof root.ensureAdminWorkspace === 'function') {
               try {
                 await root.ensureAdminWorkspace(session);
               } catch (_) {}
             }
 
-            KenoAdmin.unlockWorkspace(session);
+            MoxAdmin.unlockWorkspace(session);
             if (typeof root.showToast === 'function') {
               root.showToast('مرحبًا بك يا أدمن! تم فتح لوحة التحكم بنجاح.');
             }
@@ -444,7 +444,7 @@
           return;
         }
 
-        if (!root.KenoFirebase || typeof root.KenoFirebase.signInWithGoogle !== 'function' || !root.KenoFirebase.isConfigured()) {
+        if (!root.MoxFirebase || typeof root.MoxFirebase.signInWithGoogle !== 'function' || !root.MoxFirebase.isConfigured()) {
           if (errEl) {
             errText.textContent = 'خدمة Firebase غير مفعلة حالياً. يمكنك استخدام رمز المرور السري أعلاه للدخول الفوري.';
             errEl.hidden = false;
@@ -458,19 +458,19 @@
           const labelSpan = googleBtn.querySelector('.google-btn-text') || googleBtn.querySelector('span:last-child');
           if (labelSpan) labelSpan.textContent = 'جاري التحقق من الحساب...';
 
-          const user = await root.KenoFirebase.signInWithGoogle();
+          const user = await root.MoxFirebase.signInWithGoogle();
           if (!user || !user.email) {
             throw new Error('لم يتم استلام بيانات الحساب من Google.');
           }
 
           // Verify Whitelist Authorization against hidden ADMIN_EMAILS / Firestore
-          const authCheck = await root.KenoFirebase.checkAdminAuthorization(user.email);
+          const authCheck = await root.MoxFirebase.checkAdminAuthorization(user.email);
           if (!authCheck || !authCheck.authorized) {
             throw new Error(`حسابك (${user.email}) مسجل كعميل. لوحة التحكم مخصصة لمديري ومشرفي المتجر فقط.`);
           }
 
           const role = String(authCheck.role || 'OWNER').toUpperCase();
-          const session = KenoAdminAuth.setSession(role, {
+          const session = MoxAdminAuth.setSession(role, {
             email: user.email,
             name: user.displayName || user.email,
             photo: user.photoURL || '',
@@ -483,7 +483,7 @@
             } catch (_) {}
           }
 
-          KenoAdmin.unlockWorkspace(session);
+          MoxAdmin.unlockWorkspace(session);
           if (typeof root.showToast === 'function') {
             root.showToast(`مرحبًا بك ${user.displayName || user.email}! تم فتح لوحة الإدارة بنجاح.`);
           }
@@ -506,7 +506,7 @@
     bindStatusControls() {
       $('logoutButton')?.addEventListener('click', () => {
         if (confirm('هل ترغب في تسجيل الخروج وتأمين لوحة الإدارة؟')) {
-          KenoAdminAuth.logout(false);
+          MoxAdminAuth.logout(false);
         }
       });
     },
@@ -550,7 +550,7 @@
 
       // Save Featured Card to Draft
       $('saveFeaturedBtn')?.addEventListener('click', () => {
-        if (!KenoAdminAuth.hasPermission('edit_content')) {
+        if (!MoxAdminAuth.hasPermission('edit_content')) {
           alert('ليس لديك صلاحية لتعديل البطاقة المميزة.');
           return;
         }
@@ -575,7 +575,7 @@
             badge: $('fcBadgeInput')?.value.trim() || 'الأكثر طلبًا',
             icon,
             titleLine1: $('fcTitle1Input')?.value.trim() || 'PLAY MORE',
-            titleLine2: $('fcTitle2Input')?.value.trim() || 'WITH KENO.',
+            titleLine2: $('fcTitle2Input')?.value.trim() || 'WITH MOX.',
             description: $('fcDescInput')?.value.trim() || '',
             serviceId: $('fcServiceSelect')?.value || '',
             planId: $('fcPlanSelect')?.value || '',
@@ -583,7 +583,7 @@
             offerPrice: $('fcPriceInput')?.value.trim() || '',
             buttonText: $('fcButtonTextInput')?.value.trim() || 'اكتشف العروض',
             theme,
-            tagline: $('fcTaglineInput')?.value.trim() || 'KENO / FEATURED'
+            tagline: $('fcTaglineInput')?.value.trim() || 'MOX / FEATURED'
           };
 
           // Keep the older page visibility control in sync with this card's switch.
@@ -612,15 +612,15 @@
         badge: 'الأكثر طلبًا',
         icon: 'gamepad-2',
         titleLine1: 'PLAY MORE',
-        titleLine2: 'WITH KENO.',
+        titleLine2: 'WITH MOX.',
         description: 'شحن ببجي العالمية — شحن فوري وآمن بالـ ID',
         serviceId: 'pubg',
-        planId: 'pubg-3',
+        planId: 'pubg-8',
         offerQuantity: '325 شدة',
-        offerPrice: '270 جنيه',
+        offerPrice: '295 جنيه',
         buttonText: 'شوف كل عروض ببجي',
         theme: 'red',
-        tagline: 'KENO / FEATURED'
+        tagline: 'MOX / FEATURED'
       };
 
       // Set values in inputs
@@ -640,7 +640,7 @@
       const iconSelect = $('fcIconSelect');
       if (iconSelect) {
         const iconsList = ['gamepad-2', 'sparkles', 'zap', 'clapperboard', 'star', 'flame', 'crown', 'coins', 'trophy', 'globe'];
-        const iconLabels = root.KenoConfig?.ICON_LABELS || {};
+        const iconLabels = root.MoxConfig?.ICON_LABELS || {};
         iconSelect.innerHTML = iconsList.map(name => `
           <option value="${name}" ${name === fc.icon ? 'selected' : ''}>
             ${iconLabels[name] || name} (${name})
@@ -725,7 +725,7 @@
       const badge = $('fcBadgeInput')?.value.trim() || 'الأكثر طلبًا';
       const icon = $('fcIconSelect')?.value || 'gamepad-2';
       const title1 = $('fcTitle1Input')?.value.trim() || 'PLAY MORE';
-      const title2 = $('fcTitle2Input')?.value.trim() || 'WITH KENO.';
+      const title2 = $('fcTitle2Input')?.value.trim() || 'WITH MOX.';
       const desc = $('fcDescInput')?.value.trim() || 'شحن ببجي العالمية — شحن فوري وآمن بالـ ID';
       const draft = root.getAdminDraft ? root.getAdminDraft() : null;
       const service = draft?.services.find(s => s.id === $('fcServiceSelect')?.value);
@@ -735,7 +735,7 @@
       if ($('fcQuantityInput')) $('fcQuantityInput').value = plan?.label || '';
       if ($('fcPriceInput')) $('fcPriceInput').value = plan ? price : '';
       const btnText = $('fcButtonTextInput')?.value.trim() || 'شوف كل عروض ببجي';
-      const tagline = $('fcTaglineInput')?.value.trim() || 'KENO / FEATURED';
+      const tagline = $('fcTaglineInput')?.value.trim() || 'MOX / FEATURED';
 
       // Update Theme Class
       previewCard.className = `hero-feature hero-theme-${theme}`;
@@ -752,7 +752,7 @@
       if ($('fcPreviewStatus')) $('fcPreviewStatus').textContent = !enabled ? 'البطاقة مخفية. اضغط «إظهار البطاقة» لعرضها مجددًا.' : !available ? 'اختار خدمة ظاهرة وعرضًا متاحًا لعرض المعاينة.' : 'معاينة البطاقة — المقاس يتكيف مع المساحة المتاحة.';
 
       if ($('previewBadge')) $('previewBadge').textContent = badge;
-      if ($('previewIcon')) $('previewIcon').innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${root.KENO_ICONS?.[icon] || ''}</svg>`;
+      if ($('previewIcon')) $('previewIcon').innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${root.MOX_ICONS?.[icon] || ''}</svg>`;
       if ($('previewTitleLine1')) $('previewTitleLine1').textContent = title1;
       if ($('previewTitleLine2')) $('previewTitleLine2').textContent = title2;
       if ($('previewDescription')) $('previewDescription').textContent = desc;
@@ -775,8 +775,8 @@
         this.unsubscribeOrders = null;
       }
 
-      if (root.KenoFirebase && typeof root.KenoFirebase.subscribeOrders === 'function') {
-        this.unsubscribeOrders = await root.KenoFirebase.subscribeOrders(() => {
+      if (root.MoxFirebase && typeof root.MoxFirebase.subscribeOrders === 'function') {
+        this.unsubscribeOrders = await root.MoxFirebase.subscribeOrders(() => {
           if (typeof root.renderAdminStore === 'function') {
             root.renderAdminStore();
           }
@@ -787,6 +787,6 @@
     }
   };
 
-  root.KenoAdmin = KenoAdmin;
-  root.KenoAdminAuth = KenoAdminAuth;
+  root.MoxAdmin = MoxAdmin;
+  root.MoxAdminAuth = MoxAdminAuth;
 })(typeof window !== 'undefined' ? window : this);

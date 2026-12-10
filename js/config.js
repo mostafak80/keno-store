@@ -1,5 +1,5 @@
 /**
- * Keno Store — Configuration & Constants
+ * MOX STORE — Configuration & Constants
  * Defines global constants, icon sets, color tones, default search aliases,
  * trust guarantees, and verified customer testimonials.
  */
@@ -55,7 +55,7 @@
     COLORS: new Set(['red', 'gold', 'blue', 'green', 'orange', 'dark']),
 
     COLOR_LABELS: {
-      'red': 'أحمر كينو (مميز)',
+      'red': 'أحمر موكس (مميز)',
       'gold': 'ذهبي / أصفر',
       'blue': 'أزرق',
       'green': 'أخضر',
@@ -69,7 +69,7 @@
       { id: 'best-seller', label: '🔥 الأكثر مبيعًا' },
       { id: 'special-offer', label: '⚡ عرض خاص' },
       { id: 'instant', label: '🚀 شحن فوري' },
-      { id: 'exclusive', label: '👑 حصري لكينو' },
+      { id: 'exclusive', label: '👑 حصري لموكس' },
       { id: 'guaranteed', label: '🛡️ ضمان كامل' }
     ],
 
@@ -78,8 +78,8 @@
       {
         id: 'vodafone-cash',
         name: 'فودافون كاش',
-        number: '01064806213',
-        accountName: 'Keno Store',
+        number: '01064870491',
+        accountName: 'MOX STORE',
         link: '',
         description: 'تحويل كاش إلى المحفظة مباشرة من أي محفظة إلكترونية (فودافون، أورانج، اتصالات، وي).',
         icon: 'wallet-cards',
@@ -88,8 +88,8 @@
       {
         id: 'instapay',
         name: 'إنستاباي (InstaPay)',
-        number: 'kenostore@instapay',
-        accountName: 'Keno Store',
+        number: 'mostafakhamis80@instapay',
+        accountName: 'MOX STORE',
         link: '',
         description: 'تحويل لحظي فوري لكافة البنوك المصرية والمحافظ الإلكترونية عبر تطبيق إنستاباي.',
         icon: 'credit-card',
@@ -98,9 +98,9 @@
       {
         id: 'telda',
         name: 'تيلدا (Telda)',
-        number: '01064806213',
-        accountName: '@kenostore',
-        link: 'https://telda.me/pay/kenostore',
+        number: '01064870491',
+        accountName: '@mostafakhamis81',
+        link: 'https://telda.me/mostafakhamis81',
         description: 'تحويل فوري وسريع عبر تطبيق تيلدا، متاح للتحويل المباشر.',
         icon: 'smartphone',
         enabled: true
@@ -109,7 +109,7 @@
         id: 'orange-cash',
         name: 'أورانج كاش',
         number: '012xxxxxxxx',
-        accountName: 'Keno Store',
+        accountName: 'MOX STORE',
         link: '',
         description: 'تحويل كاش إلى محفظة أورانج كاش.',
         icon: 'wallet-cards',
@@ -119,7 +119,7 @@
         id: 'etisalat-cash',
         name: 'اتصالات كاش',
         number: '011xxxxxxxx',
-        accountName: 'Keno Store',
+        accountName: 'MOX STORE',
         link: '',
         description: 'تحويل كاش إلى محفظة اتصالات كاش.',
         icon: 'wallet-cards',
@@ -129,7 +129,7 @@
         id: 'we-pay',
         name: 'وي باي (WE Pay)',
         number: '015xxxxxxxx',
-        accountName: 'Keno Store',
+        accountName: 'MOX STORE',
         link: '',
         description: 'تحويل كاش إلى محفظة وي باي.',
         icon: 'wallet-cards',
@@ -187,12 +187,12 @@
 
     // Featured Hero Card Themes
     FEATURED_THEMES: [
-      { id: 'red', label: 'أحمر قرمزي (كينو الأصلي)', primary: '#e11d48', accent: '#fde68a', bg: 'linear-gradient(135deg, #181926 0%, #20131d 50%, #0d0f17 100%)' },
-      { id: 'purple', label: 'أرجواني غيمينغ (Gaming Purple)', primary: '#a855f7', accent: '#f5d0fe', bg: 'linear-gradient(135deg, #171324 0%, #25143a 50%, #0d0a14 100%)' },
-      { id: 'blue', label: 'أزرق سايبر (Cyber Blue)', primary: '#3b82f6', accent: '#bfdbfe', bg: 'linear-gradient(135deg, #0c1b2f 0%, #112a45 50%, #07101c 100%)' },
+      { id: 'red', label: 'أحمر قرمزي (موكس الأصلي)', primary: '#e11d48', accent: '#fc4044', bg: 'linear-gradient(135deg, #211d1d 0%, #20131d 50%, #131111 100%)' },
+      { id: 'purple', label: 'أرجواني غيمينغ (Gaming Purple)', primary: '#f64649', accent: '#fdb4b5', bg: 'linear-gradient(135deg, #2c0b0b 0%, #440a0b 50%, #180606 100%)' },
+      { id: 'blue', label: 'أزرق سايبر (Cyber Blue)', primary: '#3b82f6', accent: '#bfdbfe', bg: 'linear-gradient(135deg, #1f1c1c 0%, #2e2828 50%, #131010 100%)' },
       { id: 'emerald', label: 'زمردي نيون (Neon Emerald)', primary: '#10b981', accent: '#a7f3d0', bg: 'linear-gradient(135deg, #0d231a 0%, #133327 50%, #061510 100%)' },
-      { id: 'amber', label: 'ذهبي بريميوم (Sunset Gold)', primary: '#f59e0b', accent: '#fef3c7', bg: 'linear-gradient(135deg, #24180d 0%, #35210e 50%, #140c06 100%)' },
-      { id: 'dark', label: 'أسود فاخر (Obsidian Dark)', primary: '#e2e8f0', accent: '#f8fafc', bg: 'linear-gradient(135deg, #111318 0%, #1a1d24 50%, #0a0b0e 100%)' }
+      { id: 'amber', label: 'ذهبي بريميوم (Sunset Gold)', primary: '#f59e0b', accent: '#fde8e9', bg: 'linear-gradient(135deg, #24180d 0%, #35210e 50%, #140c06 100%)' },
+      { id: 'dark', label: 'أسود فاخر (Obsidian Dark)', primary: '#e2e8f0', accent: '#f8fafc', bg: 'linear-gradient(135deg, #161313 0%, #211d1d 50%, #0d0b0b 100%)' }
     ],
 
     // Admin Role-Based Access Control (RBAC)
@@ -223,7 +223,7 @@
     ORDER_STATUSES: {
       'pending': { id: 'pending', label: 'قيد الانتظار', badgeClass: 'status-pending', color: '#f59e0b', icon: 'clock' },
       'paid': { id: 'paid', label: 'تم التحويل / مدفوع', badgeClass: 'status-paid', color: '#3b82f6', icon: 'wallet-cards' },
-      'processing': { id: 'processing', label: 'جاري التنفيذ', badgeClass: 'status-processing', color: '#8b5cf6', icon: 'zap' },
+      'processing': { id: 'processing', label: 'جاري التنفيذ', badgeClass: 'status-processing', color: '#f5474a', icon: 'zap' },
       'delivered': { id: 'delivered', label: 'تم التسليم بنجاح', badgeClass: 'status-delivered', color: '#10b981', icon: 'badge-check' },
       'cancelled': { id: 'cancelled', label: 'ملغي', badgeClass: 'status-cancelled', color: '#ef4444', icon: 'x' }
     },
@@ -257,5 +257,5 @@
     }
   };
 
-  root.KenoConfig = Config;
+  root.MoxConfig = Config;
 })(typeof window !== 'undefined' ? window : this);

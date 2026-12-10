@@ -1,21 +1,21 @@
 /**
- * Keno Store — Mobile Design Admin Panel
+ * MOX STORE — Mobile Design Admin Panel
  * All settings stored under 'mobileDesign' key and applied via
  * CSS custom properties ONLY inside @media (max-width: 780px).
  */
 (function (root) {
   'use strict';
 
-  const STORAGE_KEY = 'keno_mobile_design_v1';
+  const STORAGE_KEY = 'mox_mobile_design_v1';
 
   const DEFAULTS = {
     layout: 'grid', columns: 3,
     cardScale: 5, gap: 12,
     showDesc: true, showCategory: true, showArtwork: true,
     showPrice: true, showOrderBtn: true,
-    accentColor: '#ffce50', bgColor: '#101114',
-    cardBgColor: '#191b20', inkColor: '#f7f6f2',
-    navBgColor: '#0c0d10', headerBgColor: '#101114',
+    accentColor: '#ff3d41', bgColor: '#131111',
+    cardBgColor: '#1e1b1b', inkColor: '#f7f6f2',
+    navBgColor: '#0f0d0d', headerBgColor: '#131111',
     fontScale: 100, cardRadius: 16, fontFamily: 'cairo',
     showSearch: true, showCategoryFilter: true, animationsEnabled: true,
     showJourneySteps: true, collapseNotes: true, showPlanArt: true,
@@ -23,10 +23,10 @@
   };
 
   const COLOR_PRESETS = {
-    dark:     { accentColor:'#ffce50', bgColor:'#101114', cardBgColor:'#191b20', inkColor:'#f7f6f2', navBgColor:'#0c0d10', headerBgColor:'#101114' },
-    midnight: { accentColor:'#c8b8ff', bgColor:'#08090b', cardBgColor:'#111318', inkColor:'#eeedf8', navBgColor:'#06070a', headerBgColor:'#08090b' },
-    light:    { accentColor:'#2563eb', bgColor:'#f4f4f6', cardBgColor:'#ffffff', inkColor:'#111827', navBgColor:'#f4f4f6', headerBgColor:'#ffffff' },
-    vibrant:  { accentColor:'#f9e040', bgColor:'#0e0a1a', cardBgColor:'#161126', inkColor:'#faf8ff', navBgColor:'#08050f', headerBgColor:'#0e0a1a' },
+    dark:     { accentColor:'#ff3d41', bgColor:'#131111', cardBgColor:'#1e1b1b', inkColor:'#f7f6f2', navBgColor:'#0f0d0d', headerBgColor:'#131111' },
+    midnight: { accentColor:'#fde8e9', bgColor:'#0a0909', cardBgColor:'#161313', inkColor:'#f8b9bb', navBgColor:'#080808', headerBgColor:'#0a0909' },
+    light:    { accentColor:'#2563eb', bgColor:'#f4f4f6', cardBgColor:'#ffffff', inkColor:'#1e1a1a', navBgColor:'#f4f4f6', headerBgColor:'#ffffff' },
+    vibrant:  { accentColor:'#f94043', bgColor:'#1f0505', cardBgColor:'#2e0909', inkColor:'#fde8e9', navBgColor:'#120203', headerBgColor:'#1f0505' },
     forest:   { accentColor:'#34d399', bgColor:'#0a1a0e', cardBgColor:'#112016', inkColor:'#ecfdf5', navBgColor:'#07120a', headerBgColor:'#0a1a0e' },
   };
 
@@ -39,13 +39,13 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (_) {}
   }
   async function saveToFirestore(s) {
-    if (!root.KenoFirebase) return false;
-    try { return await root.KenoFirebase.saveDesignSettings(s, 'mobile') === true; }
+    if (!root.MoxFirebase) return false;
+    try { return await root.MoxFirebase.saveDesignSettings(s, 'mobile') === true; }
     catch (_) { return false; }
   }
   async function loadFromFirestore() {
-    if (!root.KenoFirebase) return null;
-    try { return await root.KenoFirebase.loadDesignSettings('mobile'); }
+    if (!root.MoxFirebase) return null;
+    try { return await root.MoxFirebase.loadDesignSettings('mobile'); }
     catch (_) { return null; }
   }
 
@@ -100,8 +100,8 @@
     document.querySelectorAll('.md-layout-card').forEach(function(el){
       var a = el.dataset.mdLayout === s.layout;
       el.classList.toggle('md-layout-active', a);
-      el.style.border = a ? '2px solid var(--accent,#ffce50)' : '2px solid var(--line,#ffffff20)';
-      el.style.background = a ? 'rgba(255,206,80,0.08)' : 'transparent';
+      el.style.border = a ? '2px solid var(--accent,#ff3d41)' : '2px solid var(--line,#ffffff20)';
+      el.style.background = a ? 'rgba(255, 61, 65,0.08)' : 'transparent';
       var r = el.querySelector('input[type=radio]'); if(r) r.checked = a;
     });
     var cs = $('mdColsSection');
@@ -109,9 +109,9 @@
     document.querySelectorAll('.md-cols-btn').forEach(function(btn){
       var a = parseInt(btn.dataset.mdCols, 10) === s.columns;
       btn.classList.toggle('md-cols-active', a);
-      btn.style.border = a ? '2px solid var(--accent,#ffce50)' : '2px solid var(--line,#ffffff20)';
-      btn.style.background = a ? 'rgba(255,206,80,0.12)' : 'transparent';
-      btn.style.color = a ? 'var(--accent,#ffce50)' : 'var(--ink,#f7f6f2)';
+      btn.style.border = a ? '2px solid var(--accent,#ff3d41)' : '2px solid var(--line,#ffffff20)';
+      btn.style.background = a ? 'rgba(255, 61, 65,0.12)' : 'transparent';
+      btn.style.color = a ? 'var(--accent,#ff3d41)' : 'var(--ink,#f7f6f2)';
     });
     if($('mdCardScale')) $('mdCardScale').value = s.cardScale;
     if($('mdScaleLabel')) $('mdScaleLabel').textContent = scaleLabel(s.cardScale);
@@ -133,8 +133,8 @@
     document.querySelectorAll('.md-font-card').forEach(function(el){
       var a = el.dataset.mdFont === s.fontFamily;
       el.classList.toggle('md-font-active', a);
-      el.style.border = a ? '2px solid var(--accent,#ffce50)' : '2px solid var(--line,#ffffff20)';
-      el.style.background = a ? 'rgba(255,206,80,0.08)' : 'transparent';
+      el.style.border = a ? '2px solid var(--accent,#ff3d41)' : '2px solid var(--line,#ffffff20)';
+      el.style.background = a ? 'rgba(255, 61, 65,0.08)' : 'transparent';
       var r = el.querySelector('input[type=radio]'); if(r) r.checked = a;
     });
   }
@@ -199,7 +199,7 @@
         var w = 420, h = 820;
         var left = Math.max(0, (screen.width - w) / 2);
         var top  = Math.max(0, (screen.height - h) / 2);
-        window.open(url, 'keno_mobile_preview',
+        window.open(url, 'mox_mobile_preview',
           'width=' + w + ',height=' + h +
           ',left=' + left + ',top=' + top +
           ',scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no'
@@ -236,7 +236,7 @@
     if(document.getElementById('kd-mobile-design-style')) return;
     var s = document.createElement('style');
     s.id = 'kd-mobile-design-style';
-    s.textContent = '@media (max-width: 780px) {\n  :root { --accent: var(--kd-m-accent, #ffce50); --bg: var(--kd-m-bg, #101114); --paper: var(--kd-m-card-bg, #191b20); --ink: var(--kd-m-ink, #f7f6f2); }\n  body { background: var(--kd-m-bg, #101114); }\n  .site-header, header { background: var(--kd-m-header-bg, #101114) !important; }\n  .mobile-bottom-nav { background: var(--kd-m-nav-bg, #0c0d10) !important; }\n  .service-grid { grid-template-columns: repeat(var(--kd-m-cols, 3), minmax(0, 1fr)) !important; gap: var(--kd-m-gap, 12px) !important; }\n  body.kd-m-vertical .service-grid { grid-template-columns: 1fr !important; }\n  .service-card { border-radius: var(--kd-m-radius, 16px) !important; background: var(--kd-m-card-bg, #191b20) !important; }\n  body { font-size: calc(1rem * var(--kd-m-font-scale, 1)) !important; }\n  body.kd-m-hide-desc .card-description { display: none !important; }\n  body.kd-m-hide-cat .card-category-tag, body.kd-m-hide-cat .plans-count-tag { display: none !important; }\n  body.kd-m-hide-artwork .mobile-service-art { display: none !important; }\n  body.kd-m-hide-price .card-price { display: none !important; }\n  body.kd-m-hide-order-btn .service-card .button { display: none !important; }\n  body.kd-m-no-search #discoverySearch { display: none !important; }\n  body.kd-m-no-cat-filter #mobileCategoryFilter { display: none !important; }\n  body.kd-m-no-animations * { transition: none !important; animation: none !important; }\n  body.kd-m-hide-journey .service-journey-steps { display: none !important; }\n  body.kd-m-hide-plan-art .plan-art { display: none !important; }\n}\nbody.kd-preview-mobile .service-grid { grid-template-columns: repeat(var(--kd-m-cols, 3), minmax(0, 1fr)) !important; max-width: 390px !important; margin: 0 auto !important; }\n';
+    s.textContent = '@media (max-width: 780px) {\n  :root { --accent: var(--kd-m-accent, #ff3d41); --bg: var(--kd-m-bg, #131111); --paper: var(--kd-m-card-bg, #1e1b1b); --ink: var(--kd-m-ink, #f7f6f2); }\n  body { background: var(--kd-m-bg, #131111); }\n  .site-header, header { background: var(--kd-m-header-bg, #131111) !important; }\n  .mobile-bottom-nav { background: var(--kd-m-nav-bg, #0f0d0d) !important; }\n  .service-grid { grid-template-columns: repeat(var(--kd-m-cols, 3), minmax(0, 1fr)) !important; gap: var(--kd-m-gap, 12px) !important; }\n  body.kd-m-vertical .service-grid { grid-template-columns: 1fr !important; }\n  .service-card { border-radius: var(--kd-m-radius, 16px) !important; background: var(--kd-m-card-bg, #1e1b1b) !important; }\n  body { font-size: calc(1rem * var(--kd-m-font-scale, 1)) !important; }\n  body.kd-m-hide-desc .card-description { display: none !important; }\n  body.kd-m-hide-cat .card-category-tag, body.kd-m-hide-cat .plans-count-tag { display: none !important; }\n  body.kd-m-hide-artwork .mobile-service-art { display: none !important; }\n  body.kd-m-hide-price .card-price { display: none !important; }\n  body.kd-m-hide-order-btn .service-card .button { display: none !important; }\n  body.kd-m-no-search #discoverySearch { display: none !important; }\n  body.kd-m-no-cat-filter #mobileCategoryFilter { display: none !important; }\n  body.kd-m-no-animations * { transition: none !important; animation: none !important; }\n  body.kd-m-hide-journey .service-journey-steps { display: none !important; }\n  body.kd-m-hide-plan-art .plan-art { display: none !important; }\n}\nbody.kd-preview-mobile .service-grid { grid-template-columns: repeat(var(--kd-m-cols, 3), minmax(0, 1fr)) !important; max-width: 390px !important; margin: 0 auto !important; }\n';
     document.head.appendChild(s);
   }
 
@@ -253,7 +253,7 @@
     if(root.Icons && root.Icons.hydrate) root.Icons.hydrate();
   };
 
-  root.KenoMobileDesign = { init: init, applySettings: applySettings, current: function(){ return Object.assign({}, current); } };
+  root.MoxMobileDesign = { init: init, applySettings: applySettings, current: function(){ return Object.assign({}, current); } };
 
   if(document.readyState === 'loading'){
     document.addEventListener('DOMContentLoaded', init);

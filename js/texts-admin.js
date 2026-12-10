@@ -1,5 +1,5 @@
 /* ================================================================
-   Keno Store — Texts & Copywriting Admin Panel (js/texts-admin.js)
+   MOX STORE — Texts & Copywriting Admin Panel (js/texts-admin.js)
    لوحة تحكم احترافية وسهلة لإدارة وتعديل كل نصوص وكلمات الموقع
    ================================================================ */
 
@@ -21,7 +21,7 @@
     'copy-9-0': { label: 'نص زر «تواصل سريع»', loc: 'شريط التنقل العلوي' },
     'copy-11-0': { label: 'رابط القائمة: كل الخدمات', loc: 'القائمة الرئيسية' },
     'copy-12-0': { label: 'رابط القائمة: الأقسام', loc: 'القائمة الرئيسية' },
-    'copy-13-0': { label: 'رابط القائمة: مختارات كينو', loc: 'القائمة الرئيسية' },
+    'copy-13-0': { label: 'رابط القائمة: مختارات موكس', loc: 'القائمة الرئيسية' },
     'copy-14-0': { label: 'رابط القائمة: طرق الدفع', loc: 'القائمة الرئيسية' },
     'copy-15-0': { label: 'رابط القائمة: إزاي تطلب؟', loc: 'القائمة الرئيسية' },
     'copy-16-0': { label: 'رابط القائمة: الأسئلة الشائعة', loc: 'القائمة الرئيسية' },
@@ -39,7 +39,7 @@
     'copy-27-0': { label: 'نص كلمات البحث المقترحة', loc: 'أزرار البحث السريع' },
     'copy-31-0': { label: 'شارة ميزة الهيرو: دفع محلي', loc: 'أسفل واجهة الهيرو' },
     'copy-32-0': { label: 'شارة ميزة الهيرو: متابعة واتساب', loc: 'أسفل واجهة الهيرو' },
-    'copy-33-0': { label: 'شارة العرض البارز: KENO SELECT', loc: 'كارت الهيرو البارز' },
+    'copy-33-0': { label: 'شارة العرض البارز: MOX SELECT', loc: 'كارت الهيرو البارز' },
     'copy-34-0': { label: 'عنوان كارت الهيرو الترويجي', loc: 'كارت الهيرو البارز' },
     'copy-35-0': { label: 'بادج كارت الهيرو (الأكثر طلباً)', loc: 'كارت الهيرو البارز' },
     'copy-37-0': { label: 'عنوان العرض الإنجليزي (سطر 1)', loc: 'كارت الهيرو البارز' },
@@ -50,8 +50,8 @@
     // Collections & Picks
     'copy-49-0': { label: 'شارة قسم الأقسام السريعة (Eyebrow)', loc: 'قسم التصنيفات' },
     'copy-50-0': { label: 'عنوان قسم تصفح الأقسام', loc: 'قسم التصنيفات • H2' },
-    'copy-52-0': { label: 'شارة قسم مختارات كينو (Eyebrow)', loc: 'قسم مختارات كينو' },
-    'copy-53-0': { label: 'عنوان قسم مختارات كينو', loc: 'قسم مختارات كينو • H2' },
+    'copy-52-0': { label: 'شارة قسم مختارات موكس (Eyebrow)', loc: 'قسم مختارات موكس' },
+    'copy-53-0': { label: 'عنوان قسم مختارات موكس', loc: 'قسم مختارات موكس • H2' },
 
     // Trust & Guarantees
     'copy-56-0': { label: 'عنوان قسم شارات الضمان والأمان', loc: 'قسم الضمان' },
@@ -336,7 +336,7 @@
     const list = $('adminTextsCardsList');
     if (!list) return;
 
-    const copyItems = (typeof root.KenoContent?.getCopyItems === 'function') ? root.KenoContent.getCopyItems() : [];
+    const copyItems = (typeof root.MoxContent?.getCopyItems === 'function') ? root.MoxContent.getCopyItems() : [];
     const settings = getDraftSettings();
     const content = settings.content || {};
 
@@ -345,13 +345,13 @@
 
     // 1. Basic Store Settings core texts
     const basicFields = [
-      { key: 'setting_storeName', prop: 'storeName', label: 'اسم المتجر الرسمي', loc: 'شريط التنقل والفوتر وعنوان الصفحة', section: 'basic', val: settings.storeName || 'Keno Store', original: 'Keno Store' },
+      { key: 'setting_storeName', prop: 'storeName', label: 'اسم المتجر الرسمي', loc: 'شريط التنقل والفوتر وعنوان الصفحة', section: 'basic', val: settings.storeName || 'MOX STORE', original: 'MOX STORE' },
       { key: 'setting_tagline', prop: 'tagline', label: 'الجملة التعريفية للمتجر (Tagline)', loc: 'الترويسة ومحركات البحث SEO', section: 'basic', val: settings.tagline || 'متجرك الأول لشحن الألعاب والاشتراكات الرقمية', original: 'متجرك الأول لشحن الألعاب والاشتراكات الرقمية' },
-      { key: 'setting_announcement', prop: 'announcement', label: 'نص الشريط الإعلاني الترويجي المتحرك', loc: 'أعلى شريط في المتجر (Announcement Bar)', section: 'basic', val: settings.announcement || 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: KENO10', original: 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: KENO10' },
+      { key: 'setting_announcement', prop: 'announcement', label: 'نص الشريط الإعلاني الترويجي المتحرك', loc: 'أعلى شريط في المتجر (Announcement Bar)', section: 'basic', val: settings.announcement || 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: MOX10', original: 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: MOX10' },
       { key: 'setting_workingHours', prop: 'workingHours', label: 'مواعيد العمل والدعم الفني', loc: 'الشريط الإعلاني والفوتر', section: 'basic', val: settings.workingHours || 'متاحون يوميًا من 10 ص حتى 2 ص', original: 'متاحون يوميًا من 10 ص حتى 2 ص' },
-      { key: 'setting_whatsapp', prop: 'whatsapp', label: 'رقم واتساب المعتمد للطلبات والدعم', loc: 'إرسال الفواتير وأزرار التواصل', section: 'basic', val: settings.whatsapp || '01064806213', original: '01064806213' },
-      { key: 'setting_paymentPhone', prop: 'paymentPhone', label: 'رقم محفظة فودافون كاش لتحويل الأموال', loc: 'قسم الدفع ونافذة إتمام الطلب', section: 'basic', val: settings.paymentPhone || '01064806213', original: '01064806213' },
-      { key: 'setting_instapay', prop: 'instapay', label: 'عنوان / حساب إنستاباي InstaPay', loc: 'طرق الدفع ونافذة الطلب', section: 'basic', val: settings.instapay || 'keno@instapay', original: 'keno@instapay' }
+      { key: 'setting_whatsapp', prop: 'whatsapp', label: 'رقم واتساب المعتمد للطلبات والدعم', loc: 'إرسال الفواتير وأزرار التواصل', section: 'basic', val: settings.whatsapp || '01553881311', original: '01553881311' },
+      { key: 'setting_paymentPhone', prop: 'paymentPhone', label: 'رقم محفظة فودافون كاش لتحويل الأموال', loc: 'قسم الدفع ونافذة إتمام الطلب', section: 'basic', val: settings.paymentPhone || '01064870491', original: '01064870491' },
+      { key: 'setting_instapay', prop: 'instapay', label: 'عنوان / حساب إنستاباي InstaPay', loc: 'طرق الدفع ونافذة الطلب', section: 'basic', val: settings.instapay || 'mostafakhamis80@instapay', original: 'mostafakhamis80@instapay' }
     ];
 
     basicFields.forEach(bf => {
@@ -520,7 +520,7 @@
   function bindCardInputs() {
     const inputs = document.querySelectorAll('.text-field-input');
     const resetBtns = document.querySelectorAll('[data-reset-single]');
-    const copyItems = (typeof root.KenoContent?.getCopyItems === 'function') ? root.KenoContent.getCopyItems() : [];
+    const copyItems = (typeof root.MoxContent?.getCopyItems === 'function') ? root.MoxContent.getCopyItems() : [];
     const copyMap = new Map(copyItems.map(i => [i.key, i]));
 
     inputs.forEach(input => {
@@ -586,13 +586,13 @@
         if (isBasic) {
           const prop = input.dataset.basicProp;
           const defaultBasic = {
-            storeName: 'Keno Store',
+            storeName: 'MOX STORE',
             tagline: 'متجرك الأول لشحن الألعاب والاشتراكات الرقمية',
-            announcement: 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: KENO10',
+            announcement: 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: MOX10',
             workingHours: 'متاحون يوميًا من 10 ص حتى 2 ص',
-            whatsapp: '01064806213',
-            paymentPhone: '01064806213',
-            instapay: 'keno@instapay'
+            whatsapp: '01553881311',
+            paymentPhone: '01064870491',
+            instapay: 'mostafakhamis80@instapay'
           };
           input.value = defaultBasic[prop] || '';
           input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -654,7 +654,7 @@
    */
   function resetAllTexts() {
     try {
-      const copyItems = (typeof root.KenoContent?.getCopyItems === 'function') ? root.KenoContent.getCopyItems() : [];
+      const copyItems = (typeof root.MoxContent?.getCopyItems === 'function') ? root.MoxContent.getCopyItems() : [];
       const draft = (typeof root.getAdminDraft === 'function') ? root.getAdminDraft() : null;
       if (draft && draft.settings) {
         draft.settings.content = {};

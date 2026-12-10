@@ -1,5 +1,5 @@
 /**
- * Keno Store — Professional Image Processing & Optimization System
+ * MOX STORE — Professional Image Processing & Optimization System
  * Solves Base64 bloat via client-side canvas compression, enforces strict type/size guards,
  * and provides broken image fallback handlers.
  */
@@ -18,7 +18,7 @@
   const TARGET_HEIGHT = 320;
   const COMPRESSION_QUALITY = 0.82;
 
-  const KenoImage = {
+  const MoxImage = {
     /**
      * Validates an uploaded file for image safety.
      * @param {File} file
@@ -237,5 +237,5 @@
     }
   };
 
-  root.KenoImage = KenoImage;
+  root.MoxImage = MoxImage;
 })(typeof window !== 'undefined' ? window : this);

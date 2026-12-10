@@ -1,5 +1,5 @@
-# Keno Store robots.txt
+# MOX STORE robots.txt
 User-agent: *
 Allow: /
 
-Sitemap: https://keno-store.vercel.app/sitemap.xml
+Sitemap: https://mox-store.vercel.app/sitemap.xml

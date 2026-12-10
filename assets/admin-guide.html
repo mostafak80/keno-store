@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>دليل تشغيل وإدارة منصة Keno Store المطورة 2026</title>
+  <title>دليل تشغيل وإدارة منصة MOX STORE المطورة 2026</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body class="guide-page">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
-        <img src="./logo.png" width="525" height="147" alt="Keno Store">
+        <img src="./logo.png" width="525" height="147" alt="MOX STORE">
       </a>
       <a class="button button-red small" href="../index.html#admin">فتح لوحة الإدارة</a>
     </div>
@@ -19,8 +19,8 @@
 
   <main class="container guide-content">
     <span class="eyebrow">دليل صاحب المتجر والمديرين / الإصدار التجاري المطور 2026</span>
-    <h1>منصة التجارة الإلكترونية الرقمية المتكاملة لمتجر كينو ستور</h1>
-    <p class="guide-lead">تحويل كامل لمتجر كينو إلى منصة تجارة إلكترونية سحابية واحترافية: إدارة الطلبات لحظيًا، مصادقة Google Sign-In المعتمدة، نظام الصلاحيات (RBAC)، فحص إيصالات التحويل البنكي، التحكم في طرق الدفع والشبكات الاجتماعية، وبصفر تكلفة شهرية دائمًا.</p>
+    <h1>منصة التجارة الإلكترونية الرقمية المتكاملة لمتجر موكس ستور</h1>
+    <p class="guide-lead">تحويل كامل لمتجر موكس إلى منصة تجارة إلكترونية سحابية واحترافية: إدارة الطلبات لحظيًا، مصادقة Google Sign-In المعتمدة، نظام الصلاحيات (RBAC)، فحص إيصالات التحويل البنكي، التحكم في طرق الدفع والشبكات الاجتماعية، وبصفر تكلفة شهرية دائمًا.</p>
 
     <!-- Section 1: Authentication & Roles -->
     <section class="panel">
@@ -38,7 +38,7 @@
     <!-- Section 2: Real-time Order Management -->
     <section class="panel">
       <h2>2. نظام إدارة ومتابعة الطلبات والإيصالات (Orders & Receipts Hub)</h2>
-      <p>كل عملية شراء من العميل يتم تسجيلها فورًا وإصدار معرّف فريد لها (مثال: <code>#KENO-9142</code>):</p>
+      <p>كل عملية شراء من العميل يتم تسجيلها فورًا وإصدار معرّف فريد لها (مثال: <code>#MOX-9142</code>):</p>
       <ul>
         <li><b>لوحة الإحصائيات (KPIs):</b> عرض فوري لإجمالي الطلبات، الطلبات قيد الانتظار، الطلبات المسلمة، إجمالي حجم المبيعات بالجنيه المصري، واسم الخدمة الأكثر طلبًا.</li>
         <li><b>دورة حياة وحالات الطلب (Order Statuses):</b>
@@ -71,7 +71,7 @@
       <h2>4. خطوات تفعيل سحابة Firebase المجانية (Spark Plan — 100% Free)</h2>
       <ol>
         <li>افتح موقع <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console</a> وسجل دخول بحساب Google الخاص بك.</li>
-        <li>اضغط <b>Create a project</b> وسمّ المشروع باسم متجرك (مثال: <code>keno-store</code>).</li>
+        <li>اضغط <b>Create a project</b> وسمّ المشروع باسم متجرك (مثال: <code>mox-store</code>).</li>
         <li>من القائمة الجانبية: اذهب إلى <b>Build &rarr; Authentication</b> واضغط <b>Get Started</b> ثم فعّل طريقة <b>Google</b>.</li>
         <li>من القائمة الجانبية: اذهب إلى <b>Build &rarr; Firestore Database</b> واضغط <b>Create Database</b>. انسخ محتويات ملف <code>firestore.rules</code> المرفق في المشروع والصقها في تبويب <b>Rules</b> ثم اضغط <b>Publish</b>.</li>
         <li>من إعدادات المشروع (Project Settings ⚙️) &rarr; أضف تطبيق Web (الأيقونة <code>&lt;/&gt;</code>) وانسخ بيانات <code>firebaseConfig</code>.</li>

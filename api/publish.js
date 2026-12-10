@@ -7,7 +7,7 @@ import { verifyFirebaseToken } from '../server/firebase-token.mjs';
 const require = createRequire(import.meta.url);
 const parserModule = require('../js/catalog-parser.js');
 Object.assign(parserModule, require('../js/config.js'), require('../js/image.js'));
-const parser = parserModule.KenoCatalogParser;
+const parser = parserModule.MoxCatalogParser;
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -38,7 +38,7 @@ export default async function handler(req, res) {
         return res.status(409).json({error:'تغيّر الكتالوج منذ فتح المسودة. حمّل أحدث نسخة قبل النشر.'});
       }
     } else if (current.status !== 404) return res.status(502).json({error:'تعذر قراءة الكتالوج من GitHub.'});
-    const body = {message: typeof commitMessage === 'string' ? commitMessage.slice(0,200) : 'Update Keno Store catalog',content:Buffer.from(source).toString('base64'),branch};
+    const body = {message: typeof commitMessage === 'string' ? commitMessage.slice(0,200) : 'Update MOX STORE catalog',content:Buffer.from(source).toString('base64'),branch};
     if (sha) body.sha = sha;
     const result = await fetch(endpoint, {method:'PUT',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
     if (!result.ok) return res.status(result.status === 409 ? 409 : 502).json({error:result.status === 409 ? 'حدث تعديل متزامن؛ أعد تحميل أحدث نسخة.' : 'لم يؤكد GitHub حفظ التعديلات.'});

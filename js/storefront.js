@@ -1,4 +1,4 @@
-/** Keno storefront composition and motion. No pricing, payment or admin state is stored here.
+/** MOX STOREfront composition and motion. No pricing, payment or admin state is stored here.
  * render() always receives the active validated catalog, including admin preview/live updates.
  * Exported selectors are pure and can be tested with node --test tests/storefront.test.cjs.
  */
@@ -76,7 +76,7 @@
     const plan = lowestPlan(service);
     const {esc,money} = presentation;
     lastSuggestion = service.id;
-    const image = service.mobileImage || service.image || root.KenoServiceArt?.mobile(service.id);
+    const image = service.mobileImage || service.image || root.MoxServiceArt?.mobile(service.id);
     $('discoverySuggestion').innerHTML = `<article class="discovery-result">
       ${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : ''}
       <div class="discovery-result-copy"><strong dir="auto">${esc(service.name)}</strong><p>${esc(plan.label)}</p><span class="discovery-result-price">${money(plan.price)} جنيه</span></div>
@@ -121,11 +121,11 @@
     if ($('picks')) $('picks').hidden = picks.length === 0;
     if ($('picksGrid')) $('picksGrid').innerHTML = picks.map(({service: s, plan: p}) => {
       const category = data.categories.find(c => c.id === s.category);
-      const imgSrc = s.image || root.KenoServiceArt?.desktop(s.id) || '';
+      const imgSrc = s.image || root.MoxServiceArt?.desktop(s.id) || '';
       const image = imgSrc ? `<img src="${esc(imgSrc)}" alt="" loading="lazy" decoding="async">` : '';
       return `<button type="button" class="pick-card" data-open-service="${esc(s.id)}" data-plan="${esc(p.id)}" aria-label="${esc(`${s.name}، ${p.label}، ${money(p.price)} جنيه`)}">
         <span class="pick-art">${image || `<strong dir="auto">${esc(s.mark || s.name)}</strong>${icon(s.icon)}`}</span>
-        <span class="pick-content"><small>${esc(category?.name || '')}</small><b>${esc(s.name)}</b><span class="pick-plan">${esc(p.label)}</span>
+        <span class="pick-content"><small>${esc(category?.name || '')}</small><b>${(window.MoxServiceNameHtml||esc)(s.name)}</b><span class="pick-plan">${esc(p.label)}</span>
         <span class="pick-bottom"><span class="pick-price"><bdi>${money(p.price)}</bdi> <small>جنيه</small></span><span class="pick-arrow" aria-hidden="true">${icon('arrow-left')}</span></span></span>
       </button>`;
     }).join('');
@@ -142,15 +142,15 @@
     if ($('payments')) $('payments').hidden = methods.length === 0;
     if ($('paymentShowcaseGrid')) $('paymentShowcaseGrid').innerHTML = methods.map(m => `
       <article class="payment-tile"><span class="payment-symbol">${icon(m.icon || 'wallet-cards')}</span>
-        <h3>${esc(m.name.replace(/\s*\(.*?\)/g,''))}</h3><bdi>${esc(m.number || m.accountName || '')}</bdi>
-        ${m.accountName ? `<small>${esc(m.accountName)}</small>` : ''}
+        <h3>${esc(m.name.replace(/\s*\(.*?\)/g,''))}</h3><bdi dir="ltr">${esc(m.number || m.accountName || '')}</bdi>
+        ${m.accountName ? `<small dir="auto">${esc(m.accountName)}</small>` : ''}
         ${m.number ? `<button type="button" data-copy-method="${esc(m.id)}" aria-label="${esc('نسخ بيانات ' + m.name)}">${icon('copy')} نسخ البيانات</button>` : ''}
       </article>`).join('');
     // FAQ follows enabled payment methods, including later admin changes.
     const faqPhone = $('faqPayment');
     if (faqPhone) {
       const paragraph = faqPhone.closest('p');
-      const lead = document.createTextNode(methods.length ? `طرق الدفع المتاحة: ${methods.map(m => m.name).join('، ')}. بيانات التحويل موضحة في قسم طرق الدفع وعند اختيار العرض. أكّد السعر والإتاحة على واتساب قبل التحويل.` : 'تواصل مع كينو لتأكيد وسيلة الدفع المتاحة قبل التحويل.');
+      const lead = document.createTextNode(methods.length ? `طرق الدفع المتاحة: ${methods.map(m => m.name).join('، ')}. بيانات التحويل موضحة في قسم طرق الدفع وعند اختيار العرض. أكّد السعر والإتاحة على واتساب قبل التحويل.` : 'تواصل مع موكس لتأكيد وسيلة الدفع المتاحة قبل التحويل.');
       const anchor = document.createElement('bdi'); anchor.id = 'faqPayment'; anchor.hidden = true;
       paragraph.replaceChildren(lead, anchor);
     }
@@ -214,7 +214,7 @@
       if (button && data) {
         const method = data.paymentMethods.find(m => m.enabled && m.id === button.dataset.copyMethod);
         if (!method?.number) return;
-        const success = await root.KenoOrder?.copyToClipboard(method.number);
+        const success = await root.MoxOrder?.copyToClipboard(method.number);
         const status = $('paymentCopyStatus');
         if (status) status.textContent = success ? `تم نسخ بيانات ${method.name}. تأكد من اسم المستلم قبل التحويل.` : `تعذّر النسخ التلقائي. انسخ البيانات يدويًا: ${method.number}`;
         button.focus({ preventScroll: true });
@@ -224,5 +224,5 @@
     document.addEventListener('visibilitychange', () => document.body.classList.toggle('motion-background', document.hidden));
     refresh();
   });
-  root.KenoStorefront = { ...api, render, refresh, scrollToServices };
+  root.MoxStorefront = { ...api, render, refresh, scrollToServices };
 })(typeof window !== 'undefined' ? window : globalThis);

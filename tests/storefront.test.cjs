@@ -11,23 +11,23 @@ vm.createContext(context);
 for (const file of ['js/config.js','js/catalog-parser.js','js/search.js','js/order.js','assets/catalog.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
 }
-const raw = context.window.KENO_CATALOG;
-const catalog = context.window.KenoCatalogParser.validate(raw);
+const raw = context.window.MOX_CATALOG;
+const catalog = context.window.MoxCatalogParser.validate(raw);
 const clone = v => JSON.parse(JSON.stringify(v));
 test('bilingual service names migrate saved defaults while preserving owner edits', () => {
   for (const service of catalog.services) assert.match(service.name, /[\u0600-\u06ff].* — [A-Za-z]/);
   const saved = clone(catalog), netflix = saved.services.find(s => s.id === 'netflix');
   netflix.name = 'نتفليكس — أفلام ومسلسلات';
-  assert.equal(context.window.KenoCatalogParser.validate(saved).services.find(s => s.id === 'netflix').name, 'نتفليكس — Netflix');
+  assert.equal(context.window.MoxCatalogParser.validate(saved).services.find(s => s.id === 'netflix').name, 'نتفليكس — Netflix');
   netflix.name = 'عرض نتفليكس الخاص — Netflix Family';
-  assert.equal(context.window.KenoCatalogParser.validate(saved).services.find(s => s.id === 'netflix').name, netflix.name);
+  assert.equal(context.window.MoxCatalogParser.validate(saved).services.find(s => s.id === 'netflix').name, netflix.name);
 });
 test('saved public copy uses offer terminology without changing payment identities or prices', () => {
   const saved=clone(catalog);
   saved.settings.content={'review-edit-plan-0':'تعديل الباقة','plans-label':'كل الباقات'};
   saved.services[0].plans[0].label='باقة 60 شدة';
   saved.paymentMethods[0].accountName='باقة';
-  const updated=context.window.KenoCatalogParser.validate(saved);
+  const updated=context.window.MoxCatalogParser.validate(saved);
   assert.equal(updated.settings.content['review-edit-plan-0'],'تعديل العرض');
   assert.equal(updated.settings.content['plans-label'],'كل العروض');
   assert.equal(updated.services[0].plans[0].label,'عرض 60 شدة');
@@ -53,7 +53,7 @@ test('picks use distinct available services and actual cheapest available plans'
   const picks = ui.selectPicks(catalog);
   assert.equal(picks.length, 4);
   assert.equal(new Set(picks.map(p => p.service.id)).size, 4);
-  assert.ok(picks.some(p => p.service.category === 'ai'));
+  assert.ok(picks.some(p => p.service.category === 'entertainment'));
   for (const {service, plan} of picks) {
     assert.equal(plan.price, Math.min(...service.plans.filter(p => p.available).map(p => p.price)));
     assert.ok(service.visible && plan.available);
@@ -91,37 +91,37 @@ test('collection counts respect visibility and custom categories', () => {
   assert.deepEqual(ui.collections(source), [{id:'new',name:'جديد',count:1}]);
 });
 test('Arabic and English search remain functional', () => {
-  const search = context.window.KenoSearch;
+  const search = context.window.MoxSearch;
   assert.ok(search.filter(catalog, {query:'ببجي'}).some(s => s.id === 'pubg'));
-  assert.ok(search.filter(catalog, {query:'ChatGPT'}).some(s => s.category === 'ai'));
+  assert.ok(search.filter(catalog, {query:'Fortnite'}).some(s => s.id === 'fortnite'));
 });
 test('WhatsApp order keeps service, current plan price and each selected payment method', () => {
   const service = catalog.services.find(s => s.id === 'pubg');
   const plan = service.plans[0];
   for (const method of catalog.paymentMethods) {
-    const text = context.window.KenoOrder.buildOrderText(catalog, service, plan, {paymentMethod:method,orderCode:'KENO-TEST',customerAccount:'123456789'});
+    const text = context.window.MoxOrder.buildOrderText(catalog, service, plan, {paymentMethod:method,orderCode:'MOX-TEST',customerAccount:'123456789'});
     assert.ok(text.includes(method.name)); assert.ok(text.includes(method.number));
     assert.ok(text.includes(plan.label)); assert.ok(text.includes(String(plan.price)));
     assert.ok(!text.includes('تم التحويل بالفعل'));
   }
 });
 test('catalog import/export preserves all three payment methods and plan prices', () => {
-  const serialized = context.window.KenoCatalogParser.serialize(catalog);
+  const serialized = context.window.MoxCatalogParser.serialize(catalog);
   const target = {window:{}}; vm.createContext(target); vm.runInContext(serialized,target);
-  assert.equal(target.window.KENO_CATALOG.paymentMethods.length,3);
-  assert.equal(JSON.stringify(target.window.KENO_CATALOG.services.map(s => s.plans.map(p=>p.price))), JSON.stringify(catalog.services.map(s => s.plans.map(p=>p.price))));
+  assert.equal(target.window.MOX_CATALOG.paymentMethods.length,3);
+  assert.equal(JSON.stringify(target.window.MOX_CATALOG.services.map(s => s.plans.map(p=>p.price))), JSON.stringify(catalog.services.map(s => s.plans.map(p=>p.price))));
 });
 
 test('featured card layout survives catalog export and rejects invalid sizing', () => {
   const edited = clone(catalog);
   Object.assign(edited.featuredCard, {enabled:false, size:'compact', widthPercent:75});
-  const serialized = context.window.KenoCatalogParser.serialize(edited);
+  const serialized = context.window.MoxCatalogParser.serialize(edited);
   const target = {window:{}}; vm.createContext(target); vm.runInContext(serialized,target);
-  const card = context.window.KenoCatalogParser.validate(target.window.KENO_CATALOG).featuredCard;
+  const card = context.window.MoxCatalogParser.validate(target.window.MOX_CATALOG).featuredCard;
   assert.equal(card.enabled,false); assert.equal(card.size,'compact'); assert.equal(card.widthPercent,75);
   for (const [input,expected] of [[500,100],[-1,60],[null,100],['90%;color:red',100]]) {
     Object.assign(edited.featuredCard, {size:'invalid',widthPercent:input});
-    const normalized=context.window.KenoCatalogParser.validate(edited).featuredCard;
+    const normalized=context.window.MoxCatalogParser.validate(edited).featuredCard;
     assert.equal(normalized.size,'standard'); assert.equal(normalized.widthPercent,expected);
   }
 });

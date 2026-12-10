@@ -4,15 +4,15 @@ const {chromium}=require('C:/Users/Mostafa/.cache/codex-runtimes/codex-primary-r
 const root=path.resolve(__dirname,'..');
 fs.mkdirSync(path.join(root,'qa'),{recursive:true});
 const mock=`
-KenoFirebase.init=async()=>null;KenoFirebase.loadDesignSettings=async()=>null;
-KenoFirebase.fetchLiveCatalog=()=>new Promise(resolve=>window.__hydrate=resolve);
-KenoFirebase.listReviews=async()=>[];KenoFirebase.listReviewSubmissions=async()=>[];
-KenoFirebase.getCurrentUser=()=>window.__user||null;
-KenoFirebase.checkAdminAuthorization=async()=>({authorized:true,role:'EDITOR'});
-KenoFirebase.onAuthStateChanged=async callback=>{window.__auth=callback;return()=>{}};
-KenoFirebase.getOrders=async()=>window.__orders||[];
-KenoFirebase.createOrder=async order=>{window.__saved=order;return{success:true,cloud:false}};
-KenoFirebase.saveDesignSettings=async()=>false;
+MoxFirebase.init=async()=>null;MoxFirebase.loadDesignSettings=async()=>null;
+MoxFirebase.fetchLiveCatalog=()=>new Promise(resolve=>window.__hydrate=resolve);
+MoxFirebase.listReviews=async()=>[];MoxFirebase.listReviewSubmissions=async()=>[];
+MoxFirebase.getCurrentUser=()=>window.__user||null;
+MoxFirebase.checkAdminAuthorization=async()=>({authorized:true,role:'EDITOR'});
+MoxFirebase.onAuthStateChanged=async callback=>{window.__auth=callback;return()=>{}};
+MoxFirebase.getOrders=async()=>window.__orders||[];
+MoxFirebase.createOrder=async order=>{window.__saved=order;return{success:true,cloud:false}};
+MoxFirebase.saveDesignSettings=async()=>false;
 `;
 (async()=>{
  const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+(req.url.split('?')[0]==='/'?'/index.html':req.url.split('?')[0]));if(!file.startsWith(root+path.sep)){res.writeHead(403);return res.end();}try{let body=fs.readFileSync(file);if(file.endsWith(path.join('js','firebase.js')))body=Buffer.from(body+mock);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.woff':'font/woff','.svg':'image/svg+xml'})[path.extname(file)]||'application/octet-stream');res.end(body);}catch{res.writeHead(404);res.end();}}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));
@@ -20,7 +20,7 @@ KenoFirebase.saveDesignSettings=async()=>false;
  try{
  for(const width of [320,390,1440]) {
  const ctx=await browser.newContext({viewport:{width:390,height:844}}),url='http://127.0.0.1:'+server.address().port;await ctx.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());
- await ctx.addInitScript(()=>localStorage.setItem('keno-theme','light'));
+ await ctx.addInitScript(()=>localStorage.setItem('mox-theme','light'));
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(8000);
  await page.setViewportSize({width,height:1000});await page.goto(url);await page.locator('#serviceGrid .service-card').first().waitFor();
  await page.evaluate(()=>document.documentElement.dataset.theme='light');
@@ -51,7 +51,7 @@ KenoFirebase.saveDesignSettings=async()=>false;
  };
  await scan('home');
  await page.locator('.hero').screenshot({path:path.join(root,'qa/light-home-'+width+'.png')});
- await page.locator('#reviewForm').screenshot({path:path.join(root,'qa/light-review-form-'+width+'.png')});
+ await page.evaluate(()=>{const t=document.getElementById('reviewFormToggle');if(t)t.open=true;});await page.locator('#reviewForm').screenshot({path:path.join(root,'qa/light-review-form-'+width+'.png')});
  const action=page.locator('.hero .button-red').first();await action.hover();await scan('home-hover');
  await action.focus();assert.notEqual(await action.evaluate(e=>getComputedStyle(e).outlineStyle),'none');
  const submit=page.locator('#reviewForm button[type=submit]');await submit.evaluate(e=>e.disabled=true);await page.waitForFunction(()=>getComputedStyle(document.querySelector('#reviewForm button[type=submit]')).color==='rgb(82, 96, 116)');await submit.evaluate(e=>e.disabled=false);
@@ -68,7 +68,7 @@ KenoFirebase.saveDesignSettings=async()=>false;
  await page.locator('[data-admin-tab=adminServices]').click();await page.locator('[data-edit-service=pubg]').click();await scan('service-editor');await page.locator('#tabMediaMobile').click();await scan('service-editor-mobile-image');await page.locator('#tabMediaDesktop').click();await page.locator('#editorDialog').screenshot({path:path.join(root,'qa/light-editor-'+width+'.png')});await page.locator('[data-close-dialog=editorDialog]').first().click();
  for(const dialog of ['planDialog','categoryDialog','paymentDialog','confirmDialog','orderDetailsDialog']){await page.evaluate(id=>document.getElementById(id).showModal(),dialog);await scan(dialog);await page.evaluate(id=>document.getElementById(id).close(),dialog);}
  await page.evaluate(()=>{location.hash='';});await page.locator('#storefront').waitFor({state:'visible'});if(width<780){await page.locator('#mobileMoreBtn').click();await scan('mobile-menu');await page.locator('#mobileThemeAction').click();await page.locator('#mobileMoreDialog').evaluate(e=>e.close());}else await page.locator('#themeToggle').click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');assert(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0,3).every(x=>Number(x)<35)));
- assert.equal(await page.evaluate(()=>localStorage.getItem('keno-theme')),'dark');
+ assert.equal(await page.evaluate(()=>localStorage.getItem('mox-theme')),'dark');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
  assert.deepEqual(errors,[]);console.log('PASS:',width,'light text contrast, checkout, cart, reviews, all admin tabs/editors, hover, disabled and focus; dark theme retained');await ctx.close();
  }

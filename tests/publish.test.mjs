@@ -21,7 +21,7 @@ test('publish enforces baseline, validates JSON and writes safe content',async()
  Object.assign(process.env,{ADMIN_EMAILS:'test@example.test',GITHUB_TOKEN:'test-only',GITHUB_REPO:'test/repo'});
  global.fetch=async(url,options={})=>{
   if(String(url).includes('/robot/'))return new Response(JSON.stringify({test:pem}),{headers:{'cache-control':'max-age=100'}});
-  if(options.method==='PUT'){puts++;const body=JSON.parse(options.body);assert.equal(body.sha,'baseline');assert.ok(Buffer.from(body.content,'base64').toString().startsWith('window.KENO_CATALOG = '));return new Response(JSON.stringify({content:{sha:'new-sha'}}))}
+  if(options.method==='PUT'){puts++;const body=JSON.parse(options.body);assert.equal(body.sha,'baseline');assert.ok(Buffer.from(body.content,'base64').toString().startsWith('window.MOX_CATALOG = '));return new Response(JSON.stringify({content:{sha:'new-sha'}}))}
   return new Response(JSON.stringify({sha:'baseline',content:Buffer.from(source).toString('base64')}));
  };
  try{

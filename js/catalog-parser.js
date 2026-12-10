@@ -1,5 +1,5 @@
 /**
- * Keno Store — Catalog Validation, Parser & Serializer
+ * MOX STORE — Catalog Validation, Parser & Serializer
  * Enforces schema integrity, phone auto-normalization, category management checks,
  * service keywords / aliases, InstaPay settings, promo badges, and strikethrough original prices.
  */
@@ -125,7 +125,7 @@
     return result;
   }
 
-  const KenoCatalogParser = {
+  const MoxCatalogParser = {
     /**
      * Validates and normalizes the entire catalog data object.
      * @param {Object} raw
@@ -133,7 +133,7 @@
      */
     validate(raw, { deferSizeCheck = false } = {}) {
       if (!plainObject(raw) || raw.schemaVersion !== 1 || !plainObject(raw.settings)) {
-        throw new Error('ملف البيانات غير صالح أو لا يتبع بنية متجر كينو.');
+        throw new Error('ملف البيانات غير صالح أو لا يتبع بنية متجر موكس.');
       }
 
       const s = raw.settings;
@@ -252,7 +252,7 @@
         if (!/^[a-zA-Z0-9_-]{1,80}$/.test(key) || Object.keys(settings.content).length >= 300) throw new Error('مفتاح محتوى غير صالح.');
         settings.content[key] = displayString(value, 2000, 'نص الواجهة', true);
       }
-      settings.trustBadges = (s.trustBadges || root.KenoConfig?.TRUST_BADGES || []).slice(0,8).map(b => ({icon: String(b.icon || 'shield').slice(0,40), title:displayString(b.title,100,'عنوان الثقة'), desc:displayString(b.desc,500,'وصف الثقة')}));
+      settings.trustBadges = (s.trustBadges || root.MoxConfig?.TRUST_BADGES || []).slice(0,8).map(b => ({icon: String(b.icon || 'shield').slice(0,40), title:displayString(b.title,100,'عنوان الثقة'), desc:displayString(b.desc,500,'وصف الثقة')}));
       settings.sectionVisibility = {};
       const knownComponents = ['home','collections','picks','trust','catalog','payments','how','testimonials','faq', 'header', 'announcement', 'audioIntro', 'cartButton', 'themeToggle', 'heroSearches', 'heroTags', 'heroFeature', 'stageMiniOffers', 'catalogToolbar', 'categoryTabs', 'discoveryPlay', 'customBanner', 'footer', 'dlgVoice', 'dlgQuote'];
       for (const id of knownComponents) settings.sectionVisibility[id] = s.sectionVisibility?.[id] !== false;
@@ -284,8 +284,8 @@
         throw new Error('يجب أن يحتوي المتجر على قسم واحد على الأقل، وبحد أقصى 30 قسمًا.');
       }
 
-      const iconNames = root.KenoConfig?.ICON_NAMES || new Set();
-      const colorNames = root.KenoConfig?.COLORS || new Set(['red', 'gold', 'blue', 'green', 'orange', 'dark']);
+      const iconNames = root.MoxConfig?.ICON_NAMES || new Set();
+      const colorNames = root.MoxConfig?.COLORS || new Set(['red', 'gold', 'blue', 'green', 'orange', 'dark']);
 
       const categoryIds = new Set();
       const categories = raw.categories.map(c => {
@@ -366,7 +366,7 @@
             note: displayString(plan.note || '', 500, 'ملاحظة العرض', true),
             details: {
               accountType: displayString(plan.details?.accountType || notes.find(n => /الحساب مشترك|ملف مشاهدة داخل حساب مشترك/.test(n))?.slice(0,100) || '', 100, 'نوع الحساب', true),
-              duration: displayString(plan.details?.duration || (/شهر|شهور|سنة|سنوي|أسبوع|يوم/.test(plan.label) ? plan.label.slice(0,100) : ''), 100, 'مدة الباقة', true),
+              duration: displayString(plan.details?.duration || (/شهر|شهور|سنة|سنوي|أسبوع|يوم/.test(plan.label) ? plan.label.slice(0,100) : ''), 100, 'مدة العرض', true),
               devices: displayString(plan.details?.devices || notes.find(n => /جهاز/.test(n))?.slice(0,100) || '', 100, 'الأجهزة', true),
               activation: displayString(plan.details?.activation || '', 300, 'طريقة التفعيل', true),
               delivery: displayString(plan.details?.delivery || '', 150, 'موعد التنفيذ', true),
@@ -387,27 +387,27 @@
           : '';
 
         // Safe Image handling
-        const sourceImage = root.KenoImage
-          ? root.KenoImage.sanitizeUrl(service.image)
+        const sourceImage = root.MoxImage
+          ? root.MoxImage.sanitizeUrl(service.image)
           : (typeof service.image === 'string' ? service.image.trim() : '');
 
-        const sourceMobileImage = root.KenoImage
-          ? root.KenoImage.sanitizeUrl(service.mobileImage)
+        const sourceMobileImage = root.MoxImage
+          ? root.MoxImage.sanitizeUrl(service.mobileImage)
           : (typeof service.mobileImage === 'string' ? service.mobileImage.trim() : '');
 
-        const image = root.KenoServiceArt?.upgrade?.(sourceImage, service.id) ?? sourceImage;
-        const mobileImage = root.KenoServiceArt?.upgrade?.(sourceMobileImage, service.id) ?? sourceMobileImage;
+        const image = root.MoxServiceArt?.upgrade?.(sourceImage, service.id) ?? sourceImage;
+        const mobileImage = root.MoxServiceArt?.upgrade?.(sourceMobileImage, service.id) ?? sourceMobileImage;
 
         return {
           id: service.id,
           name: serviceName(service),
           category: service.category,
           description: displayString(service.description, 500, 'وصف الخدمة'),
-          mark: requireString(service.mark || 'KENO', 20, 'شعار البطاقة'),
+          mark: requireString(service.mark || 'MOX', 20, 'شعار البطاقة'),
           icon,
           color,
-          image: image || root.KenoServiceArt?.desktop(service.id) || '',
-          mobileImage: mobileImage || (!image ? root.KenoServiceArt?.mobile(service.id) : '') || '',
+          image: image || root.MoxServiceArt?.desktop(service.id) || '',
+          mobileImage: mobileImage || (!image ? root.MoxServiceArt?.mobile(service.id) : '') || '',
           mobileShowWordmark: service.mobileShowWordmark === true || (service.mobileShowWordmark !== false && Boolean(image || mobileImage) && ![image,mobileImage].some(url => /^assets\/services-(?:v1|glass-v2)\//.test(url))),
           aliases,
           badge,
@@ -429,8 +429,8 @@
           {
             id: 'vodafone-cash',
             name: 'فودافون كاش',
-            number: settings.paymentPhone || '01064806213',
-            accountName: 'Keno Store',
+            number: settings.paymentPhone || '01064870491',
+            accountName: 'MOX STORE',
             link: '',
             description: 'تحويل كاش إلى المحفظة مباشرة من أي محفظة إلكترونية.',
             icon: 'wallet-cards',
@@ -439,8 +439,8 @@
           {
             id: 'instapay',
             name: 'إنستاباي (InstaPay)',
-            number: settings.instapay || 'kenostore@instapay',
-            accountName: 'Keno Store',
+            number: settings.instapay || 'mostafakhamis80@instapay',
+            accountName: 'MOX STORE',
             link: '',
             description: 'تحويل لحظي فوري لكافة البنوك المصرية والمحافظ الإلكترونية.',
             icon: 'credit-card',
@@ -449,9 +449,9 @@
           {
             id: 'telda',
             name: 'تيلدا (Telda)',
-            number: settings.paymentPhone || '01064806213',
-            accountName: '@kenostore',
-            link: 'https://telda.me/pay/kenostore',
+            number: settings.paymentPhone || '01064870491',
+            accountName: '@mostafakhamis81',
+            link: 'https://telda.me/mostafakhamis81',
             description: 'تحويل فوري وسريع عبر تطبيق تيلدا.',
             icon: 'smartphone',
             enabled: true
@@ -534,7 +534,7 @@
           badge: displayString(fc.badge || 'الأكثر طلبًا', 40, 'شارة البطاقة المميزة', true),
           icon,
           titleLine1: displayString(fc.titleLine1 || 'PLAY MORE', 60, 'السطر الأول للعنوان', true),
-          titleLine2: displayString(fc.titleLine2 || 'WITH KENO.', 60, 'السطر الثاني للعنوان', true),
+          titleLine2: displayString(fc.titleLine2 || 'WITH MOX.', 60, 'السطر الثاني للعنوان', true),
           description: displayString(fc.description || '', 250, 'وصف البطاقة المميزة', true),
           serviceId: typeof fc.serviceId === 'string' ? fc.serviceId.trim() : '',
           planId: typeof fc.planId === 'string' ? fc.planId.trim() : '',
@@ -542,7 +542,7 @@
           offerPrice: requireString(fc.offerPrice || '', 60, 'سعر العرض المميز', true),
           buttonText: displayString(fc.buttonText || 'اكتشف العروض', 60, 'نص زر الطلب', true),
           theme,
-          tagline: displayString(fc.tagline || 'KENO / FEATURED', 40, 'العلامة السفلية للبطاقة', true)
+          tagline: displayString(fc.tagline || 'MOX / FEATURED', 40, 'العلامة السفلية للبطاقة', true)
         };
       } else {
         featuredCard = {
@@ -552,15 +552,15 @@
           badge: 'الأكثر طلبًا',
           icon: 'gamepad-2',
           titleLine1: 'PLAY MORE',
-          titleLine2: 'WITH KENO.',
+          titleLine2: 'WITH MOX.',
           description: 'شحن ببجي العالمية — شحن فوري وآمن بالـ ID',
           serviceId: 'pubg',
-          planId: 'pubg-3',
+          planId: 'pubg-8',
           offerQuantity: '325 شدة',
-          offerPrice: '270 جنيه',
+          offerPrice: '295 جنيه',
           buttonText: 'شوف كل عروض ببجي',
           theme: 'red',
-          tagline: 'KENO / FEATURED'
+          tagline: 'MOX / FEATURED'
         };
       }
 
@@ -574,7 +574,7 @@
         featuredCard
       };
 
-      const maxBytes = root.KenoConfig?.MAX_BYTES || 800000;
+      const maxBytes = root.MoxConfig?.MAX_BYTES || 800000;
       if (!deferSizeCheck && new TextEncoder().encode(JSON.stringify(data)).length > maxBytes) {
         throw new Error('حجم ملف البيانات الإجمالي كبير جدًا. يرجى تقليل حجم الصور المرفوعة أو عدد العروض.');
       }
@@ -591,14 +591,14 @@
       if (typeof source !== 'string') {
         throw new Error('محتوى ملف البيانات غير صالح.');
       }
-      const maxBytes = root.KenoConfig?.MAX_BYTES || 800000;
+      const maxBytes = root.MoxConfig?.MAX_BYTES || 800000;
       if (new TextEncoder().encode(source).length > maxBytes) {
         throw new Error('ملف البيانات أكبر من الحد الأقصى المسموح.');
       }
 
-      const match = source.trim().match(/^window\.KENO_CATALOG\s*=\s*([\s\S]+);$/);
+      const match = source.trim().match(/^window\.(?:MOX|KENO)_CATALOG\s*=\s*([\s\S]+);$/);
       if (!match) {
-        throw new Error('صيغة ملف catalog.js غير متوافقة مع متجر كينو.');
+        throw new Error('صيغة ملف catalog.js غير متوافقة مع متجر موكس.');
       }
 
       let raw;
@@ -623,9 +623,9 @@
         .replace(/\u2028/g, '\\u2028')
         .replace(/\u2029/g, '\\u2029');
 
-      return `window.KENO_CATALOG = ${jsonString};\n`;
+      return `window.MOX_CATALOG = ${jsonString};\n`;
     }
   };
 
-  root.KenoCatalogParser = KenoCatalogParser;
+  root.MoxCatalogParser = MoxCatalogParser;
 })(typeof window !== 'undefined' ? window : this);

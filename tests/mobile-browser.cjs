@@ -3,11 +3,11 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),
 const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright'):'C:/Users/Mostafa/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const root=path.resolve(__dirname,'..');
 const mock=`
-KenoFirebase.init=async()=>null;KenoFirebase.fetchLiveCatalog=async()=>null;
-KenoFirebase.loadDesignSettings=async()=>null;
-KenoFirebase.listReviews=async()=>[];KenoFirebase.listReviewSubmissions=async()=>[];
-KenoFirebase.getOrders=()=>KenoOrderStore.getOrders();
-KenoFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:KenoConfig.ADMIN_EMAILS?.[0]||Object.keys(KenoConfig.AUTHORIZED_ADMINS)[0]}:null;
+MoxFirebase.init=async()=>null;MoxFirebase.fetchLiveCatalog=async()=>null;
+MoxFirebase.loadDesignSettings=async()=>null;
+MoxFirebase.listReviews=async()=>[];MoxFirebase.listReviewSubmissions=async()=>[];
+MoxFirebase.getOrders=()=>MoxOrderStore.getOrders();
+MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS?.[0]||Object.keys(MoxConfig.AUTHORIZED_ADMINS)[0]}:null;
 `;
 (async()=>{
  const server=http.createServer((req,res)=>{
@@ -30,9 +30,9 @@ KenoFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:Keno
   assert.equal(await page.locator('#serviceGrid .service-card').count(),1,'phone search updates results as you type');
   await page.locator('#discoverySearch').fill('');
   await page.locator('#mobileCategoryFilter').selectOption('ai');
-  assert.ok(await page.locator('#serviceGrid .service-card').count()<41,'phone category selector works');
+  assert.ok(await page.locator('#serviceGrid .service-card').count()<42,'phone category selector works');
   await page.locator('#mobileCategoryFilter').selectOption('all');
-  assert.equal(await page.locator('#serviceGrid .service-card').count(),41);
+  assert.equal(await page.locator('#serviceGrid .service-card').count(),42);
   const overflow=async label=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,label);
   const dialogOverflow=async()=>assert.equal(await page.locator('#serviceDialog').evaluate(e=>e.scrollWidth>e.clientWidth+1),false,'dialog horizontal overflow');
   fs.mkdirSync(path.join(root,'qa'),{recursive:true});
@@ -72,19 +72,19 @@ KenoFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:Keno
    if(width===390){await page.locator('[data-cart-review-edit="2"]').click();assert.equal(await page.locator('#cart-0-player-id').inputValue(),'987654321');await page.locator('#cartNextStepBtn').click();await page.screenshot({path:path.join(root,'qa','reference-cart-review.png')});}
    await overflow('cart '+width);await page.locator('#closeCartBtn').click();
    // Reset cart fixture for the next device, without submitting any order.
-   await page.evaluate(()=>localStorage.removeItem('keno.cart.v1'));
+   await page.evaluate(()=>localStorage.removeItem('mox.cart.v1'));
    await page.reload();await page.locator('#serviceGrid .service-card').first().waitFor();
   }
   await page.setViewportSize({width:390,height:844});
   // Saved extreme design settings must not make phone cards illegible.
   for(const style of ['default','list','wide','magazine','compact']){
-   await page.evaluate(style=>KenoDesign.apply({...KenoDesign.current(),cardStyle:style,mobileColumns:10,mobileCardScale:1,mobileFontScale:80}),style);
+   await page.evaluate(style=>MoxDesign.apply({...MoxDesign.current(),cardStyle:style,mobileColumns:10,mobileCardScale:1,mobileFontScale:80}),style);
    await overflow(style);assert.ok(await page.locator('#serviceGrid h3').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=13));
    assert.equal(await page.locator('#serviceGrid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),3);
   }
-  await page.evaluate(()=>KenoDesign.apply({...KenoDesign.DEFAULTS,mobileLayout:'vertical'}));
+  await page.evaluate(()=>MoxDesign.apply({...MoxDesign.DEFAULTS,mobileLayout:'vertical'}));
   assert.equal(await page.locator('#serviceGrid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
-  await page.evaluate(()=>KenoDesign.apply(KenoDesign.DEFAULTS));
+  await page.evaluate(()=>MoxDesign.apply(MoxDesign.DEFAULTS));
   await page.locator('#mobileAccountBtn').click();assert.equal(await page.locator('#mobileLoginAction').isVisible(),true);await page.locator('[data-close-dialog="mobileMoreDialog"]').click();
   await page.locator('#mobileMoreBtn').click();await page.locator('#mobileThemeAction').click();await page.locator('[data-close-dialog="mobileMoreDialog"]').click();
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
@@ -95,8 +95,8 @@ KenoFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:Keno
   await page.screenshot({path:path.join(root,'qa','mobile-catalog-final.png')});
   await page.evaluate(()=>{sessionStorage.setItem('test-owner','1');location.hash='#admin'});
   await page.locator('#adminWorkspace').waitFor({state:'visible'});
-  await page.waitForFunction(()=>window.KenoAdminAuth);
-  await page.evaluate(async()=>{KenoAdminAuth.setSession('OWNER',{email:KenoFirebase.getCurrentUser().email});await ensureAdminWorkspace()});
+  await page.waitForFunction(()=>window.MoxAdminAuth);
+  await page.evaluate(async()=>{MoxAdminAuth.setSession('OWNER',{email:MoxFirebase.getCurrentUser().email});await ensureAdminWorkspace()});
   await overflow('admin');
   await page.locator('[data-edit-service="pubg"]').click();
   await page.locator('#fulfillmentTitle').fill('بيانات شحن');

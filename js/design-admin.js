@@ -1,6 +1,6 @@
 /**
- * Keno Store — Design Admin Panel Controller
- * Wires all design panel inputs to KenoDesign.save() for live preview.
+ * MOX STORE — Design Admin Panel Controller
+ * Wires all design panel inputs to MoxDesign.save() for live preview.
  * Runs only when admin is authenticated.
  */
 (function (root) {
@@ -8,26 +8,26 @@
 
   // ── Preset definitions ──────────────────────────────────────────────────
   const PRESETS = {
-    'default': null, // uses KenoDesign.DEFAULTS
+    'default': null, // uses MoxDesign.DEFAULTS
     'dark-pro': {
-      bgColor: '#08090b', paperColor: '#111318', paperHover: '#1a1d24',
-      accentColor: '#c8b8ff', accentDark: '#9070ff', inkColor: '#eeedf8',
-      mutedColor: '#9090a8', headerBg: '#08090bf5', footerBg: '#060709',
+      bgColor: '#0a0909', paperColor: '#161313', paperHover: '#211d1d',
+      accentColor: '#fde8e9', accentDark: '#ff3d41', inkColor: '#f8b9bb',
+      mutedColor: '#9090a8', headerBg: '#0a0909f5', footerBg: '#080707',
       gridColumns: 4, cardStyle: 'default', cardRadius: 18, fontFamily: 'inter',
       animationsEnabled: true, hoverTransitionMs: 200,
     },
     'vibrant': {
-      bgColor: '#0e0a1a', paperColor: '#161126', accentColor: '#f9e040',
-      accentDark: '#d9b800', redColor: '#ff4060', inkColor: '#faf8ff',
-      toneRed: '#4d1a28', toneGold: '#3d3410', toneBlue: '#0d2040',
+      bgColor: '#1f0505', paperColor: '#2e0909', accentColor: '#f94043',
+      accentDark: '#d90004', redColor: '#ff4060', inkColor: '#fde8e9',
+      toneRed: '#4d1a28', toneGold: '#430a0b', toneBlue: '#292424',
       gridColumns: 4, fontFamily: 'cairo', hoverTransitionMs: 180,
     },
     'minimal': {
       bgColor: '#f4f4f6', paperColor: '#ffffff', paperHover: '#f0f0f4',
       accentColor: '#2563eb', accentDark: '#1d4ed8', redColor: '#dc2626',
-      inkColor: '#111827', mutedColor: '#6b7280', headerBg: '#ffffff',
+      inkColor: '#1e1a1a', mutedColor: '#6b7280', headerBg: '#ffffff',
       footerBg: '#f4f4f6', toneRed: '#fee2e2', toneBlue: '#dbeafe',
-      toneGold: '#fef3c7', toneGreen: '#d1fae5',
+      toneGold: '#fde8e9', toneGreen: '#d1fae5',
       gridColumns: 3, cardRadius: 12, fontFamily: 'inter',
       hoverTransitionMs: 150, cardHoverEffect: 'border',
     },
@@ -41,14 +41,14 @@
     },
   };
 
-  // ── Helper: get value live from current KenoDesign ─────────────────────
+  // ── Helper: get value live from current MoxDesign ─────────────────────
   function curr() {
-    return root.KenoDesign ? root.KenoDesign.current() : {};
+    return root.MoxDesign ? root.MoxDesign.current() : {};
   }
 
   // ── Helper: apply partial update live (no save) ────────────────────────
   function liveApply(partial) {
-    if (root.KenoDesign) root.KenoDesign.apply({ ...curr(), ...partial });
+    if (root.MoxDesign) root.MoxDesign.apply({ ...curr(), ...partial });
   }
 
   // ── Helper: scale label for mobile sizes 1 to 10 ──────────────────────
@@ -155,7 +155,7 @@
       ['dcPaper','dcPaperText',   s.paperColor],
       ['dcInk','dcInkText',       s.inkColor],
       ['dcMuted','dcMutedText',   s.mutedColor],
-      ['dcHeader','dcHeaderText', s.headerBg?.slice(0,7) || '#101114'],
+      ['dcHeader','dcHeaderText', s.headerBg?.slice(0,7) || '#131111'],
       ['dcFooter','dcFooterText', s.footerBg],
       ['dcToneRed','dcToneRedText', s.toneRed],
       ['dcToneGold','dcToneGoldText', s.toneGold],
@@ -372,9 +372,9 @@
       btn.addEventListener('click', () => {
         const preset = PRESETS[btn.dataset.preset];
         if (btn.dataset.preset === 'default') {
-          root.KenoDesign?.apply({ ...root.KenoDesign.DEFAULTS });
+          root.MoxDesign?.apply({ ...root.MoxDesign.DEFAULTS });
         } else if (preset) {
-          root.KenoDesign?.apply({ ...root.KenoDesign.DEFAULTS, ...preset });
+          root.MoxDesign?.apply({ ...root.MoxDesign.DEFAULTS, ...preset });
         }
         setTimeout(syncFormToCurrent, 100);
       });
@@ -388,7 +388,7 @@
         saveBtn.disabled = true;
         saveBtn.textContent = 'جارٍ الحفظ والنشر…';
         try {
-          const ok = await root.KenoDesign?.save(root.KenoDesign.current());
+          const ok = await root.MoxDesign?.save(root.MoxDesign.current());
           if (msg) {
             msg.hidden = false;
             msg.className = ok ? 'admin-message success-message' : 'admin-message warning-message';
@@ -415,7 +415,7 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         if (confirm('هل أنت متأكد؟ سيتم استعادة الإعدادات الافتراضية لتصميم الموقع.')) {
-          root.KenoDesign?.reset();
+          root.MoxDesign?.reset();
           setTimeout(syncFormToCurrent, 100);
         }
       });

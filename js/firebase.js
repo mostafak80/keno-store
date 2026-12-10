@@ -1,15 +1,15 @@
 /**
- * Keno Store — Firebase Cloud Adapter (Firestore & Authentication)
+ * MOX STORE — Firebase Cloud Adapter (Firestore & Authentication)
  * Pure Zero-Build Vanilla ES Module with Graceful Offline / Local Degradation.
  * Handles real-time order creation, Firestore listeners, Google Sign-In, and RBAC whitelist.
  */
 (function (root) {
   'use strict';
 
-  const STORAGE_KEY = 'keno_firebase_config_v1';
+  const STORAGE_KEY = 'mox_firebase_config_v1';
   const CDN_BASE = 'https://www.gstatic.com/firebasejs/10.12.0';
   const CIPHER_PREFIX = 'enc_v2_';
-  const SALT = 'KenoStore#Firebase#SecureKey@2026';
+  const SALT = 'MoxStore#Firebase#SecureKey@2026';
 
   /**
    * Safe client-side encryption cipher with salt XOR and Base64 wrapping.
@@ -58,14 +58,14 @@
   let firestoreModules = null;
   let initPromise = null;
 
-  const KenoFirebase = {
+  const MoxFirebase = {
     /**
      * Retrieves embedded Firebase configuration directly from source code.
      * @returns {Object|null}
      */
     getConfig() {
-      if (root.KenoConfig?.FIREBASE_CONFIG?.apiKey && root.KenoConfig.FIREBASE_CONFIG.projectId) {
-        return root.KenoConfig.FIREBASE_CONFIG;
+      if (root.MoxConfig?.FIREBASE_CONFIG?.apiKey && root.MoxConfig.FIREBASE_CONFIG.projectId) {
+        return root.MoxConfig.FIREBASE_CONFIG;
       }
       return null;
     },
@@ -125,10 +125,10 @@
           firebaseAuth = authMod.getAuth(firebaseApp);
           firestoreDb = fsMod.getFirestore(firebaseApp);
 
-          console.info('Keno Store: Firebase successfully connected.');
+          console.info('MOX STORE: Firebase successfully connected.');
           return { app: firebaseApp, auth: firebaseAuth, db: firestoreDb };
         } catch (err) {
-          console.warn('Keno Store: Firebase initialization skipped or failed, falling back to local storage:', err.message);
+          console.warn('MOX STORE: Firebase initialization skipped or failed, falling back to local storage:', err.message);
           return null;
         }
       })();
@@ -203,7 +203,7 @@
 
     /**
      * Checks if an email is authorized in the admin whitelist.
-     * Queries the Firestore 'users' collection or falls back to KenoConfig.AUTHORIZED_ADMINS.
+     * Queries the Firestore 'users' collection or falls back to MoxConfig.AUTHORIZED_ADMINS.
      * Roles supported: OWNER, EDITOR, VIEWER.
      * @param {string} email
      * @returns {Promise<{ authorized: boolean, role: 'OWNER'|'EDITOR'|'VIEWER', info?: Object }>}
@@ -212,9 +212,9 @@
       const normalized = String(email || '').toLowerCase().trim();
       if (!normalized) return { authorized: false, role: 'VIEWER' };
 
-      // 1. Immediate Fast Check: local hidden whitelist in KenoConfig (0ms response)
-      const adminEmails = (root.KenoConfig?.ADMIN_EMAILS || []).map(e => String(e).toLowerCase().trim());
-      const staticAdmins = root.KenoConfig?.AUTHORIZED_ADMINS || {};
+      // 1. Immediate Fast Check: local hidden whitelist in MoxConfig (0ms response)
+      const adminEmails = (root.MoxConfig?.ADMIN_EMAILS || []).map(e => String(e).toLowerCase().trim());
+      const staticAdmins = root.MoxConfig?.AUTHORIZED_ADMINS || {};
 
       if (adminEmails.includes(normalized) || staticAdmins[normalized]) {
         const adminData = staticAdmins[normalized] || {};
@@ -265,8 +265,8 @@
       // 1. Save backup to local IndexedDB
       let localSaved = false;
       try {
-        if (root.KenoOrderStore) {
-          localSaved = await root.KenoOrderStore.saveOrder(orderObj);
+        if (root.MoxOrderStore) {
+          localSaved = await root.MoxOrderStore.saveOrder(orderObj);
         }
       } catch (err) {
         console.warn('Local backup save failed:', err);
@@ -280,7 +280,7 @@
           const firestorePayload = {
             id: orderObj.id,
             trackingToken: orderObj.trackingToken || '',
-            trackingSummary: root.KenoCare?.projection(orderObj) || null,
+            trackingSummary: root.MoxCare?.projection(orderObj) || null,
             reviewToken: orderObj.reviewToken || '',
             serviceIds: orderObj.serviceIds || [],
             timestamp: orderObj.timestamp || Date.now(),
@@ -305,15 +305,15 @@
             updatedAt: firestoreModules.serverTimestamp ? firestoreModules.serverTimestamp() : new Date()
           };
 
-          if (orderObj.trackingToken && root.KenoCare) {
+          if (orderObj.trackingToken && root.MoxCare) {
             const batch = firestoreModules.writeBatch(fb.db);
             batch.set(docRef, firestorePayload);
-            batch.set(firestoreModules.doc(fb.db,'orderTracking',orderObj.trackingToken),root.KenoCare.projection(orderObj));
+            batch.set(firestoreModules.doc(fb.db,'orderTracking',orderObj.trackingToken),root.MoxCare.projection(orderObj));
             await batch.commit();
           } else {
             await firestoreModules.setDoc(docRef, firestorePayload);
           }
-          root.KenoCare?.remember({...orderObj,cloud:true});
+          root.MoxCare?.remember({...orderObj,cloud:true});
           return { success: true, cloud: true, orderId: orderObj.id };
         } catch (err) {
           console.error('Firestore order write error:', err);
@@ -351,8 +351,8 @@
           }, err => {
             console.error('Firestore snapshot listener error:', err);
             if (onError) onError(err);
-            if (root.KenoOrderStore) {
-              root.KenoOrderStore.getOrders().then(onUpdate);
+            if (root.MoxOrderStore) {
+              root.MoxOrderStore.getOrders().then(onUpdate);
             }
           });
 
@@ -363,8 +363,8 @@
       }
 
       // Offline / Local Mode Fallback
-      if (root.KenoOrderStore) {
-        root.KenoOrderStore.getOrders().then(onUpdate);
+      if (root.MoxOrderStore) {
+        root.MoxOrderStore.getOrders().then(onUpdate);
       } else {
         onUpdate([]);
       }
@@ -396,7 +396,7 @@
             updatedAt: Date.now(),
             updatedBy: adminEmail || 'admin'
           });
-          if (order?.trackingToken) batch.set(firestoreModules.doc(fb.db,'orderTracking',order.trackingToken),root.KenoCare.projection({...order,status:newStatus,updatedAt:Date.now()}));
+          if (order?.trackingToken) batch.set(firestoreModules.doc(fb.db,'orderTracking',order.trackingToken),root.MoxCare.projection({...order,status:newStatus,updatedAt:Date.now()}));
           await batch.commit();
         } catch (e) {
           throw new Error('لم تُحفظ حالة الطلب في السحابة: ' + e.message);
@@ -404,13 +404,13 @@
       }
 
       // 2. Update local IndexedDB
-      if (root.KenoOrderStore) {
+      if (root.MoxOrderStore) {
         try {
-          const localOrder = await root.KenoOrderStore.getOrder(orderId);
+          const localOrder = await root.MoxOrderStore.getOrder(orderId);
           if (localOrder) {
             localOrder.status = newStatus;
             localOrder.updatedAt = Date.now();
-            await root.KenoOrderStore.saveOrder(localOrder);
+            await root.MoxOrderStore.saveOrder(localOrder);
           }
         } catch (_) {}
       }
@@ -440,8 +440,8 @@
         }
       }
 
-      if (root.KenoOrderStore) {
-        await root.KenoOrderStore.deleteOrder(orderId);
+      if (root.MoxOrderStore) {
+        await root.MoxOrderStore.deleteOrder(orderId);
       }
 
       return true;
@@ -498,72 +498,72 @@
     }
   };
 
-  root.KenoFirebase = KenoFirebase;
+  root.MoxFirebase = MoxFirebase;
 
   async function cloud() {
-    const fb = await KenoFirebase.init();
+    const fb = await MoxFirebase.init();
     if (!fb || !firestoreModules) throw new Error('الاتصال بالسحابة غير متاح؛ لم يتم حفظ التغيير.');
     return fb;
   }
-  KenoFirebase.getTracking = async function(token) {
+  MoxFirebase.getTracking = async function(token) {
     if (!/^[a-f0-9]{48}$/.test(token || '')) throw new Error('رابط المتابعة غير صالح.');
     const fb=await cloud(),snap=await firestoreModules.getDoc(firestoreModules.doc(fb.db,'orderTracking',token));
     return snap.exists()?snap.data():null;
   };
-  KenoFirebase.subscribeTracking = async function(token,onUpdate,onError) {
+  MoxFirebase.subscribeTracking = async function(token,onUpdate,onError) {
     if (!/^[a-f0-9]{48}$/.test(token || '')) throw new Error('رابط المتابعة غير صالح.');
     const fb=await cloud();
     return firestoreModules.onSnapshot(firestoreModules.doc(fb.db,'orderTracking',token),snap=>onUpdate(snap.exists()?snap.data():null),onError);
   };
-  KenoFirebase.saveTrackingSchedule = async function(id,expectedAt) {
+  MoxFirebase.saveTrackingSchedule = async function(id,expectedAt) {
     if (!Number.isFinite(expectedAt) || expectedAt<0) throw new Error('موعد غير صالح.');
     const fb=await cloud(),m=firestoreModules,ref=m.doc(fb.db,'orders',id),snap=await m.getDoc(ref);
     if(!snap.exists())throw new Error('الطلب غير موجود.');
-    const order=snap.data(),trackingToken=order.trackingToken || root.KenoReviews.newToken(),updatedAt=Date.now();
-    const summary=root.KenoCare.projection({...order,expectedAt,updatedAt}),batch=m.writeBatch(fb.db);
+    const order=snap.data(),trackingToken=order.trackingToken || root.MoxReviews.newToken(),updatedAt=Date.now();
+    const summary=root.MoxCare.projection({...order,expectedAt,updatedAt}),batch=m.writeBatch(fb.db);
     batch.update(ref,{trackingToken,expectedAt,updatedAt,trackingSummary:summary});
     batch.set(m.doc(fb.db,'orderTracking',trackingToken),summary);await batch.commit();
     return {...order,trackingToken,expectedAt,updatedAt};
   };
-  KenoFirebase.createCareRequest = async function(record) {
-    if(!/^[a-f0-9]{48}$/.test(record?.id||'') || record.consent!==true || !root.KenoOrder.isValidWhatsAppNumber(record.phone))throw new Error('راجع رقم التواصل والموافقة.');
+  MoxFirebase.createCareRequest = async function(record) {
+    if(!/^[a-f0-9]{48}$/.test(record?.id||'') || record.consent!==true || !root.MoxOrder.isValidWhatsAppNumber(record.phone))throw new Error('راجع رقم التواصل والموافقة.');
     const fb=await cloud();await firestoreModules.setDoc(firestoreModules.doc(fb.db,'careRequests',record.id),{...record,createdAt:firestoreModules.serverTimestamp()});
   };
-  KenoFirebase.cancelCareRequest = async function(id) {
+  MoxFirebase.cancelCareRequest = async function(id) {
     if(!/^[a-f0-9]{48}$/.test(id||''))throw new Error('معرّف غير صالح.');
     const fb=await cloud();await firestoreModules.updateDoc(firestoreModules.doc(fb.db,'careRequests',id),{status:'cancelled'});
   };
-  KenoFirebase.closeCareRequest = async function(id) {
+  MoxFirebase.closeCareRequest = async function(id) {
     const fb=await cloud();await firestoreModules.updateDoc(firestoreModules.doc(fb.db,'careRequests',id),{status:'done'});
   };
-  KenoFirebase.getCareRequest = async function(id) {
+  MoxFirebase.getCareRequest = async function(id) {
     if(!/^[a-f0-9]{48}$/.test(id||''))throw new Error('معرّف غير صالح.');
     const fb=await cloud(),snap=await firestoreModules.getDoc(firestoreModules.doc(fb.db,'careRequests',id));
     return snap.exists()?snap.data():null;
   };
-  KenoFirebase.recordCareEvent = async function(event) {
+  MoxFirebase.recordCareEvent = async function(event) {
     const fb=await cloud();await firestoreModules.setDoc(firestoreModules.doc(fb.db,'careEvents',event.id),{...event,createdAt:firestoreModules.serverTimestamp()});
   };
-  KenoFirebase.getCareDashboard = async function() {
+  MoxFirebase.getCareDashboard = async function() {
     const fb=await cloud(),m=firestoreModules,since=Date.now()-30*86400000;
     const load=async (collection,limit)=>{const snap=await m.getDocs(m.query(m.collection(fb.db,collection),m.orderBy('timestamp','desc'),m.limit(limit)));return snap.docs.map(d=>({...d.data(),id:d.id}));};
     const [events,requests,orders]=await Promise.all([load('careEvents',1000),load('careRequests',200),load('orders',500)]);
     return {events:events.filter(e=>e.timestamp>=since),requests,orders:orders.filter(o=>o.timestamp>=since)};
   };
-  KenoFirebase.getOrder = async function(id) {
+  MoxFirebase.getOrder = async function(id) {
     const fb = await cloud();
     const snap = await firestoreModules.getDoc(firestoreModules.doc(fb.db,'orders',id));
     return snap.exists() ? snap.data() : null;
   };
-  KenoFirebase.getOrders = async function() {
+  MoxFirebase.getOrders = async function() {
     const fb = await cloud();
     const snap = await firestoreModules.getDocs(firestoreModules.query(firestoreModules.collection(fb.db,'orders'),firestoreModules.orderBy('timestamp','desc')));
     return snap.docs.map(d=>d.data());
   };
-  KenoFirebase.submitReview = async function(review) {
+  MoxFirebase.submitReview = async function(review) {
     const clean = {orderId:review?.orderId,token:review?.token,serviceId:review?.serviceId,
       name:String(review?.name||'').trim(),rating:review?.rating,comment:String(review?.comment||'').trim()};
-    if (!/^KENO-[A-Z0-9-]{1,60}$/.test(clean.orderId||'') || !/^[a-f0-9]{48}$/.test(clean.token||'') ||
+    if (!/^(?:MOX|KENO)-[A-Z0-9-]{1,60}$/.test(clean.orderId||'') || !/^[a-f0-9]{48}$/.test(clean.token||'') ||
         typeof clean.serviceId !== 'string' || !clean.serviceId || clean.serviceId.length > 80 || clean.serviceId.includes('/') ||
         !clean.name || clean.name.length > 80 || !clean.comment || clean.comment.length > 1500 ||
         !Number.isInteger(clean.rating) || clean.rating < 1 || clean.rating > 5) throw new Error('راجع بيانات الطلب والاسم والتعليق وعدد النجوم.');
@@ -571,19 +571,19 @@
     const fb = await cloud(), id = clean.orderId + '--' + clean.serviceId;
     await firestoreModules.setDoc(firestoreModules.doc(fb.db,'reviewSubmissions',id), {...clean, createdAt:firestoreModules.serverTimestamp()});
   };
-  KenoFirebase.listReviews = async function() {
+  MoxFirebase.listReviews = async function() {
     const fb = await cloud();
     const q = firestoreModules.query(firestoreModules.collection(fb.db,'reviews'),firestoreModules.orderBy('timestamp','desc'),firestoreModules.limit(100));
     const snap = await firestoreModules.getDocs(q);
     return snap.docs.map(d=>({id:d.id,...d.data()}));
   };
-  KenoFirebase.listReviewSubmissions = async function() {
+  MoxFirebase.listReviewSubmissions = async function() {
     const fb = await cloud();
     const q = firestoreModules.query(firestoreModules.collection(fb.db,'reviewSubmissions'),firestoreModules.orderBy('createdAt','desc'),firestoreModules.limit(100));
     const snap = await firestoreModules.getDocs(q);
     return snap.docs.map(d=>({id:d.id,...d.data(),timestamp:d.data().createdAt?.toMillis?.()})).filter(r=>Number.isFinite(r.timestamp));
   };
-  KenoFirebase.moderateReview = async function(id, publish) {
+  MoxFirebase.moderateReview = async function(id, publish) {
     const fb = await cloud(), m = firestoreModules;
     const target = m.doc(fb.db,'reviews',id);
     if (!publish) { await m.deleteDoc(target); return; }
@@ -592,12 +592,12 @@
     const r = snap.data();
     await m.setDoc(target,{name:r.name,comment:r.comment,rating:r.rating,serviceId:r.serviceId,timestamp:r.createdAt.toMillis()});
   };
-  KenoFirebase.reviewInvite = async function(id, legacyServiceId = '') {
+  MoxFirebase.reviewInvite = async function(id, legacyServiceId = '') {
     const order = await this.getOrder(id);
     if (!order || order.status !== 'delivered') throw new Error('يلزم طلب موجود تم تسليمه.');
     if (!order.serviceIds?.length && !legacyServiceId) throw new Error('راجع تفاصيل الطلب القديم ثم اختر الخدمة المشتراة لربطها به.');
     if (!order.reviewToken || !order.serviceIds?.length) {
-      order.reviewToken = order.reviewToken || root.KenoReviews.newToken();
+      order.reviewToken = order.reviewToken || root.MoxReviews.newToken();
       order.serviceIds = order.serviceIds?.length ? order.serviceIds : [legacyServiceId];
       const fb = await cloud();
       await firestoreModules.updateDoc(firestoreModules.doc(fb.db,'orders',id),{reviewToken:order.reviewToken,serviceIds:order.serviceIds});
@@ -616,7 +616,7 @@
    * @param {Object} catalogData - The full catalog object (services, settings, paymentMethods, etc.)
    * @returns {Promise<{ success: boolean, timestamp: string }>}
    */
-  KenoFirebase.publishCatalog = async function (catalogData) {
+  MoxFirebase.publishCatalog = async function (catalogData) {
     const fb = await this.init();
     if (!fb || !firestoreModules) {
       throw new Error('Firebase غير متصل. تعذر نشر الكتالوج.');
@@ -642,7 +642,7 @@
    * Used by the storefront to hydrate live data on page load.
    * @returns {Promise<Object|null>} The catalog data object, or null if not found.
    */
-  KenoFirebase.fetchLiveCatalog = async function () {
+  MoxFirebase.fetchLiveCatalog = async function () {
     const fb = await this.init();
     if (!fb || !firestoreModules) return null;
 
@@ -665,7 +665,7 @@
    * This token is sent to the Vercel serverless API to prove admin identity.
    * @returns {Promise<string|null>}
    */
-  KenoFirebase.getIdToken = async function () {
+  MoxFirebase.getIdToken = async function () {
     try {
       const user = firebaseAuth?.currentUser;
       if (!user) return null;
@@ -677,10 +677,10 @@
 
   /**
    * Saves design settings to Firestore doc `settings/design`.
-   * @param {Object} settings - Design settings object from KenoDesign
+   * @param {Object} settings - Design settings object from MoxDesign
    * @returns {Promise<boolean>}
    */
-  KenoFirebase.saveDesignSettings = async function (settings, scope = 'general') {
+  MoxFirebase.saveDesignSettings = async function (settings, scope = 'general') {
     const fb = await this.init();
     if (!fb || !firestoreModules) return false;
     try {
@@ -700,7 +700,7 @@
    * Loads design settings from Firestore doc `settings/design`.
    * @returns {Promise<Object|null>}
    */
-  KenoFirebase.loadDesignSettings = async function (scope = 'general') {
+  MoxFirebase.loadDesignSettings = async function (scope = 'general') {
     const fb = await this.init();
     if (!fb || !firestoreModules) return null;
     try {

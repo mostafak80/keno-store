@@ -1,12 +1,12 @@
 /**
- * Keno Store � Design Control Panel Engine
+ * MOX STORE � Design Control Panel Engine
  * Full visual control: colors, typography, layouts, animations, card styles, spacing.
  * Settings are persisted to Firestore and applied via CSS custom properties on <html>.
  */
 (function (root) {
   'use strict';
 
-  const STORAGE_KEY = 'keno_design_settings_v1';
+  const STORAGE_KEY = 'mox_design_settings_v1';
 
   const DEFAULTS = {
     gridColumns: 4,
@@ -21,24 +21,24 @@
     bodyWeight: 400,
     lineHeight: 1.7,
     letterSpacing: -0.3,
-    accentColor: '#ffce50',
-    accentDark: '#d9a800',
+    accentColor: '#ff3d41',
+    accentDark: '#d90004',
     redColor: '#e52d3f',
-    bgColor: '#101114',
-    paperColor: '#191b20',
-    paperHover: '#22252c',
+    bgColor: '#131111',
+    paperColor: '#1e1b1b',
+    paperHover: '#292525',
     inkColor: '#f7f6f2',
     mutedColor: '#b2b3bc',
     lineColor: '#ffffff16',
-    headerBg: '#101114f7',
-    footerBg: '#0c0d10',
-    sectionBg: '#0c0d10',
+    headerBg: '#131111f7',
+    footerBg: '#0f0d0d',
+    sectionBg: '#0f0d0d',
     toneRed: '#49232b',
     toneGold: '#423c24',
     toneGreen: '#203d34',
-    toneBlue: '#253544',
+    toneBlue: '#383131',
     toneOrange: '#493022',
-    toneDark: '#2a2d34',
+    toneDark: '#322c2c',
     containerWidth: 1240,
     sectionPaddingV: 56,
     borderRadiusBase: 16,
@@ -51,9 +51,9 @@
     cardDriftEnabled: true,
     shimmerEnabled: true,
     tabStyle: 'pill',
-    tabActiveColor: '#ffce50',
-    tabActiveBg: '#ffce50',
-    tabActiveText: '#241e10',
+    tabActiveColor: '#ff3d41',
+    tabActiveBg: '#ff3d41',
+    tabActiveText: '#ffffff',
     heroGradient: '#a7162b,#e62e42',
     heroEnabled: true,
     footerLayout: 'standard',
@@ -191,13 +191,13 @@
   }
 
   async function saveToFirestore(s) {
-    if (!root.KenoFirebase || typeof root.KenoFirebase.saveDesignSettings !== 'function') return false;
-    try { return await root.KenoFirebase.saveDesignSettings(s) === true; } catch (_) { return false; }
+    if (!root.MoxFirebase || typeof root.MoxFirebase.saveDesignSettings !== 'function') return false;
+    try { return await root.MoxFirebase.saveDesignSettings(s) === true; } catch (_) { return false; }
   }
 
   async function loadFromFirestore() {
-    if (!root.KenoFirebase || typeof root.KenoFirebase.loadDesignSettings !== 'function') return null;
-    try { return await root.KenoFirebase.loadDesignSettings(); } catch (_) { return null; }
+    if (!root.MoxFirebase || typeof root.MoxFirebase.loadDesignSettings !== 'function') return null;
+    try { return await root.MoxFirebase.loadDesignSettings(); } catch (_) { return null; }
   }
 
   async function init() {
@@ -207,7 +207,7 @@
     if (remote) { applySettings(remote); saveLocal(remote); }
   }
 
-  root.KenoDesign = {
+  root.MoxDesign = {
     DEFAULTS,
     current: () => ({ ...current }),
     async save(partial) {

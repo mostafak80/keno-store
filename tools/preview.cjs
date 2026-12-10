@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
   if(!/^(index\.html|style\.css|app\.js|manifest\.json|assets\/|js\/)/.test(relative))throw Error('Not found');
   const file=path.resolve(root,relative);if(!file.startsWith(root+path.sep))throw Error('Not found');
   let data=fs.readFileSync(file);
-  if(relative==='js/firebase.js')data=Buffer.from(data.toString()+'\nKenoFirebase.getConfig=()=>null;KenoFirebase.fetchLiveCatalog=async()=>null;KenoFirebase.listReviews=async()=>[];\n');
+  if(relative==='js/firebase.js')data=Buffer.from(data.toString()+'\nMoxFirebase.getConfig=()=>null;MoxFirebase.fetchLiveCatalog=async()=>null;MoxFirebase.listReviews=async()=>[];\n');
   if(relative==='index.html')data=Buffer.from(data.toString().replace('</body>',`<script>addEventListener('DOMContentLoaded',()=>{document.querySelector('#announcementText').textContent='معاينة محلية للتعديلات — لم تُنشر على الموقع بعد';});</script></body>`));
   res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.setHeader('Cache-Control','no-store');res.end(data);
  }catch(_){res.writeHead(404);res.end('Not found');}
