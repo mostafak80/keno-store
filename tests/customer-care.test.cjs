@@ -1,9 +1,9 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),{webcrypto}=require('node:crypto');
 function care(){
  const values=new Map(),window={crypto:webcrypto,localStorage:{getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)},getStoreCatalog:()=>({services:[{id:'pubg',name:'اسم طويل, لتجربة التقويم; عربي\\مع سطر\nجديد'}]})};
- const context={window,localStorage:window.localStorage,document:{getElementById:()=>null},location:{origin:'https://keno.example',pathname:'/'},TextEncoder,Date,URL,setTimeout,clearTimeout};vm.createContext(context);
+ const context={window,localStorage:window.localStorage,document:{getElementById:()=>null},location:{origin:'https://mox.example',pathname:'/'},TextEncoder,Date,URL,setTimeout,clearTimeout};vm.createContext(context);
  vm.runInContext(fs.readFileSync('js/customer-care.js','utf8').replace("  buildDialogs();root.addEventListener('DOMContentLoaded',readTrackLink);",''),context);
- return window.KenoCare;
+ return window.MoxCare;
 }
 function adapter({fail=false,order=null}={}){
  const writes=[],local=[],docs=new Map();if(order)docs.set('orders/'+order.id,order);
@@ -12,12 +12,12 @@ function adapter({fail=false,order=null}={}){
   setDoc:async(ref,data)=>{if(fail)throw Error('offline');writes.push({ref,data});},
   updateDoc:async(ref,data)=>{if(fail)throw Error('offline');writes.push({ref,data});},
   writeBatch:()=>{const batch=[];return{set:(ref,data)=>batch.push({ref,data}),update:(ref,data)=>batch.push({ref,data}),delete:ref=>batch.push({ref,deleted:true}),commit:async()=>{if(fail)throw Error('offline');writes.push(...batch);}};}};
- const window={KenoConfig:{FIREBASE_CONFIG:{apiKey:'test',projectId:'test'}},KenoCare:care(),KenoReviews:{newToken:()=> 'a'.repeat(48)},KenoOrder:{isValidWhatsAppNumber:phone=>/^\d{8,16}$/.test(phone)},KenoOrderStore:{saveOrder:async value=>{local.push(value);return true;},getOrder:async()=>null,deleteOrder:async()=>true}};
+ const window={MoxConfig:{FIREBASE_CONFIG:{apiKey:'test',projectId:'test'}},MoxCare:care(),MoxReviews:{newToken:()=> 'a'.repeat(48)},MoxOrder:{isValidWhatsAppNumber:phone=>/^\d{8,16}$/.test(phone)},MoxOrderStore:{saveOrder:async value=>{local.push(value);return true;},getOrder:async()=>null,deleteOrder:async()=>true}};
  const context={window,console:{warn(){},error(){},info(){}},testModules:modules};vm.createContext(context);
- vm.runInContext(fs.readFileSync('js/firebase.js','utf8').replace('  root.KenoFirebase = KenoFirebase;', '  firestoreModules = testModules; KenoFirebase.init = async () => ({db:{}}); root.KenoFirebase = KenoFirebase;'),context);
- return{api:window.KenoFirebase,writes,local};
+ vm.runInContext(fs.readFileSync('js/firebase.js','utf8').replace('  root.MoxFirebase = MoxFirebase;', '  firestoreModules = testModules; MoxFirebase.init = async () => ({db:{}}); root.MoxFirebase = MoxFirebase;'),context);
+ return{api:window.MoxFirebase,writes,local};
 }
-const order=()=>({id:'KENO-1234567890',trackingToken:'a'.repeat(48),reviewToken:'b'.repeat(48),status:'pending',timestamp:Date.now(),total:55,customerPhone:'201012345678',customerAccount:'secret account',receipt:{dataUrl:'private receipt'},items:[{serviceId:'pubg',planId:'pubg-1',serviceName:'ببجي',planLabel:'60 شدة',quantity:1,price:55,fulfillment:[{id:'player-id',value:'secret player'}]}]});
+const order=()=>({id:'MOX-1234567890',trackingToken:'a'.repeat(48),reviewToken:'b'.repeat(48),status:'pending',timestamp:Date.now(),total:55,customerPhone:'201012345678',customerAccount:'secret account',receipt:{dataUrl:'private receipt'},items:[{serviceId:'pubg',planId:'pubg-1',serviceName:'ببجي',planLabel:'60 شدة',quantity:1,price:55,fulfillment:[{id:'player-id',value:'secret player'}]}]});
 test('tracking projection excludes account data, contact details, receipts and review claims',()=>{
  const projection=care().projection(order()),text=JSON.stringify(projection);for(const secret of ['secret','receipt','customerPhone','reviewToken','trackingToken','fulfillment'])assert.equal(text.includes(secret),false);
  assert.equal(projection.items[0].planId,'pubg-1');
@@ -25,7 +25,7 @@ test('tracking projection excludes account data, contact details, receipts and r
 test('private tracking token is independent and links reject external origins and invalid claims',()=>{
  const api=care(),value=order();delete value.trackingToken;api.prepareOrder(value);assert.match(value.trackingToken,/^[a-f0-9]{48}$/);assert.notEqual(value.trackingToken,value.reviewToken);
  assert.equal(api.parseToken(api.trackingLink(value)),value.trackingToken);
- assert.equal(api.parseToken('https://evil.example/#track/'+value.trackingToken),'');assert.equal(api.parseToken('KENO-1234567890'),'');
+ assert.equal(api.parseToken('https://evil.example/#track/'+value.trackingToken),'');assert.equal(api.parseToken('MOX-1234567890'),'');
 });
 test('calendar exports a real future alarm and folds UTF-8 lines without leaking phone',()=>{
  const value={id:'a'.repeat(48),serviceId:'pubg',expiresAt:Date.now()+10*86400000,phone:'201012345678'};
@@ -56,9 +56,9 @@ test('cancellation writes only status and never reads private contact informatio
  const {api,writes}=adapter();await api.cancelCareRequest('a'.repeat(48));assert.equal(writes.length,1);assert.deepEqual(JSON.parse(JSON.stringify(writes[0].data)),{status:'cancelled'});
 });
 test('package details survive catalog export and do not change prices',()=>{
- const window={KenoConfig:{ICON_NAMES:new Set(['gamepad-2']),COLORS:new Set(['red'])}};const context={window,TextEncoder,URL};vm.createContext(context);
+ const window={MoxConfig:{ICON_NAMES:new Set(['gamepad-2']),COLORS:new Set(['red'])}};const context={window,TextEncoder,URL};vm.createContext(context);
  vm.runInContext(fs.readFileSync('assets/catalog.js','utf8'),context);vm.runInContext(fs.readFileSync('js/catalog-parser.js','utf8'),context);
- const data=window.KENO_CATALOG,plan=data.services[0].plans[0],price=plan.price;plan.details={accountType:'شحن رصيد',duration:'مرة واحدة',devices:'حساب واحد',activation:'بمعرف اللاعب',delivery:'بعد تأكيد الدفع',compensation:'تُراجع مع المتجر'};
- const validated=window.KenoCatalogParser.validate(data);assert.equal(validated.services[0].plans[0].details.activation,'بمعرف اللاعب');assert.equal(validated.services[0].plans[0].price,price);
- const second=window.KenoCatalogParser.validate(JSON.parse(JSON.stringify(validated)));assert.equal(second.services[0].plans[0].details.compensation,'تُراجع مع المتجر');
+ const data=window.MOX_CATALOG,plan=data.services[0].plans[0],price=plan.price;plan.details={accountType:'شحن رصيد',duration:'مرة واحدة',devices:'حساب واحد',activation:'بمعرف اللاعب',delivery:'بعد تأكيد الدفع',compensation:'تُراجع مع المتجر'};
+ const validated=window.MoxCatalogParser.validate(data);assert.equal(validated.services[0].plans[0].details.activation,'بمعرف اللاعب');assert.equal(validated.services[0].plans[0].price,price);
+ const second=window.MoxCatalogParser.validate(JSON.parse(JSON.stringify(validated)));assert.equal(second.services[0].plans[0].details.compensation,'تُراجع مع المتجر');
 });

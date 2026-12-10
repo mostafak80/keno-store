@@ -5,9 +5,9 @@
   const brands={netflix:'netflix',chatgpt:'openai',gemini:'googlegemini',music:'spotify',tiktok:'tiktok','tiktok-ads':'tiktok','instagram-ads':'instagram',roblox:'roblox','google-play':'googleplay','facebook-ads':'facebook','facebook-pages':'facebook',paypal:'paypal'};
   function artwork(service){
     const id=service.id,brand=brands[id];
-    const customImg = service.mobileImage || service.image || root.KenoServiceArt?.mobile(id) || root.KenoServiceArt?.desktop(id);
+    const customImg = service.mobileImage || service.image || root.MoxServiceArt?.mobile(id) || root.MoxServiceArt?.desktop(id);
     if(customImg){
-      return `<div class="mobile-service-art art-custom" aria-hidden="true" style="background:#080c25;">
+      return `<div class="mobile-service-art art-custom" aria-hidden="true" style="background:#181515;">
         <img src="${esc(customImg)}" alt="${esc(service.name)}" loading="lazy" style="width:100%;height:100%;object-fit:var(--kd-m-image-fit,cover);position:absolute;inset:0;">
       </div>`;
     }
@@ -22,7 +22,7 @@
     select.value=selected;
     const brand=document.querySelector('.brand');
     brand?.classList.toggle('has-custom-logo',Boolean(data.settings.logo&&data.settings.logo!=='assets/logo.png'));
-    const name=document.getElementById('mobileBrandName');if(name)name.textContent=(data.settings.storeName||'KENO STORE').toUpperCase();
+    const name=document.getElementById('mobileBrandName');if(name)name.textContent=(data.settings.storeName||'MOX STORE').toUpperCase();
   }
   document.addEventListener('DOMContentLoaded',()=>{
     const $=id=>document.getElementById(id),menu=$('mobileMoreDialog');
@@ -57,5 +57,5 @@
       $('searchInput').value=e.target.value;$('searchInput').dispatchEvent(new Event('input'));
     });
   });
-  root.KenoMobileUI={artwork,refresh};
+  root.MoxMobileUI={artwork,refresh};
 })(window);

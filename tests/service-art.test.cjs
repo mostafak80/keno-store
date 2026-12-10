@@ -9,14 +9,14 @@ vm.createContext(context);
 for (const file of ['js/config.js', 'js/image.js', 'js/service-art.js', 'js/catalog-parser.js', 'assets/catalog.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, {filename: file});
 }
-const {KenoServiceArt: art, KenoCatalogParser: parser, KENO_CATALOG: raw} = context.window;
+const {MoxServiceArt: art, MoxCatalogParser: parser, MOX_CATALOG: raw} = context.window;
 const clone = value => JSON.parse(JSON.stringify(value));
 context.document = {addEventListener(){}};
 vm.runInContext(fs.readFileSync(path.join(root,'js/mobile-ui.js'),'utf8'),context);
 
 test('mobile images have no added text even with a legacy wordmark enabled', () => {
   for (const service of parser.validate(clone(raw)).services) {
-    const html = context.window.KenoMobileUI.artwork({...service,mobileShowWordmark:true});
+    const html = context.window.MoxMobileUI.artwork({...service,mobileShowWordmark:true});
     assert.match(html, /<img /);
     assert.doesNotMatch(html, /wordmark|art-caption|<b[ >]/);
   }

@@ -1,5 +1,5 @@
 /**
- * Keno Store — GitHub REST API Client
+ * MOX STORE — GitHub REST API Client
  * Official GitHub REST API version '2022-11-28' (fixes BUG-03).
  * Manages atomic loading and publishing of assets/catalog.js.
  * Enforces in-memory token safety and handles 409 concurrency conflicts.
@@ -21,9 +21,9 @@
     let secret = token.trim();
     let busy = false;
     const base = 'https://api.github.com/repos/' + repo;
-    const catalogPath = root.KenoConfig?.CATALOG_PATH || 'assets/catalog.js';
-    const maxBytes = root.KenoConfig?.MAX_BYTES || 800000;
-    const apiVersion = root.KenoConfig?.GITHUB_API_VERSION || '2022-11-28';
+    const catalogPath = root.MoxConfig?.CATALOG_PATH || 'assets/catalog.js';
+    const maxBytes = root.MoxConfig?.MAX_BYTES || 800000;
+    const apiVersion = root.MoxConfig?.GITHUB_API_VERSION || '2022-11-28';
 
     async function request(path, options = {}) {
       if (!secret) {
@@ -91,7 +91,7 @@
         Uint8Array.from(atob(file.content.replace(/\s/g, '')), c => c.charCodeAt(0))
       );
 
-      const parsed = root.KenoCatalogParser ? root.KenoCatalogParser.parse(rawText) : null;
+      const parsed = root.MoxCatalogParser ? root.MoxCatalogParser.parse(rawText) : null;
       if (!parsed) {
         throw new Error('تعذّر تحليل بيانات ملف catalog.js الذي تم تنزيله من GitHub.');
       }
@@ -118,12 +118,12 @@
           updatedAt: new Date().toISOString()
         };
 
-        if (root.KenoCatalogParser) {
-          root.KenoCatalogParser.validate(updated);
+        if (root.MoxCatalogParser) {
+          root.MoxCatalogParser.validate(updated);
         }
 
-        const serializedSource = root.KenoCatalogParser
-          ? root.KenoCatalogParser.serialize(updated)
+        const serializedSource = root.MoxCatalogParser
+          ? root.MoxCatalogParser.serialize(updated)
           : '';
 
         // Encode to UTF-8 Base64
@@ -136,7 +136,7 @@
         const result = await request('/contents/' + catalogPath, {
           method: 'PUT',
           body: JSON.stringify({
-            message: 'Update Keno Store catalog & pricing',
+            message: 'Update MOX STORE catalog & pricing',
             content: base64Content,
             sha: currentSha,
             branch: branch
@@ -164,5 +164,5 @@
     return { load, publish, clear };
   }
 
-  root.KenoGitHub = { createGitHubClient };
+  root.MoxGitHub = { createGitHubClient };
 })(typeof window !== 'undefined' ? window : this);

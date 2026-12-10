@@ -1,0 +1,18 @@
+/* MOX STORE brand layer: black + red identity and the MOX mascot. Loaded last. */
+body.mox-motion { --mox-red:#e3141b; --mox-red-bright:#ff3d41; }
+body.mox-motion .mox-brand-banner { margin-block:18px 8px; }
+body.mox-motion .mox-brand-banner img { display:block; width:100%; height:auto; border-radius:22px; border:1px solid #ff3d4133; box-shadow:0 18px 50px #e3141b22; }
+body.mox-motion :is(.button-yellow,.header-actions .contact-trigger,.button-red) { background:var(--mox-red) !important; border-color:var(--mox-red) !important; color:#fff !important; }
+body.mox-motion :is(.button-yellow,.header-actions .contact-trigger,.button-red):hover { background:#c10f15 !important; }
+@media (max-width:780px) {
+  body.mox-motion .brand:not(.has-custom-logo) .mobile-brand-name { display:flex; align-items:center; gap:8px; color:var(--ink-heading,#fff); }
+  body.mox-motion .brand:not(.has-custom-logo) .mobile-brand-name::first-letter { color:inherit; text-shadow:none; }
+  body.mox-motion .brand:not(.has-custom-logo) .mobile-brand-name::before { content:''; flex:none; width:36px; height:36px; border-radius:50%; background:url("../icons/logo-192.png") center/cover no-repeat; }
+  body.mox-motion .mox-brand-banner { margin-block:10px 4px; } body.mox-motion .mox-brand-banner img { border-radius:16px; } }
+/* Footer now carries Facebook, Instagram and InstaPay; let the row wrap instead of overflowing small screens. */
+body.mox-motion .footer-links, body.mox-motion .footer-social-links { flex-wrap:wrap; max-width:100%; min-width:0; }
+body.mox-motion .footer-links > * { max-width:100%; min-width:0; }
+body.mox-motion .footer-links .copy-instapay-quick { overflow-wrap:anywhere; white-space:normal; }
+/* White text on red fills uses the deeper MOX red for readable contrast. */
+body.mox-motion .design-col-btn.active { background:var(--mox-red) !important; border-color:var(--mox-red) !important; color:#fff !important; }
+body.mox-motion :is(.category-tabs button[aria-pressed="true"],.pick-arrow,.content-section-count) { background:var(--mox-red) !important; border-color:var(--mox-red) !important; color:#fff !important; }

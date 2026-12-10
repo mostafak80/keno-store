@@ -2,14 +2,14 @@ const fs=require('fs'),http=require('http'),path=require('path'),assert=require(
 const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright'):'C:/Users/Mostafa/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const root=path.resolve(__dirname,'..');
 const mock=`
-KenoFirebase.init=async()=>null;
-KenoFirebase.fetchLiveCatalog=async()=>null;
-KenoFirebase.getOrders=()=>KenoOrderStore.getOrders();
-KenoFirebase.getOrder=id=>KenoOrderStore.getOrder(id);
-KenoFirebase.listReviews=async()=>[];
-KenoFirebase.listReviewSubmissions=async()=>[];
-KenoFirebase.getCurrentUser=()=>{try{return sessionStorage.getItem('test-owner')?{email:KenoConfig.ADMIN_EMAILS?.[0]||Object.keys(KenoConfig.AUTHORIZED_ADMINS)[0]}:null}catch(_){return null}};
-KenoFirebase.createOrder=async order=>{window.__savedOrder=order;await KenoOrderStore.saveOrder(order);return{success:true,cloud:false}};
+MoxFirebase.init=async()=>null;
+MoxFirebase.fetchLiveCatalog=async()=>null;
+MoxFirebase.getOrders=()=>MoxOrderStore.getOrders();
+MoxFirebase.getOrder=id=>MoxOrderStore.getOrder(id);
+MoxFirebase.listReviews=async()=>[];
+MoxFirebase.listReviewSubmissions=async()=>[];
+MoxFirebase.getCurrentUser=()=>{try{return sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS?.[0]||Object.keys(MoxConfig.AUTHORIZED_ADMINS)[0]}:null}catch(_){return null}};
+MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderStore.saveOrder(order);return{success:true,cloud:false}};
 `;
 (async()=>{
  const server=http.createServer((req,res)=>{
@@ -28,16 +28,16 @@ KenoFirebase.createOrder=async order=>{window.__savedOrder=order;await KenoOrder
   const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(8000);
   await page.goto('http://127.0.0.1:'+server.address().port);
   await page.locator('#serviceGrid .service-card').first().waitFor();
-  assert.equal(await page.locator('#serviceGrid .service-card').count(),41);
-  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://keno-store.vercel.app/');
+  assert.equal(await page.locator('#serviceGrid .service-card').count(),42);
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://mox-store.vercel.app/');
   assert.equal(await page.locator('.verified-tag').count(),0);
   for(const query of ['ببجي','Netflix']){
     await page.locator('#searchInput').fill(query);
-    await page.waitForFunction(()=>document.querySelectorAll('#serviceGrid .service-card').length<41);
+    await page.waitForFunction(()=>document.querySelectorAll('#serviceGrid .service-card').length<42);
     assert.ok(await page.locator('#serviceGrid .service-card').count()>0);
-    await page.locator('#clearSearch').click();await page.waitForFunction(()=>document.querySelectorAll('#serviceGrid .service-card').length===41);
+    await page.locator('#clearSearch').click();await page.waitForFunction(()=>document.querySelectorAll('#serviceGrid .service-card').length===42);
   }
-  await page.evaluate(()=>{KenoOrder.openWhatsApp=url=>{window.__wa=url;return true;};});
+  await page.evaluate(()=>{MoxOrder.openWhatsApp=url=>{window.__wa=url;return true;};});
   const open=async()=>{await page.locator('#picksGrid [data-open-service="pubg"]').click();await page.locator('#serviceDialog').waitFor();};
   const fill=async id=>{await page.locator('#serviceNext').click();await page.locator('#fulfill-player-id').fill(id);await page.locator('#serviceNext').click();await page.locator('#reviewConfirmed').check();};
   await open();
@@ -73,8 +73,8 @@ KenoFirebase.createOrder=async order=>{window.__savedOrder=order;await KenoOrder
   const order=await page.evaluate(()=>__savedOrder);assert.equal(order.items[0].fulfillment[0].value,'11111111');assert.equal(order.items[1].fulfillment[0].value,'33333333');
   const message=await page.evaluate(()=>decodeURIComponent(__wa));assert.match(message,/11111111/);assert.match(message,/33333333/);
   // Local admin fixture: no production identity or writes are used in this test.
-  await page.evaluate(()=>{sessionStorage.setItem('test-owner','1');location.hash='#admin'});await page.waitForFunction(()=>window.KenoAdminAuth);
-  await page.evaluate(async()=>{KenoAdminAuth.setSession('OWNER',{email:KenoFirebase.getCurrentUser().email});await ensureAdminWorkspace();});
+  await page.evaluate(()=>{sessionStorage.setItem('test-owner','1');location.hash='#admin'});await page.waitForFunction(()=>window.MoxAdminAuth);
+  await page.evaluate(async()=>{MoxAdminAuth.setSession('OWNER',{email:MoxFirebase.getCurrentUser().email});await ensureAdminWorkspace();});
   await page.locator('[data-edit-service="pubg"]').click();
   await page.locator('#fulfillmentTitle').fill('بيانات شحن تجريبية');
   await page.locator('[data-prop="hint"]').first().fill('انسخ الرقم من ملف اللاعب');
@@ -89,7 +89,7 @@ KenoFirebase.createOrder=async order=>{window.__savedOrder=order;await KenoOrder
   await page.locator('#settingsTab').click();
   await page.locator('#settingSiteUrl').locator('xpath=ancestor::details[1]').locator('summary').click();
   await page.locator('[data-content-setting]').first().locator('xpath=ancestor::details[1]').locator('summary').click();
-  await page.locator('#settingSiteUrl').fill('https://keno-store.vercel.app/');
+  await page.locator('#settingSiteUrl').fill('https://mox-store.vercel.app/');
   await page.locator('[data-content-setting]').first().fill('محتوى قابل للتعديل');
   await page.locator('#settingSiteUrl').scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(shots,'admin-content.png')});
@@ -107,10 +107,10 @@ KenoFirebase.createOrder=async order=>{window.__savedOrder=order;await KenoOrder
   }
   await page.locator('#themeToggle').click();await page.screenshot({path:path.join(shots,'light-home.png')});
   const theme=await page.getAttribute('html','data-theme');await page.reload();assert.equal(await page.getAttribute('html','data-theme'),theme);
-  await page.evaluate(()=>location.hash='#admin');await page.waitForFunction(()=>window.KenoAdminAuth);
+  await page.evaluate(()=>location.hash='#admin');await page.waitForFunction(()=>window.MoxAdminAuth);
   await page.locator('#adminWorkspace').waitFor({state:'visible'});
   assert.equal(await page.evaluate(()=>getAdminDraft().services.find(s=>s.id==='pubg').fulfillment.title),'بيانات شحن تجريبية');
-  await page.evaluate(()=>{getAdminDraft().services[0].plans[0].price+=1;saveAdminDraft();KenoFirebase.publishCatalog=async()=>{throw Error('offline test')};KenoFirebase.getIdToken=async()=>null;});
+  await page.evaluate(()=>{getAdminDraft().services[0].plans[0].price+=1;saveAdminDraft();MoxFirebase.publishCatalog=async()=>{throw Error('offline test')};MoxFirebase.getIdToken=async()=>null;});
   await page.locator('#publishButton').click();await page.locator('#confirmAccept').click();
   await page.waitForFunction(()=>document.querySelector('#adminMessage').textContent.includes('تعذر النشر'));
   assert.match(await page.locator('#draftStatus').textContent(),/لم تُنشر/);assert.equal(await page.locator('#publishButton').isEnabled(),true);

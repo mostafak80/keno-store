@@ -500,10 +500,10 @@
   border-right-style: solid;
   border-bottom-style: solid;
   border-left-style: solid;
-  border-top-color: rgb(253, 230, 138);
-  border-right-color: rgb(253, 230, 138);
-  border-bottom-color: rgb(253, 230, 138);
-  border-left-color: rgb(253, 230, 138);
+  border-top-color: rgb(252, 64, 68);
+  border-right-color: rgb(252, 64, 68);
+  border-bottom-color: rgb(252, 64, 68);
+  border-left-color: rgb(252, 64, 68);
   border-image-source: none;
   border-image-slice: 100%;
   border-image-width: 1;
@@ -517,7 +517,7 @@
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgb(254, 243, 199);
+  background-color: rgb(253, 232, 233);
   color: rgb(146, 64, 14);
   font-size: 0.875rem;
   margin-block-start: 16px;

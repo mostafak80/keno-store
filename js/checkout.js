@@ -59,7 +59,7 @@
   function setStep(next) {
     step = Math.max(1, Math.min(3, next)); stopAudio();
     $('serviceDialog').dataset.step=String(step);
-    root.KenoCare?.event('checkout_step', active?.id || '', String(step));
+    root.MoxCare?.event('checkout_step', active?.id || '', String(step));
     document.querySelectorAll('[data-journey-indicator]').forEach(el=>{
       el.classList.toggle('active',Number(el.dataset.journeyIndicator)===step);
       if(Number(el.dataset.journeyIndicator)===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
@@ -74,7 +74,7 @@
     $('addToCartBtn').hidden = step !== 3 || active?.available === false;
     $('serviceReview').textContent = format(active, values($('fulfillmentFields')), true) || 'لا توجد بيانات إضافية مطلوبة.';
     $('reviewConfirmed').checked = false;
-    audioButton($('serviceListen'), config(active).audio?.[step-1] || root.KenoCheckout.settings?.stepAudio?.[step-1]);
+    audioButton($('serviceListen'), config(active).audio?.[step-1] || root.MoxCheckout.settings?.stepAudio?.[step-1]);
     $('serviceDialog').querySelector('.checkout-scroll-body').scrollTop = 0;
     $('serviceStepLabel').focus({preventScroll:true});
   }
@@ -102,15 +102,15 @@
     });
     $('planGroups').querySelectorAll('.plan-group').forEach(el => { el.hidden = !el.querySelector('.plan-option:not([hidden])'); });
     $('planFilterStatus').textContent = count ? `${count} عرض بالسعر الموضح` : 'مفيش عروض بالميزانية دي. جرّب مبلغ أكبر أو ابعتلنا فويس.';
-    const txtAllOffers = root.KenoCheckout.settings?.content?.['dlg-all-plans-0'] || 'كل العروض';
-    const txtPicksOnly = root.KenoCheckout.settings?.content?.['dlg-picks-only-0'] || 'العروض المختارة';
+    const txtAllOffers = root.MoxCheckout.settings?.content?.['dlg-all-plans-0'] || 'كل العروض';
+    const txtPicksOnly = root.MoxCheckout.settings?.content?.['dlg-picks-only-0'] || 'العروض المختارة';
     $('allPlans').textContent = allPlans ? txtPicksOnly : txtAllOffers;
     const chosen = active.plans.find(p=>p.id === selected);
     $('budgetSelectionNotice').textContent = chosen && chosen.price > budget ? `العرض المختار سعره ${chosen.price} جنيه ويتجاوز الميزانية. اختار عرض مناسب أو عدّل الميزانية.` : '';
     $('serviceNext').disabled = Boolean(chosen && chosen.price > budget) || Boolean(active.plans.length && !chosen) || active.available === false || active.status === 'unavailable';
   }
   function open(service, settings, callback) {
-    active = service; root.KenoCheckout.settings = settings; onChange = callback;
+    active = service; root.MoxCheckout.settings = settings; onChange = callback;
     const f = config(service);
     $('accountStepTitle').textContent = f.title;
     $('accountFieldDesc').textContent = f.description;
@@ -176,5 +176,5 @@
       featuredPlanIds:[...$('featuredPlanChoices').querySelectorAll('input:checked')].map(el=>el.value),
       audio:[...$('serviceAudioEditor').querySelectorAll('[data-audio-index]')].map(el=>el.value.trim())};
   }
-  root.KenoCheckout = {config,renderFields,values,validate,format,entries,open,ready,loadEditor,readEditor,mediaEditor,readMedia,audioButton,stopAudio,filterPlans,get active(){return active;}};
+  root.MoxCheckout = {config,renderFields,values,validate,format,entries,open,ready,loadEditor,readEditor,mediaEditor,readMedia,audioButton,stopAudio,filterPlans,get active(){return active;}};
 })(window);

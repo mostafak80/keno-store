@@ -54,7 +54,7 @@
   <script src="../js/admin.js"></script>
 
   <script>
-    window.__KENO_TEST_ENV__ = true;
+    window.__MOX_TEST_ENV__ = true;
     const $ = id => document.getElementById(id);
     const results = [];
     function assert(desc, condition) {
@@ -72,13 +72,13 @@
       return origAnchorClick.apply(this, arguments);
     };
 
-    // Mock KenoFirebase methods for testing
+    // Mock MoxFirebase methods for testing
     let mockUser = null;
-    window.KenoFirebase.getCurrentUser = () => mockUser;
-    window.KenoFirebase.signInWithGoogle = async () => mockUser;
-    window.KenoFirebase.signOut = async () => { mockUser = null; };
-    window.KenoFirebase.checkAdminAuthorization = async (email) => {
-      if (email === 'admin@keno.com') {
+    window.MoxFirebase.getCurrentUser = () => mockUser;
+    window.MoxFirebase.signInWithGoogle = async () => mockUser;
+    window.MoxFirebase.signOut = async () => { mockUser = null; };
+    window.MoxFirebase.checkAdminAuthorization = async (email) => {
+      if (email === 'admin@mox.com') {
         return { authorized: true, role: 'OWNER' };
       }
       return { authorized: false };
@@ -123,8 +123,8 @@
         let isAdmin = false;
         let role = null;
         try {
-          if (window.KenoFirebase && typeof window.KenoFirebase.checkAdminAuthorization === 'function') {
-            const authCheck = await window.KenoFirebase.checkAdminAuthorization(user.email);
+          if (window.MoxFirebase && typeof window.MoxFirebase.checkAdminAuthorization === 'function') {
+            const authCheck = await window.MoxFirebase.checkAdminAuthorization(user.email);
             if (authCheck && authCheck.authorized) {
               isAdmin = true;
               role = String(authCheck.role || 'OWNER').toUpperCase();
@@ -150,16 +150,16 @@
             expiresAt: Date.now() + 3600000
           };
           try {
-            sessionStorage.setItem('keno_admin_session_v3', JSON.stringify(sessionPayload));
+            sessionStorage.setItem('mox_admin_session_v3', JSON.stringify(sessionPayload));
           } catch (_) {}
 
-          if (window.KenoAdminAuth && typeof window.KenoAdminAuth.setSession === 'function') {
-            window.KenoAdminAuth.setSession(role, sessionPayload);
+          if (window.MoxAdminAuth && typeof window.MoxAdminAuth.setSession === 'function') {
+            window.MoxAdminAuth.setSession(role, sessionPayload);
           }
         } else {
           if (adminBtn) adminBtn.hidden = true;
           if (navAdminLink) navAdminLink.hidden = true;
-          try { sessionStorage.removeItem('keno_admin_session_v3'); } catch (_) {}
+          try { sessionStorage.removeItem('mox_admin_session_v3'); } catch (_) {}
         }
       }
 
@@ -169,8 +169,8 @@
         if ($('storefront')) $('storefront').hidden = isAdminRoute;
         if ($('adminView')) $('adminView').hidden = !isAdminRoute;
 
-        if (isAdminRoute && window.KenoAdmin) {
-          window.KenoAdmin.init();
+        if (isAdminRoute && window.MoxAdmin) {
+          window.MoxAdmin.init();
         }
       }
 
@@ -189,7 +189,7 @@
       if (loginBtn) {
         loginBtn.addEventListener('click', async () => {
           loginBtn.disabled = true;
-          const user = await window.KenoFirebase.signInWithGoogle();
+          const user = await window.MoxFirebase.signInWithGoogle();
           if (user) await applyAuthState(user);
           loginBtn.disabled = false;
         });
@@ -197,8 +197,8 @@
 
       if (signOutBtn) {
         signOutBtn.addEventListener('click', async () => {
-          await window.KenoFirebase.signOut();
-          try { sessionStorage.removeItem('keno_admin_session_v3'); } catch (_) {}
+          await window.MoxFirebase.signOut();
+          try { sessionStorage.removeItem('mox_admin_session_v3'); } catch (_) {}
           await applyAuthState(null);
           location.hash = '#catalog';
           route();
@@ -228,7 +228,7 @@
       assert('7. Customer: User name displayed', $('headerUserName').textContent === 'سارة العميل');
       assert('8. Customer: Admin button STRICTLY hidden', $('headerAdminBtn').hidden);
       assert('9. Customer: Nav admin link STRICTLY hidden', $('navAdminLink').hidden);
-      assert('10. Customer: No admin session', sessionStorage.getItem('keno_admin_session_v3') === null);
+      assert('10. Customer: No admin session', sessionStorage.getItem('mox_admin_session_v3') === null);
 
       // Test 3: Logout Customer
       $('headerSignOutBtn').click();
@@ -238,7 +238,7 @@
       assert('13. Logout: Admin button hidden', $('headerAdminBtn').hidden);
 
       // Test 4: Admin signs in
-      mockUser = { email: 'admin@keno.com', displayName: 'مصطفى كينو' };
+      mockUser = { email: 'admin@mox.com', displayName: 'مصطفى موكس' };
       $('headerGoogleLoginBtn').click();
       await new Promise(r => setTimeout(r, 100));
 
@@ -246,7 +246,7 @@
       assert('15. Admin: User pill visible', !$('headerUserPill').hidden);
       assert('16. Admin: Admin button IS VISIBLE', !$('headerAdminBtn').hidden);
       assert('17. Admin: Nav admin link IS VISIBLE', !$('navAdminLink').hidden);
-      const session = JSON.parse(sessionStorage.getItem('keno_admin_session_v3') || '{}');
+      const session = JSON.parse(sessionStorage.getItem('mox_admin_session_v3') || '{}');
       assert('18. Admin: Session role is OWNER', session.role === 'OWNER');
 
       // Test 5: Click on Admin Button! (The exact issue user reported!)
@@ -265,28 +265,28 @@
       assert('24. Admin Logout: Admin button hidden', $('headerAdminBtn').hidden);
       assert('25. Admin Logout: Storefront restored', $('storefront').hidden === false);
       assert('26. Admin Logout: AdminView hidden', $('adminView').hidden === true);
-      assert('27. Admin Logout: Session cleared', sessionStorage.getItem('keno_admin_session_v3') === null);
+      assert('27. Admin Logout: Session cleared', sessionStorage.getItem('mox_admin_session_v3') === null);
 
       // Test 7: Master PIN Login (Offline / Local / Fallback)
       $('adminPinInput').value = '2026';
       $('adminPinForm').dispatchEvent(new Event('submit'));
       await new Promise(r => setTimeout(r, 100));
 
-      const pinSession = window.KenoAdmin.auth.getSession();
+      const pinSession = window.MoxAdmin.auth.getSession();
       assert('28. PIN Login: Session created with OWNER role', pinSession && pinSession.role === 'OWNER');
       assert('29. PIN Login: Admin button visible in header', !$('headerAdminBtn').hidden);
       assert('30. PIN Login: AdminWorkspace unlocked', $('adminWorkspace').hidden === false);
       assert('31. PIN Login: AdminLogin hidden', $('adminLogin').hidden === true);
-      assert('32. PIN Login: Persisted in localStorage', localStorage.getItem('keno_admin_session_v3') !== null);
+      assert('32. PIN Login: Persisted in localStorage', localStorage.getItem('mox_admin_session_v3') !== null);
 
       // Test 8: Logout from PIN Session
-      window.KenoAdmin.auth.logout();
-      assert('33. PIN Logout: Storage cleared', localStorage.getItem('keno_admin_session_v3') === null);
+      window.MoxAdmin.auth.logout();
+      assert('33. PIN Logout: Storage cleared', localStorage.getItem('mox_admin_session_v3') === null);
 
       // Test 9: Wrong PIN rejection
       let pinErrorCaught = false;
       try {
-        window.KenoAdmin.auth.loginWithPin('wrong-pin');
+        window.MoxAdmin.auth.loginWithPin('wrong-pin');
       } catch (e) {
         pinErrorCaught = true;
       }

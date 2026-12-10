@@ -8,10 +8,10 @@
   const labels = {pending:'بانتظار تأكيد الدفع',paid:'تم تأكيد الدفع',processing:'جاري التنفيذ',delivered:'تم التسليم',cancelled:'تم إلغاء الطلب'};
   const memory = new Map(), seen = new Set();
   let catalog, hubTab = 'orders', trackingUnsubscribe, requestTarget, lastTrack = '', adminBusy = false;
-  function read(key, fallback) { try { return JSON.parse(localStorage.getItem('keno.care.'+key)) ?? fallback; } catch (_) { return memory.get(key) ?? fallback; } }
-  function write(key, value) { memory.set(key,value); try { localStorage.setItem('keno.care.'+key,JSON.stringify(value)); return true; } catch (_) { return false; } }
+  function read(key, fallback) { try { return JSON.parse(localStorage.getItem('mox.care.'+key)) ?? fallback; } catch (_) { return memory.get(key) ?? fallback; } }
+  function write(key, value) { memory.set(key,value); try { localStorage.setItem('mox.care.'+key,JSON.stringify(value)); return true; } catch (_) { return false; } }
   function token() { const bytes=new Uint8Array(24); root.crypto.getRandomValues(bytes); return [...bytes].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-  function current() { return root.getStoreCatalog?.() || catalog || root.KENO_CATALOG; }
+  function current() { return root.getStoreCatalog?.() || catalog || root.MOX_CATALOG; }
   function message(text) { root.showToast?.(text); }
   function deadline(promise) { let timer; return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('تعذر تأكيد الاتصال الآن. حاول مرة أخرى.')),9000);})]).finally(()=>clearTimeout(timer)); }
   function icon(name) { return `<i data-icon="${name}"></i>`; }
@@ -31,13 +31,13 @@
   }
   function updateCount() { if ($('careOrderCount')) $('careOrderCount').textContent=read('orders',[]).length; }
   function event(name, serviceId='', step='', unique='') {
-    if (location.hash.startsWith('#admin') || root.KenoFirebase?.getCurrentUser?.()) return;
+    if (location.hash.startsWith('#admin') || root.MoxFirebase?.getCurrentUser?.()) return;
     const supported=['service_view','checkout_step','cart_step','whatsapp_open','reorder'];
     if (!supported.includes(name)) return;
     const key=[name,serviceId,step,unique].join(':'); if(seen.has(key))return; seen.add(key);
     const list=read('events',[]), entry={id:token(),name,serviceId:String(serviceId).slice(0,80),step:String(step).slice(0,3),timestamp:Date.now()};
     write('events',[...list,entry].slice(-500));
-    if(seen.size<=100) root.KenoFirebase?.recordCareEvent?.(entry).catch(()=>{});
+    if(seen.size<=100) root.MoxFirebase?.recordCareEvent?.(entry).catch(()=>{});
   }
   function whatsappOpened(order) { remember(order); event('whatsapp_open',order.type==='cart'?'':order.items[0]?.serviceId || '', '', order.id); }
   function refresh(data) { catalog=data;updateCount();if($('customerHub')?.open&&hubTab==='alerts')renderAlerts(); }
@@ -55,13 +55,13 @@
   function readPlanEditor() { return Object.fromEntries(Object.keys(detailLabels).map(key=>[key,$('careDetail-'+key)?.value.trim()||''])); }
   function buildDialogs() {
     document.body.insertAdjacentHTML('beforeend',`
-      <dialog id="customerHub" class="care-dialog" aria-labelledby="customerHubTitle"><div class="care-dialog-head"><div><span class="care-kicker">كينو معاك</span><h2 id="customerHubTitle">طلباتي وتنبيهاتي</h2></div><button type="button" class="icon-btn" data-care-close="customerHub" aria-label="إغلاق طلباتي">${icon('x')}</button></div>
+      <dialog id="customerHub" class="care-dialog" aria-labelledby="customerHubTitle"><div class="care-dialog-head"><div><span class="care-kicker">موكس معاك</span><h2 id="customerHubTitle">طلباتي وتنبيهاتي</h2></div><button type="button" class="icon-btn" data-care-close="customerHub" aria-label="إغلاق طلباتي">${icon('x')}</button></div>
         <div class="care-hub-tabs" role="tablist" aria-label="خدمات العملاء"><button id="careOrdersTab" type="button" role="tab" aria-selected="true" aria-controls="careOrdersPanel" data-care-tab="orders">${icon('shopping-bag')} طلباتي</button><button id="careTrackingTab" type="button" role="tab" aria-selected="false" aria-controls="careTrackingPanel" tabindex="-1" data-care-tab="tracking">${icon('map-pin')} متابعة طلب</button><button id="careAlertsTab" type="button" role="tab" aria-selected="false" aria-controls="careAlertsPanel" tabindex="-1" data-care-tab="alerts">${icon('bell')} تنبيهاتي</button></div>
         <div class="care-dialog-body"><section id="careOrdersPanel" role="tabpanel" aria-labelledby="careOrdersTab"><p class="care-muted">طلباتك المحفوظة على هذا الجهاز. احتفظ برابط المتابعة لفتح الطلب من جهاز آخر.</p><div id="careOrdersList"></div></section>
         <section id="careTrackingPanel" role="tabpanel" aria-labelledby="careTrackingTab" hidden><form id="careTrackingForm"><label for="careTrackingInput">رابط المتابعة الخاص بطلبك</label><div class="care-inline-form"><input id="careTrackingInput" required dir="ltr" maxlength="2000" placeholder="الصق رابط المتابعة هنا" autocomplete="off"><button class="button button-yellow" type="submit">تابع الطلب</button></div><small class="care-muted">هتلاقي الرابط في رسالة طلبك على واتساب. احتفظ به لنفسك.</small></form><p id="careTrackingStatus" role="status" aria-live="polite"></p><div id="careTrackingResult"></div></section>
         <section id="careAlertsPanel" role="tabpanel" aria-labelledby="careAlertsTab" hidden><div id="careAlertsList"></div></section></div>
       </dialog>
-      <dialog id="careRequestDialog" class="care-dialog care-request-dialog" aria-labelledby="careRequestTitle"><div class="care-dialog-head"><h2 id="careRequestTitle">تنبيه التوفر</h2><button type="button" class="icon-btn" data-care-close="careRequestDialog" aria-label="إغلاق طلب التنبيه">${icon('x')}</button></div><form id="careRequestForm" class="care-dialog-body"><p id="careRequestDescription"></p><div class="care-form-stack"><label>الخدمة أو العرض<select id="careRequestItem"></select></label><label id="careExpiryLabel" hidden>تاريخ انتهاء الاشتراك<input id="careExpiry" type="date"></label><label>رقم واتساب (اختياري للتذكير بالتجديد)<input id="careRequestPhone" type="tel" dir="ltr" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010xxxxxxxx"></label><label class="care-check"><input id="careRequestConsent" type="checkbox"><span>أوافق أن يتواصل كينو معي على الرقم ده بخصوص هذا التنبيه فقط.</span></label><p class="care-muted" id="careRequestHint"></p><p id="careRequestStatus" role="status" aria-live="polite"></p><button id="careRequestSubmit" type="submit" class="button button-yellow">حفظ التنبيه</button></div></form></dialog>`);
+      <dialog id="careRequestDialog" class="care-dialog care-request-dialog" aria-labelledby="careRequestTitle"><div class="care-dialog-head"><h2 id="careRequestTitle">تنبيه التوفر</h2><button type="button" class="icon-btn" data-care-close="careRequestDialog" aria-label="إغلاق طلب التنبيه">${icon('x')}</button></div><form id="careRequestForm" class="care-dialog-body"><p id="careRequestDescription"></p><div class="care-form-stack"><label>الخدمة أو العرض<select id="careRequestItem"></select></label><label id="careExpiryLabel" hidden>تاريخ انتهاء الاشتراك<input id="careExpiry" type="date"></label><label>رقم واتساب (اختياري للتذكير بالتجديد)<input id="careRequestPhone" type="tel" dir="ltr" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010xxxxxxxx"></label><label class="care-check"><input id="careRequestConsent" type="checkbox"><span>أوافق أن يتواصل موكس معي على الرقم ده بخصوص هذا التنبيه فقط.</span></label><p class="care-muted" id="careRequestHint"></p><p id="careRequestStatus" role="status" aria-live="polite"></p><button id="careRequestSubmit" type="submit" class="button button-yellow">حفظ التنبيه</button></div></form></dialog>`);
     $('customerHub').addEventListener('close',()=>{trackGeneration++;trackingUnsubscribe?.();trackingUnsubscribe=null;});
     $('careRequestForm').addEventListener('submit',submitRequest);
     $('careTrackingForm').addEventListener('submit',e=>{e.preventDefault();track($('careTrackingInput').value);});
@@ -102,16 +102,16 @@
     const claim=parseToken(value);if(!claim){$('careTrackingResult').innerHTML='';$('careTrackingStatus').textContent='الصق رابط المتابعة الصحيح من رسالة طلبك.';return;}
     $('careTrackingResult').innerHTML='';$('careTrackingStatus').textContent='جاري التحقق من آخر تحديث…';
     try {
-      const order=await deadline(root.KenoFirebase.getTracking(claim));if(generation!==trackGeneration)return;
-      if(!order)throw new Error('لم نجد هذا الطلب. تأكد من الرابط أو تواصل مع كينو.');
+      const order=await deadline(root.MoxFirebase.getTracking(claim));if(generation!==trackGeneration)return;
+      if(!order)throw new Error('لم نجد هذا الطلب. تأكد من الرابط أو تواصل مع موكس.');
       const full={...order,trackingToken:claim,cloud:true};remember(full);renderTracking(full,true);$('careTrackingStatus').textContent='آخر حالة محفوظة لدى المتجر.';
-      const unsubscribe=await root.KenoFirebase.subscribeTracking(claim, next=>{if(generation!==trackGeneration||hubTab!=='tracking')return;if(next){const updated={...next,trackingToken:claim,cloud:true};remember(updated);renderTracking(updated,true);}else{$('careTrackingResult').innerHTML='';$('careTrackingStatus').textContent='لم يعد الطلب متاحًا عبر هذا الرابط. تواصل مع كينو.';}},()=>{if(generation===trackGeneration)$('careTrackingStatus').textContent='توقفت التحديثات المباشرة. المعروض هو آخر تحديث وصل؛ يمكنك إعادة المحاولة.';});
+      const unsubscribe=await root.MoxFirebase.subscribeTracking(claim, next=>{if(generation!==trackGeneration||hubTab!=='tracking')return;if(next){const updated={...next,trackingToken:claim,cloud:true};remember(updated);renderTracking(updated,true);}else{$('careTrackingResult').innerHTML='';$('careTrackingStatus').textContent='لم يعد الطلب متاحًا عبر هذا الرابط. تواصل مع موكس.';}},()=>{if(generation===trackGeneration)$('careTrackingStatus').textContent='توقفت التحديثات المباشرة. المعروض هو آخر تحديث وصل؛ يمكنك إعادة المحاولة.';});
       if(generation!==trackGeneration||!$('customerHub').open)unsubscribe?.();else trackingUnsubscribe=unsubscribe;
     } catch(error) {
       if(generation!==trackGeneration)return;
       const saved=read('orders',[]).find(o=>o.trackingToken===claim);
       if(saved){renderTracking(saved,false);$('careTrackingStatus').textContent='تعذر الوصول للسحابة. المعروض نسخة محفوظة على جهازك، وليست تأكيدًا للحالة الحالية.';}
-      else {$('careTrackingStatus').textContent='تعذر تأكيد حالة الطلب. راجع الرابط والاتصال أو تواصل مع كينو.';}
+      else {$('careTrackingStatus').textContent='تعذر تأكيد حالة الطلب. راجع الرابط والاتصال أو تواصل مع موكس.';}
     }
     hydrate();
   }
@@ -130,9 +130,9 @@
     $('careRequestDescription').textContent=kind==='renewal'?'حدد تاريخ انتهاء اشتراكك الفعلي. هنجهز تذكيرًا قبل الموعد بيومين.':service?.name||'تنبيه توفر الخدمة';
     $('careExpiryLabel').hidden=kind!=='renewal';$('careExpiry').required=kind==='renewal';$('careExpiry').min=new Date().toLocaleDateString('en-CA');$('careExpiry').value='';
     $('careRequestPhone').value='';$('careRequestConsent').checked=false;$('careRequestStatus').textContent='';
-    $('careRequestHint').textContent=kind==='renewal'?'يمكنك إضافة التذكير إلى تقويمك. لو كتبت رقمك ووافقت، هيوصل طلب التذكير لفريق كينو أيضًا.':'رقمك يستخدم للتواصل عن العرض ده فقط. التنبيه هيظهر هنا أيضًا عند عودة العرض.';
+    $('careRequestHint').textContent=kind==='renewal'?'يمكنك إضافة التذكير إلى تقويمك. لو كتبت رقمك ووافقت، هيوصل طلب التذكير لفريق موكس أيضًا.':'رقمك يستخدم للتواصل عن العرض ده فقط. التنبيه هيظهر هنا أيضًا عند عودة العرض.';
     const items=kind==='renewal'?(order.items||[]).map((it,index)=>({id:String(index),label:it.serviceName+' — '+it.planLabel})):
-      (planId?service.plans.filter(p=>p.id===planId):service.plans.filter(p=>!p.available||!root.KenoOrder.isAvailable(service))).map(p=>({id:p.id,label:p.label}));
+      (planId?service.plans.filter(p=>p.id===planId):service.plans.filter(p=>!p.available||!root.MoxOrder.isAvailable(service))).map(p=>({id:p.id,label:p.label}));
     if(kind==='availability')items.unshift({id:'',label:'الخدمة — أي عرض متاح'});
     $('careRequestItem').innerHTML=items.map(i=>`<option value="${esc(i.id)}">${esc(i.label)}</option>`).join('');
     if(kind==='availability'&&planId)$('careRequestItem').value=planId;
@@ -140,8 +140,8 @@
   }
   async function submitRequest(e) {
     e.preventDefault();const target=requestTarget,button=$('careRequestSubmit');if(button.disabled||!target)return;
-    const phone=root.KenoOrder.cleanWhatsAppNumber($('careRequestPhone').value),consent=$('careRequestConsent').checked;
-    if((phone&&!root.KenoOrder.isValidWhatsAppNumber(phone))||(phone&&!consent)||(target.kind==='availability'&&(!phone||!consent))) {
+    const phone=root.MoxOrder.cleanWhatsAppNumber($('careRequestPhone').value),consent=$('careRequestConsent').checked;
+    if((phone&&!root.MoxOrder.isValidWhatsAppNumber(phone))||(phone&&!consent)||(target.kind==='availability'&&(!phone||!consent))) {
       $('careRequestStatus').textContent=!phone?'اكتب رقم واتساب ووافق على التواصل بخصوص العرض.':!consent?'وافق على التواصل بهذا الرقم، أو امسح الرقم للتذكير على تقويمك فقط.':'راجع رقم واتساب.';return;
     }
     const itemIndex=Number($('careRequestItem').value),item=target.kind==='renewal'?target.order.items[itemIndex]:null;
@@ -152,15 +152,15 @@
     if(duplicate){$('careRequestStatus').textContent='التنبيه ده محفوظ بالفعل في تنبيهاتي.';return;}
     button.disabled=true;$('careRequestStatus').textContent='جاري حفظ التنبيه…';
     try {
-      if(phone)await deadline(root.KenoFirebase.createCareRequest(record));
+      if(phone)await deadline(root.MoxFirebase.createCareRequest(record));
       const stored=write('requests',[record,...read('requests',[])].slice(0,100));
       if(!stored&&!phone)throw new Error('المتصفح لا يسمح بحفظ التنبيه. اسمح بالتخزين ثم حاول مرة أخرى.');
       $('careRequestDialog').close();if(target.kind==='renewal')downloadCalendar(record);openHub('alerts');
-      message(phone?'وصل طلب التنبيه لكينو.':'تم حفظ التذكير وتجهيز ملف التقويم.');
+      message(phone?'وصل طلب التنبيه لموكس.':'تم حفظ التذكير وتجهيز ملف التقويم.');
     } catch(error){$('careRequestStatus').textContent='لم نتمكن من تأكيد حفظ التنبيه. '+error.message;}
     finally{button.disabled=false;}
   }
-  function isAvailable(record) {const service=current()?.services.find(s=>s.id===record.serviceId);return root.KenoOrder.isAvailable(service)&&(!record.planId?(!service.plans.length||service.plans.some(p=>p.available)):service.plans.some(p=>p.id===record.planId&&p.available));}
+  function isAvailable(record) {const service=current()?.services.find(s=>s.id===record.serviceId);return root.MoxOrder.isAvailable(service)&&(!record.planId?(!service.plans.length||service.plans.some(p=>p.available)):service.plans.some(p=>p.id===record.planId&&p.available));}
   function renderAlerts() {
     const requests=read('requests',[]).filter(r=>r.status!=='cancelled');
     $('careAlertsList').innerHTML=requests.length?requests.map(r=>{
@@ -172,11 +172,11 @@
     const fmt=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
     const clean=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
     const service=current()?.services.find(s=>s.id===record.serviceId),start=record.expiresAt,alarm=Math.max(Date.now()+60000,start-2*86400000);
-    const body=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Keno Store//Renewals//AR\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:${record.id}@keno-store\r\nDTSTAMP:${fmt(Date.now())}\r\nDTSTART:${fmt(start)}\r\nDTEND:${fmt(start+1800000)}\r\nSUMMARY:${clean('تجديد '+(service?.name||'اشتراك كينو'))}\r\nDESCRIPTION:${clean('راجع سعر العرض الحالي وتواصل مع كينو لتأكيد التجديد.')}\r\nURL:${location.origin}${location.pathname}#service/${encodeURIComponent(record.serviceId)}\r\nBEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:${fmt(alarm)}\r\nACTION:DISPLAY\r\nDESCRIPTION:موعد تجديد اشتراك كينو\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+    const body=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//MOX STORE//Renewals//AR\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:${record.id}@mox-store\r\nDTSTAMP:${fmt(Date.now())}\r\nDTSTART:${fmt(start)}\r\nDTEND:${fmt(start+1800000)}\r\nSUMMARY:${clean('تجديد '+(service?.name||'اشتراك موكس'))}\r\nDESCRIPTION:${clean('راجع سعر العرض الحالي وتواصل مع موكس لتأكيد التجديد.')}\r\nURL:${location.origin}${location.pathname}#service/${encodeURIComponent(record.serviceId)}\r\nBEGIN:VALARM\r\nTRIGGER;VALUE=DATE-TIME:${fmt(alarm)}\r\nACTION:DISPLAY\r\nDESCRIPTION:موعد تجديد اشتراك موكس\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
     // RFC 5545 folds lines at 75 UTF-8 octets, including continuation whitespace.
     return body.split('\r\n').map(line=>{let output='',bytes=0;for(const char of line){const size=new TextEncoder().encode(char).length;if(bytes+size>73){output+='\r\n ';bytes=1;}output+=char;bytes+=size;}return output;}).join('\r\n');
   }
-  function downloadCalendar(record) {const url=URL.createObjectURL(new Blob([calendar(record)],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='keno-renewal.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  function downloadCalendar(record) {const url=URL.createObjectURL(new Blob([calendar(record)],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='mox-renewal.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   async function handleClick(e) {
     const button=e.target.closest('button,[data-care-open-alert]');if(!button)return;
     if(button.dataset.careClose){$(button.dataset.careClose).close();return;}
@@ -186,15 +186,15 @@
     for(const action of ['track','repeat','copy','renew']) {
       const id=button.dataset['care'+action[0].toUpperCase()+action.slice(1)];if(!id)continue;const saved=getSaved(id);if(!saved)return;
       if(action==='track'){openHub('tracking');if(saved.trackingToken){$('careTrackingInput').value=trackingLink(saved);track(saved.trackingToken);}else{$('careTrackingStatus').textContent='الطلب قديم. تواصل مع المتجر للحصول على رابط متابعة.';}}
-      if(action==='copy'){const ok=await root.KenoOrder.copyToClipboard(trackingLink(saved));message(ok?'تم نسخ رابط المتابعة الخاص بك.':'تعذر النسخ. افتح متابعة الطلب وانسخ الرابط.');}
+      if(action==='copy'){const ok=await root.MoxOrder.copyToClipboard(trackingLink(saved));message(ok?'تم نسخ رابط المتابعة الخاص بك.':'تعذر النسخ. افتح متابعة الطلب وانسخ الرابط.');}
       if(action==='renew')openRequest('renewal',saved.items[0]?.serviceId,'',saved);
-      if(action==='repeat'){const local=await root.KenoOrderStore.getOrder(saved.id);$('customerHub').close();if(root.repeatKenoOrder(local||saved))event('reorder',saved.items[0]?.serviceId||'');}
+      if(action==='repeat'){const local=await root.MoxOrderStore.getOrder(saved.id);$('customerHub').close();if(root.repeatMoxOrder(local||saved))event('reorder',saved.items[0]?.serviceId||'');}
       return;
     }
     if(button.dataset.careCalendar){const r=read('requests',[]).find(r=>r.id===button.dataset.careCalendar);if(r)downloadCalendar(r);return;}
-    if(button.dataset.careCancelRequest){const requests=read('requests',[]),r=requests.find(r=>r.id===button.dataset.careCancelRequest);if(!r)return;button.disabled=true;try{if(r.phone)await deadline(root.KenoFirebase.cancelCareRequest(r.id));r.status='cancelled';write('requests',requests);renderAlerts();message(r.kind==='renewal'?'تم إلغاء التنبيه. لو أضفت التذكير لتقويمك، احذفه من التقويم أيضًا.':'تم إلغاء تنبيه التوفر.');}catch(_){message('لم يتأكد إلغاء التنبيه. حاول مرة أخرى.');button.disabled=false;}return;}
+    if(button.dataset.careCancelRequest){const requests=read('requests',[]),r=requests.find(r=>r.id===button.dataset.careCancelRequest);if(!r)return;button.disabled=true;try{if(r.phone)await deadline(root.MoxFirebase.cancelCareRequest(r.id));r.status='cancelled';write('requests',requests);renderAlerts();message(r.kind==='renewal'?'تم إلغاء التنبيه. لو أضفت التذكير لتقويمك، احذفه من التقويم أيضًا.':'تم إلغاء تنبيه التوفر.');}catch(_){message('لم يتأكد إلغاء التنبيه. حاول مرة أخرى.');button.disabled=false;}return;}
     if(button.dataset.careContact){contactRequest(button.dataset.careContact);return;}
-    if(button.dataset.careDismiss){button.disabled=true;try{await root.KenoFirebase.closeCareRequest(button.dataset.careDismiss);await renderAdmin();}catch(_){message('تعذر حفظ حالة التنبيه.');button.disabled=false;}}
+    if(button.dataset.careDismiss){button.disabled=true;try{await root.MoxFirebase.closeCareRequest(button.dataset.careDismiss);await renderAdmin();}catch(_){message('تعذر حفظ حالة التنبيه.');button.disabled=false;}}
   }
   let adminRequests=[];
   function renderOrderAdmin(order) {
@@ -208,8 +208,8 @@
       const input=$('careExpectedAt').value,expectedAt=input?new Date(input).getTime():0;
       $('careSaveSchedule').disabled=true;$('careCopyAdminTracking').disabled=true;
       try {
-        if(!order.trackingToken||order.expectedAt!==expectedAt)order=await deadline(root.KenoFirebase.saveTrackingSchedule(order.id,expectedAt));
-        if(copy){const ok=await root.KenoOrder.copyToClipboard(trackingLink(order));$('careScheduleStatus').textContent=ok?'تم نسخ الرابط الخاص بالعميل.':'تعذر النسخ. حاول مرة أخرى.';}
+        if(!order.trackingToken||order.expectedAt!==expectedAt)order=await deadline(root.MoxFirebase.saveTrackingSchedule(order.id,expectedAt));
+        if(copy){const ok=await root.MoxOrder.copyToClipboard(trackingLink(order));$('careScheduleStatus').textContent=ok?'تم نسخ الرابط الخاص بالعميل.':'تعذر النسخ. حاول مرة أخرى.';}
         else $('careScheduleStatus').textContent='تم حفظ موعد التنفيذ وتحديث صفحة العميل.';
       }catch(_) {$('careScheduleStatus').textContent='لم يتأكد حفظ التغيير. راجع الاتصال والصلاحيات وحاول مرة أخرى.';}
       finally{$('careSaveSchedule').disabled=false;$('careCopyAdminTracking').disabled=false;}
@@ -218,16 +218,16 @@
   }
   async function contactRequest(id) {
     let request;
-    try {request=await deadline(root.KenoFirebase.getCareRequest(id));}catch(_){message('تعذر التحقق من موافقة العميل الآن. حدّث البيانات وحاول مرة أخرى.');return;}
+    try {request=await deadline(root.MoxFirebase.getCareRequest(id));}catch(_){message('تعذر التحقق من موافقة العميل الآن. حدّث البيانات وحاول مرة أخرى.');return;}
     if(!request?.consent||request.status!=='pending'){message('التنبيه اتلغى أو انتهت متابعته. حدّث البيانات قبل التواصل.');return;}
     const service=current().services.find(s=>s.id===request.serviceId),plan=service?.plans.find(p=>p.id===request.planId);
-    const text=request.kind==='availability'?`مرحبًا، طلبت تنبيهًا عند توفر ${service?.name||'الخدمة'}${plan?' — '+plan.label:''}. العرض متاح الآن، راجع السعر الحالي قبل تأكيد الطلب: ${location.origin}${location.pathname}#service/${request.serviceId}`:`مرحبًا، ده تذكير التجديد اللي طلبته لاشتراك ${service?.name||'كينو'}، تاريخ الانتهاء ${date(request.expiresAt)}. تواصل معنا لتأكيد العرض والسعر الحالي.`;
-    root.KenoOrder.openWhatsApp(root.KenoOrder.formatWhatsAppUrl(request.phone,text));
+    const text=request.kind==='availability'?`مرحبًا، طلبت تنبيهًا عند توفر ${service?.name||'الخدمة'}${plan?' — '+plan.label:''}. العرض متاح الآن، راجع السعر الحالي قبل تأكيد الطلب: ${location.origin}${location.pathname}#service/${request.serviceId}`:`مرحبًا، ده تذكير التجديد اللي طلبته لاشتراك ${service?.name||'موكس'}، تاريخ الانتهاء ${date(request.expiresAt)}. تواصل معنا لتأكيد العرض والسعر الحالي.`;
+    root.MoxOrder.openWhatsApp(root.MoxOrder.formatWhatsAppUrl(request.phone,text));
   }
   async function renderAdmin() {
     if(adminBusy)return;adminBusy=true;$('refreshCareAdmin').disabled=true;$('careAdminStatus').textContent='جاري تحميل الإحصائيات والتنبيهات…';
     try {
-      const result=await deadline(root.KenoFirebase.getCareDashboard());adminRequests=result.requests;
+      const result=await deadline(root.MoxFirebase.getCareDashboard());adminRequests=result.requests;
       const events=result.events,counts=name=>events.filter(e=>e.name===name).length;
       const orders=result.orders,delivered=orders.filter(o=>o.status==='delivered');
       const values=[['فتح خدمة',counts('service_view')],['بيانات الطلب',events.filter(e=>e.name==='checkout_step'&&e.step==='2').length],['مراجعة الطلب',events.filter(e=>e.name==='checkout_step'&&e.step==='3').length],['فتح واتساب',counts('whatsapp_open')],['طلبات مسلّمة',delivered.length]];
@@ -244,6 +244,6 @@
       for(const id of ['careAnalytics','carePopular','careWaitlist','careRenewals'])$(id).innerHTML='';
     } finally {adminBusy=false;$('refreshCareAdmin').disabled=false;}
   }
-  root.KenoCare={refresh,openService,loadPlanEditor,readPlanEditor,prepareOrder,trackingLink,projection,remember,whatsappOpened,event,renderAdmin,renderOrderAdmin,calendar,parseToken};
+  root.MoxCare={refresh,openService,loadPlanEditor,readPlanEditor,prepareOrder,trackingLink,projection,remember,whatsappOpened,event,renderAdmin,renderOrderAdmin,calendar,parseToken};
   buildDialogs();root.addEventListener('DOMContentLoaded',readTrackLink);
 })(window);

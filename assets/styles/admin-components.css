@@ -174,7 +174,7 @@
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgba(15, 23, 42, 0.7);
+  background-color: rgba(30, 27, 27, 0.7);
   backdrop-filter: blur(6px);
 }
 
@@ -206,10 +206,10 @@
   border-right-style: solid;
   border-bottom-style: solid;
   border-left-style: solid;
-  border-top-color: rgb(30, 41, 59);
-  border-right-color: rgb(30, 41, 59);
-  border-bottom-color: rgb(30, 41, 59);
-  border-left-color: rgb(30, 41, 59);
+  border-top-color: rgb(47, 42, 42);
+  border-right-color: rgb(47, 42, 42);
+  border-bottom-color: rgb(47, 42, 42);
+  border-left-color: rgb(47, 42, 42);
   border-image-source: none;
   border-image-slice: 100%;
   border-image-width: 1;
@@ -497,7 +497,7 @@
 }
 
 .editor-role-badge {
-  color: rgb(162, 28, 175);
+  color: rgb(185, 18, 21);
   border-top-width: 1px;
   border-right-width: 1px;
   border-bottom-width: 1px;
@@ -506,10 +506,10 @@
   border-right-style: solid;
   border-bottom-style: solid;
   border-left-style: solid;
-  border-top-color: rgb(240, 171, 252);
-  border-right-color: rgb(240, 171, 252);
-  border-bottom-color: rgb(240, 171, 252);
-  border-left-color: rgb(240, 171, 252);
+  border-top-color: rgb(252, 181, 182);
+  border-right-color: rgb(252, 181, 182);
+  border-bottom-color: rgb(252, 181, 182);
+  border-left-color: rgb(252, 181, 182);
   border-image-source: none;
   border-image-slice: 100%;
   border-image-width: 1;
@@ -836,8 +836,8 @@
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgba(168, 85, 247, 0.12);
-  color: rgb(168, 85, 247);
+  background-color: rgba(246, 70, 73, 0.12);
+  color: rgb(246, 70, 73);
 }
 
 .kpi-info {
@@ -879,7 +879,7 @@
   background-origin: initial;
   background-clip: initial;
   background-color: rgba(245, 158, 11, 0.14);
-  color: rgb(251, 191, 36);
+  color: rgb(251, 36, 40);
   border-top-width: 1px;
   border-right-width: 1px;
   border-bottom-width: 1px;
@@ -938,8 +938,8 @@
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgba(168, 85, 247, 0.14);
-  color: rgb(192, 132, 252);
+  background-color: rgba(246, 70, 73, 0.14);
+  color: rgb(250, 66, 69);
   border-top-width: 1px;
   border-right-width: 1px;
   border-bottom-width: 1px;
@@ -948,10 +948,10 @@
   border-right-style: solid;
   border-bottom-style: solid;
   border-left-style: solid;
-  border-top-color: rgba(168, 85, 247, 0.3);
-  border-right-color: rgba(168, 85, 247, 0.3);
-  border-bottom-color: rgba(168, 85, 247, 0.3);
-  border-left-color: rgba(168, 85, 247, 0.3);
+  border-top-color: rgba(246, 70, 73, 0.3);
+  border-right-color: rgba(246, 70, 73, 0.3);
+  border-bottom-color: rgba(246, 70, 73, 0.3);
+  border-left-color: rgba(246, 70, 73, 0.3);
   border-image-source: none;
   border-image-slice: 100%;
   border-image-width: 1;
@@ -1414,7 +1414,7 @@
   background-attachment: initial;
   background-origin: initial;
   background-clip: initial;
-  background-color: rgba(15, 23, 42, 0.88);
+  background-color: rgba(30, 27, 27, 0.88);
   color: var(--ink);
   font-size: 0.7rem;
   font-weight: 800;
@@ -1714,11 +1714,11 @@
 }
 
 .table-action-btn.duplicate-btn:hover {
-  color: rgb(202, 138, 4);
-  border-top-color: rgb(254, 240, 138);
-  border-right-color: rgb(254, 240, 138);
-  border-bottom-color: rgb(254, 240, 138);
-  border-left-color: rgb(254, 240, 138);
+  color: rgb(202, 4, 8);
+  border-top-color: rgb(253, 63, 66);
+  border-right-color: rgb(253, 63, 66);
+  border-bottom-color: rgb(253, 63, 66);
+  border-left-color: rgb(253, 63, 66);
 }
 
 .table-action-btn.delete-btn:hover {
@@ -2007,8 +2007,8 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 20px 20px 16px;
-  border-bottom: 1px solid var(--border, #23262e);
-  background: var(--surface, #16181d);
+  border-bottom: 1px solid var(--border, #2b2626);
+  background: var(--surface, #1b1818);
 }
 
 .simg-panel-title {
@@ -2021,7 +2021,7 @@
 .simg-panel-title > svg {
   width: 32px;
   height: 32px;
-  color: #a855f7;
+  color: #f64649;
   flex-shrink: 0;
 }
 
@@ -2031,8 +2031,8 @@
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 12px;
   padding: 16px 20px;
-  background: color-mix(in srgb, var(--surface, #16181d) 80%, transparent);
-  border-bottom: 1px solid var(--border, #23262e);
+  background: color-mix(in srgb, var(--surface, #1b1818) 80%, transparent);
+  border-bottom: 1px solid var(--border, #2b2626);
 }
 
 .simg-specs-card {
@@ -2040,15 +2040,15 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px 16px;
-  background: var(--card, #1a1c22);
-  border: 1px solid var(--border, #23262e);
+  background: var(--card, #201c1c);
+  border: 1px solid var(--border, #2b2626);
   border-radius: 12px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .simg-specs-card:hover {
-  border-color: color-mix(in srgb, #a855f7 40%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, #a855f7 20%, transparent);
+  border-color: color-mix(in srgb, #f64649 40%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, #f64649 20%, transparent);
 }
 
 .simg-specs-icon {
@@ -2135,8 +2135,8 @@
 
 /* Service Image Card */
 .simg-card {
-  background: var(--card, #1a1c22);
-  border: 1.5px solid var(--border, #23262e);
+  background: var(--card, #201c1c);
+  border: 1.5px solid var(--border, #2b2626);
   border-radius: 16px;
   overflow: hidden;
   display: flex;
@@ -2146,8 +2146,8 @@
 }
 
 .simg-card:hover {
-  border-color: color-mix(in srgb, #a855f7 50%, transparent);
-  box-shadow: 0 8px 32px rgba(168, 85, 247, 0.15), 0 2px 8px rgba(0,0,0,0.3);
+  border-color: color-mix(in srgb, #f64649 50%, transparent);
+  box-shadow: 0 8px 32px rgba(246, 70, 73, 0.15), 0 2px 8px rgba(0,0,0,0.3);
   transform: translateY(-2px);
 }
 
@@ -2158,8 +2158,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 10px 14px 8px;
-  background: var(--surface, #16181d);
-  border-bottom: 1px solid var(--border, #23262e);
+  background: var(--surface, #1b1818);
+  border-bottom: 1px solid var(--border, #2b2626);
 }
 
 .simg-card-name {
@@ -2175,17 +2175,17 @@
 .simg-card-cat {
   font-size: 0.72rem;
   color: var(--txt-2, #8b93a7);
-  background: var(--card, #1a1c22);
+  background: var(--card, #201c1c);
   padding: 2px 8px;
   border-radius: 6px;
-  border: 1px solid var(--border, #23262e);
+  border: 1px solid var(--border, #2b2626);
   flex-shrink: 0;
 }
 
 /* Device Tabs inside card */
 .simg-card-tabs {
   display: flex;
-  border-bottom: 1px solid var(--border, #23262e);
+  border-bottom: 1px solid var(--border, #2b2626);
 }
 
 .simg-card-tab-btn {
@@ -2211,9 +2211,9 @@
 }
 
 .simg-card-tab-btn.active {
-  color: #a855f7;
-  border-bottom-color: #a855f7;
-  background: color-mix(in srgb, #a855f7 8%, transparent);
+  color: #f64649;
+  border-bottom-color: #f64649;
+  background: color-mix(in srgb, #f64649 8%, transparent);
 }
 
 .simg-card-tab-btn .icon {
@@ -2225,7 +2225,7 @@
 .simg-preview-area {
   position: relative;
   overflow: hidden;
-  background: #0d0e12;
+  background: #100f0f;
 }
 
 /* Desktop: 2:1 ratio */
@@ -2322,7 +2322,7 @@
   border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 700;
-  border: 1.5px dashed var(--border, #23262e);
+  border: 1.5px dashed var(--border, #2b2626);
   background: transparent;
   color: var(--txt-2, #8b93a7);
   cursor: pointer;
@@ -2336,9 +2336,9 @@
 }
 
 .simg-upload-btn:hover {
-  border-color: #a855f7;
-  color: #a855f7;
-  background: color-mix(in srgb, #a855f7 8%, transparent);
+  border-color: #f64649;
+  color: #f64649;
+  background: color-mix(in srgb, #f64649 8%, transparent);
 }
 
 .simg-upload-btn.has-image {
@@ -2348,8 +2348,8 @@
 }
 
 .simg-upload-btn.has-image:hover {
-  border-color: #a855f7;
-  color: #a855f7;
+  border-color: #f64649;
+  color: #f64649;
 }
 
 .simg-upload-btn .icon {
@@ -2362,7 +2362,7 @@
 .simg-remove-btn {
   padding: 8px;
   border-radius: 8px;
-  border: 1.5px solid var(--border, #23262e);
+  border: 1.5px solid var(--border, #2b2626);
   background: transparent;
   color: var(--txt-2, #8b93a7);
   cursor: pointer;
@@ -2392,7 +2392,7 @@
   gap: 6px;
   font-size: 0.72rem;
   color: var(--txt-2, #8b93a7);
-  border-top: 1px solid var(--border, #23262e);
+  border-top: 1px solid var(--border, #2b2626);
 }
 
 .simg-status-dot {
@@ -2405,7 +2405,7 @@
 
 .simg-status-dot.has-both { background: #10b981; }
 .simg-status-dot.has-desktop { background: #3b82f6; }
-.simg-status-dot.has-mobile { background: #a855f7; }
+.simg-status-dot.has-mobile { background: #f64649; }
 .simg-status-dot.has-none { background: #6b7280; }
 
 /* Hidden file input */

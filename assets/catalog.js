@@ -1,24 +1,24 @@
-window.KENO_CATALOG = {
+window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-09-23T20:59:02.099Z",
+  "updatedAt": "2026-12-10T16:23:00.988Z",
   "settings": {
-    "storeName": "Keno Store",
+    "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
-    "whatsapp": "201064806213",
-    "paymentPhone": "01064806213",
-    "instapay": "kenostore@instapay",
+    "whatsapp": "201553881311",
+    "paymentPhone": "01064870491",
+    "instapay": "mostafakhamis80@instapay",
     "workingHours": "متاحون يوميًا من 10 ص حتى 2 ص",
-    "facebook": "",
+    "facebook": "https://www.facebook.com/hawatozher",
     "facebookEnabled": true,
-    "instagram": "",
+    "instagram": "https://www.instagram.com/mox_store22",
     "instagramEnabled": true,
     "tiktok": "",
     "tiktokEnabled": true,
     "telegram": "",
     "telegramEnabled": true,
-    "announcement": "اختار خدمتك، شوف سعرها، وكمّل طلبك مع كينو.",
+    "announcement": "اختار خدمتك، شوف سعرها، وكمّل طلبك مع MOX STORE.",
     "currency": "EGP",
-    "siteUrl": "https://keno-store.vercel.app/",
+    "siteUrl": "https://mox-store.vercel.app/",
     "stepAudio": [
       "",
       "",
@@ -72,8 +72,8 @@ window.KENO_CATALOG = {
     {
       "id": "vodafone-cash",
       "name": "فودافون كاش",
-      "number": "01064806213",
-      "accountName": "Keno Store",
+      "number": "01064870491",
+      "accountName": "MOX STORE",
       "link": "",
       "description": "تحويل كاش إلى المحفظة مباشرة من أي محفظة إلكترونية (فودافون، أورانج، اتصالات، وي).",
       "icon": "wallet-cards",
@@ -82,19 +82,19 @@ window.KENO_CATALOG = {
     {
       "id": "instapay",
       "name": "إنستاباي (InstaPay)",
-      "number": "kenostore@instapay",
-      "accountName": "Keno Store",
-      "link": "",
-      "description": "تحويل لحظي فوري لكافة البنوك المصرية والمحافظ الإلكترونية عبر تطبيق إنستاباي.",
+      "number": "mostafakhamis80@instapay",
+      "accountName": "MOX STORE",
+      "link": "https://ipn.eg/S/mostafakhamis80/instapay/9FhxXx",
+      "description": "تحويل لحظي من أي بنك أو محفظة عبر إنستاباي على الرقم 01064870491 أو العنوان mostafakhamis80@instapay، أو من رابط التحويل المباشر.",
       "icon": "credit-card",
       "enabled": true
     },
     {
       "id": "telda",
       "name": "تيلدا (Telda)",
-      "number": "01064806213",
-      "accountName": "@kenostore",
-      "link": "https://telda.me/pay/kenostore",
+      "number": "01064870491",
+      "accountName": "@mostafakhamis81",
+      "link": "https://telda.me/mostafakhamis81",
       "description": "تحويل فوري وسريع عبر تطبيق تيلدا، متاح للتحويل المباشر.",
       "icon": "smartphone",
       "enabled": true
@@ -105,198 +105,230 @@ window.KENO_CATALOG = {
       "id": "pubg",
       "name": "ببجي العالمية — PUBG Global",
       "category": "games",
-      "description": "شدات PUBG Mobile العالمية، بكميات تناسب لعبك.",
+      "description": "شدات PUBG Mobile العالمية بالـ ID، بكميات تناسب لعبك.",
       "mark": "PUBG",
       "badge": "",
       "icon": "gamepad-2",
       "plans": [
         {
           "id": "pubg-1",
-          "label": "60 شدة",
-          "price": 55,
+          "label": "30 شدة",
+          "price": 35,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-2",
-          "label": "120 شدة",
-          "price": 110,
+          "label": "60 شدة",
+          "price": 60,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-3",
-          "label": "325 شدة",
-          "price": 270,
+          "label": "90 شدة",
+          "price": 95,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-4",
-          "label": "355 شدة",
-          "price": 305,
+          "label": "120 شدة",
+          "price": 120,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-5",
-          "label": "385 شدة",
-          "price": 325,
+          "label": "150 شدة",
+          "price": 155,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-6",
-          "label": "445 شدة",
-          "price": 380,
+          "label": "180 شدة",
+          "price": 175,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-7",
-          "label": "475 شدة",
-          "price": 415,
+          "label": "240 شدة",
+          "price": 235,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-8",
-          "label": "505 شدة",
-          "price": 435,
+          "label": "325 شدة",
+          "price": 295,
           "group": "الشحن",
-          "note": "",
+          "note": "عرض السيزون: تقدر تشحن السيزون بـ 300 شدة ويتبقى لك 25 شدة.",
           "available": true
         },
         {
           "id": "pubg-9",
-          "label": "660 شدة",
-          "price": 550,
+          "label": "355 شدة",
+          "price": 330,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-10",
-          "label": "720 شدة",
-          "price": 605,
+          "label": "385 شدة",
+          "price": 355,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-11",
-          "label": "840 شدة",
-          "price": 715,
+          "label": "445 شدة",
+          "price": 415,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-12",
-          "label": "985 شدة",
-          "price": 820,
+          "label": "475 شدة",
+          "price": 450,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-13",
-          "label": "1,045 شدة",
-          "price": 875,
+          "label": "505 شدة",
+          "price": 475,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-14",
-          "label": "1,320 شدة",
-          "price": 1100,
+          "label": "660 شدة",
+          "price": 590,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-15",
-          "label": "1,800 شدة",
-          "price": 1380,
+          "label": "720 شدة",
+          "price": 650,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-16",
-          "label": "2,125 شدة",
-          "price": 1650,
+          "label": "985 شدة",
+          "price": 885,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-17",
-          "label": "2,460 شدة",
-          "price": 1930,
+          "label": "1,045 شدة",
+          "price": 945,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-18",
-          "label": "3,120 شدة",
-          "price": 2480,
+          "label": "1,320 شدة",
+          "price": 1180,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-19",
-          "label": "3,850 شدة",
-          "price": 2760,
+          "label": "1,800 شدة",
+          "price": 1480,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-20",
-          "label": "5,650 شدة",
-          "price": 4140,
+          "label": "2,125 شدة",
+          "price": 1775,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-21",
-          "label": "6,310 شدة",
-          "price": 4690,
+          "label": "2,460 شدة",
+          "price": 2070,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-22",
-          "label": "8,100 شدة",
-          "price": 5520,
+          "label": "3,120 شدة",
+          "price": 2660,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
           "id": "pubg-23",
+          "label": "3,850 شدة",
+          "price": 2955,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubg-24",
+          "label": "5,650 شدة",
+          "price": 4430,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubg-25",
+          "label": "6,310 شدة",
+          "price": 5020,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubg-26",
+          "label": "8,100 شدة",
+          "price": 5900,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubg-27",
           "label": "16,200 شدة",
-          "price": 11050,
+          "price": 11800,
           "group": "الشحن",
           "note": "",
           "available": true
         }
       ],
       "notes": [
-        "أكّد نسخة اللعبة والعرض المطلوب مع فريق كينو قبل الدفع."
+        "عرض السيزون: باقة 325 شدة بسعر 295 جنيه، وفيه طريقة لشحن السيزون بـ 300 شدة فقط مع بقاء 25 شدة إضافية وإمكانية فتح السيزون كاملًا."
       ],
       "featured": true,
       "visible": true,
@@ -323,10 +355,10 @@ window.KENO_CATALOG = {
           ""
         ],
         "featuredPlanIds": [
-          "pubg-1",
           "pubg-2",
-          "pubg-3",
-          "pubg-4"
+          "pubg-4",
+          "pubg-8",
+          "pubg-14"
         ]
       }
     },
@@ -334,7 +366,7 @@ window.KENO_CATALOG = {
       "id": "netflix",
       "name": "نتفليكس — Netflix",
       "category": "entertainment",
-      "description": "أفلام ومسلسلات، وملف مشاهدة خاص باسمك.",
+      "description": "يوزر خاص باسمك بجودة تصل إلى 4K وبدون VPN.",
       "mark": "NETFLIX",
       "icon": "clapperboard",
       "plans": [
@@ -372,10 +404,11 @@ window.KENO_CATALOG = {
         }
       ],
       "notes": [
-        "ملف مشاهدة داخل حساب مشترك؛ ليس حسابًا مستقلًا.",
-        "يمكن استخدام الملف على جهازين، والمشاهدة على جهاز واحد في نفس الوقت.",
-        "لتشغيل جهازين في نفس الوقت تحتاج إلى ملفين.",
-        "جودة المشاهدة حتى 4K، حسب الخطة والمحتوى والجهاز وسرعة الإنترنت."
+        "يوزر خاص وحصري باسم العميل، محمي برمز PIN أو كلمة مرور خاصة.",
+        "جودة المشاهدة: 480p / 1080p / 4K Ultra HD، ويعمل بدون VPN.",
+        "الاستخدام على جهازين، والمشاهدة على جهاز واحد فقط في نفس الوقت. للمشاهدة على جهازين في نفس الوقت يلزم يوزرين.",
+        "دعم ومتابعة على مدار 24 ساعة، ومعالجة مشكلة تحديث السكن لضمان استقرار التشغيل.",
+        "الشهر بالسعر الأساسي، وفيه عروض وخصومات على مدد 3 و6 شهور والسنة."
       ],
       "featured": true,
       "visible": true,
@@ -448,8 +481,8 @@ window.KENO_CATALOG = {
         "لا يُعامل الحساب المشترك كمساحة خاصة للملفات أو المحادثات الحساسة.",
         "حدود الاستخدام والمزايا تخضع للخطة وتحديثات المنصة."
       ],
-      "featured": true,
-      "visible": true,
+      "featured": false,
+      "visible": false,
       "color": "green",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
@@ -472,7 +505,7 @@ window.KENO_CATALOG = {
       "id": "shahid",
       "name": "شاهد — Shahid",
       "category": "entertainment",
-      "description": "مسلسلات وبرامج عربية، مع خيارات اشتراك متعددة.",
+      "description": "يوزر خاص محمي برمز PIN بجودة تصل إلى 4K.",
       "mark": "SHAHID",
       "icon": "tv",
       "plans": [
@@ -510,10 +543,9 @@ window.KENO_CATALOG = {
         }
       ],
       "notes": [
-        "ملف مشاهدة داخل حساب مشترك؛ ليس حسابًا مستقلًا.",
-        "يمكن استخدام الملف على جهازين، والمشاهدة على جهاز واحد في نفس الوقت.",
-        "لتشغيل جهازين في نفس الوقت تحتاج إلى ملفين.",
-        "جودة المشاهدة حتى 4K، حسب الخطة والمحتوى والجهاز وسرعة الإنترنت."
+        "يوزر خاص وحصري محمي برمز PIN.",
+        "جودة تصل إلى 4K Ultra HD، مع تشغيل مستقر ودعم فني مستمر.",
+        "الاستخدام على جهازين، والمشاهدة على جهاز واحد فقط في نفس الوقت."
       ],
       "featured": true,
       "visible": true,
@@ -663,10 +695,10 @@ window.KENO_CATALOG = {
       ],
       "notes": [
         "الشحن من خلال حساب Konami أو Google؛ غير متاح بالـ ID.",
-        "تُؤكَّد إتاحة العروض الخاصة مع فريق كينو قبل الدفع."
+        "تُؤكَّد إتاحة العروض الخاصة مع فريق موكس قبل الدفع."
       ],
-      "featured": true,
-      "visible": true,
+      "featured": false,
+      "visible": false,
       "color": "blue",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
@@ -780,24 +812,24 @@ window.KENO_CATALOG = {
         }
       ],
       "notes": [
-        "تنفيذ الشحن من خلال الحساب؛ اتفق على طريقة التنفيذ مع فريق كينو.",
-        "لا تُدخل بيانات تسجيل الدخول أو كلمة السر في الموقع."
+        "الشحن من خلال الإيميل وكلمة المرور الخاصة بالحساب.",
+        "يفضّل استخدام كلمة مرور مؤقتة للشحن، ثم تغييرها فور انتهاء الطلب."
       ],
       "featured": true,
       "visible": true,
       "color": "dark",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
-        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
-        "securityNote": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. اتفق مع المتجر على طريقة التنفيذ في واتساب؛ لا تكتب كلمة المرور أو رموز التحقق هنا.",
+        "description": "اكتب اسم الحساب، وبيانات الدخول هتتبعت في واتساب بعد تأكيد الطلب.",
+        "securityNote": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. ابعت بيانات الدخول في محادثة واتساب فقط بعد تأكيد الطلب، ويفضّل استخدام كلمة مرور مؤقتة وتغييرها فور انتهاء الطلب. لا تكتب كلمة المرور هنا.",
         "fields": [
           {
             "id": "account-name",
             "type": "text",
-            "label": "اسم حساب تيك توك",
+            "label": "إيميل حساب تيك توك",
             "required": true,
             "placeholder": "",
-            "hint": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. اتفق مع المتجر على طريقة التنفيذ في واتساب؛ لا تكتب كلمة المرور أو رموز التحقق هنا.",
+            "hint": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. ابعت بيانات الدخول في محادثة واتساب فقط بعد تأكيد الطلب، ويفضّل استخدام كلمة مرور مؤقتة وتغييرها فور انتهاء الطلب. لا تكتب كلمة المرور هنا.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -820,134 +852,133 @@ window.KENO_CATALOG = {
       "id": "pubg-korea",
       "name": "ببجي الكورية — PUBG Korea",
       "category": "games",
-      "description": "شحن شدات PUBG Mobile Korea.",
+      "description": "شدات PUBG Mobile Korea بالـ ID.",
       "mark": "PUBG KR",
       "icon": "gamepad-2",
       "plans": [
         {
-          "id": "kr-1",
+          "id": "pubgkr-1",
           "label": "60 شدة",
-          "price": 60,
+          "price": 70,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-2",
+          "id": "pubgkr-2",
           "label": "190 شدة",
-          "price": 180,
+          "price": 200,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-3",
+          "id": "pubgkr-3",
           "label": "310 شدة",
-          "price": 300,
+          "price": 340,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-4",
+          "id": "pubgkr-4",
           "label": "380 شدة",
-          "price": 350,
+          "price": 400,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-5",
+          "id": "pubgkr-5",
           "label": "660 شدة",
-          "price": 590,
+          "price": 670,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-6",
+          "id": "pubgkr-6",
           "label": "720 شدة",
-          "price": 650,
+          "price": 740,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-7",
+          "id": "pubgkr-7",
           "label": "1,040 شدة",
-          "price": 940,
+          "price": 1070,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-8",
+          "id": "pubgkr-8",
           "label": "1,320 شدة",
-          "price": 1180,
+          "price": 1340,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-9",
+          "id": "pubgkr-9",
           "label": "1,800 شدة",
-          "price": 1480,
+          "price": 1690,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-10",
+          "id": "pubgkr-10",
           "label": "2,460 شدة",
-          "price": 2070,
+          "price": 2360,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-11",
+          "id": "pubgkr-11",
           "label": "3,850 شدة",
-          "price": 2955,
+          "price": 3360,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-12",
+          "id": "pubgkr-12",
           "label": "8,100 شدة",
-          "price": 5900,
+          "price": 6720,
           "group": "الشحن",
           "note": "",
           "available": true
         },
         {
-          "id": "kr-13",
+          "id": "pubgkr-13",
           "label": "16,200 شدة",
-          "price": 11800,
+          "price": 13440,
           "group": "الشحن",
           "note": "",
           "available": true
         }
       ],
       "notes": [
-        "الشحن عن طريق الحساب فقط؛ لا يوجد شحن بالـ ID.",
-        "روابط الحساب المدعومة: Google أو Facebook أو X."
+        "الشحن بالـ ID فقط، بدون بيانات تسجيل دخول أو كلمة مرور."
       ],
       "featured": false,
       "visible": true,
       "color": "gold",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
-        "description": "أكّد نسخة اللعبة وطريقة التنفيذ مع المتجر قبل الدفع.",
-        "securityNote": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. اتفق مع المتجر على طريقة التنفيذ في واتساب؛ لا تكتب كلمة المرور أو رموز التحقق هنا.",
+        "description": "اكتب رقم اللاعب من ملفك داخل اللعبة، وراجعه قبل الإرسال.",
+        "securityNote": "الطلب باستخدام رقم اللاعب فقط؛ لا تكتب كلمة المرور.",
         "fields": [
           {
-            "id": "account-provider",
-            "type": "text",
-            "label": "طريقة ربط الحساب (جوجل أو فيسبوك أو إكس)",
+            "id": "player-id",
+            "type": "id",
+            "label": "رقم اللاعب (ID)",
             "required": true,
-            "placeholder": "",
-            "hint": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. اتفق مع المتجر على طريقة التنفيذ في واتساب؛ لا تكتب كلمة المرور أو رموز التحقق هنا.",
+            "placeholder": "اكتب الرقم كما يظهر في اللعبة",
+            "hint": "افتح ملف اللاعب وانسخ رقم ID. لم يتم التحقق من صحة الحساب.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -958,10 +989,10 @@ window.KENO_CATALOG = {
           ""
         ],
         "featuredPlanIds": [
-          "kr-1",
-          "kr-2",
-          "kr-3",
-          "kr-4"
+          "pubgkr-1",
+          "pubgkr-2",
+          "pubgkr-3",
+          "pubgkr-4"
         ]
       }
     },
@@ -969,126 +1000,126 @@ window.KENO_CATALOG = {
       "id": "roblox",
       "name": "روبلوكس — Roblox",
       "category": "games",
-      "description": "Robux لعروض صغيرة أو كميات أكبر.",
+      "description": "شحن روبكس بباقات عادية وعروض مميزة.",
       "mark": "ROBLOX",
       "icon": "blocks",
       "plans": [
         {
           "id": "robux-1",
-          "label": "40 Robux",
+          "label": "40 روبكس",
           "price": 40,
-          "group": "العروض العادية",
+          "group": "الباقات العادية",
           "note": "",
           "available": true
         },
         {
           "id": "robux-2",
-          "label": "80 Robux",
+          "label": "80 روبكس",
           "price": 70,
-          "group": "العروض العادية",
+          "group": "الباقات العادية",
           "note": "",
           "available": true
         },
         {
           "id": "robux-3",
-          "label": "120 Robux",
+          "label": "120 روبكس",
           "price": 110,
-          "group": "العروض العادية",
+          "group": "الباقات العادية",
           "note": "",
           "available": true
         },
         {
           "id": "robux-4",
-          "label": "160 Robux",
+          "label": "160 روبكس",
           "price": 140,
-          "group": "العروض العادية",
+          "group": "الباقات العادية",
           "note": "",
           "available": true
         },
         {
           "id": "robux-5",
-          "label": "200 Robux",
+          "label": "200 روبكس",
           "price": 180,
-          "group": "العروض العادية",
+          "group": "الباقات العادية",
           "note": "",
           "available": true
         },
         {
           "id": "robux-6",
-          "label": "240 Robux",
+          "label": "240 روبكس",
           "price": 210,
-          "group": "العروض العادية",
+          "group": "الباقات العادية",
           "note": "",
           "available": true
         },
         {
           "id": "robux-7",
-          "label": "280 Robux",
+          "label": "280 روبكس",
           "price": 250,
-          "group": "العروض العادية",
+          "group": "الباقات العادية",
           "note": "",
           "available": true
         },
         {
           "id": "robux-8",
-          "label": "320 Robux",
+          "label": "320 روبكس",
           "price": 280,
-          "group": "العروض العادية",
+          "group": "الباقات العادية",
           "note": "",
           "available": true
         },
         {
-          "id": "robux-offer-1",
-          "label": "500 Robux",
-          "price": 330,
+          "id": "robux-plus-1",
+          "label": "500 روبكس",
+          "price": 345,
           "group": "العروض المميزة",
           "note": "",
           "available": true
         },
         {
-          "id": "robux-offer-2",
-          "label": "1,000 Robux",
-          "price": 655,
+          "id": "robux-plus-2",
+          "label": "1,000 روبكس",
+          "price": 690,
           "group": "العروض المميزة",
           "note": "",
           "available": true
         },
         {
-          "id": "robux-offer-3",
-          "label": "2,000 Robux",
-          "price": 1315,
+          "id": "robux-plus-3",
+          "label": "2,000 روبكس",
+          "price": 1380,
           "group": "العروض المميزة",
           "note": "",
           "available": true
         },
         {
-          "id": "robux-offer-4",
-          "label": "5,250 Robux",
-          "price": 3280,
+          "id": "robux-plus-4",
+          "label": "5,250 روبكس",
+          "price": 3450,
           "group": "العروض المميزة",
           "note": "",
           "available": true
         }
       ],
       "notes": [
-        "الشحن من خلال الحساب؛ أكّد طريقة التنفيذ قبل الدفع.",
-        "لا يُجمع اسم المستخدم أو كلمة السر داخل الموقع."
+        "الشحن باستخدام اسم الحساب (Username) وكلمة المرور.",
+        "يفضّل استخدام كلمة مرور مؤقتة للشحن، ثم تغييرها فور انتهاء الطلب."
       ],
       "featured": true,
       "visible": true,
       "color": "dark",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
-        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
-        "securityNote": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. اتفق مع المتجر على طريقة التنفيذ في واتساب؛ لا تكتب كلمة المرور أو رموز التحقق هنا.",
+        "description": "اكتب اسم الحساب، وبيانات الدخول هتتبعت في واتساب بعد تأكيد الطلب.",
+        "securityNote": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. ابعت بيانات الدخول في محادثة واتساب فقط بعد تأكيد الطلب، ويفضّل استخدام كلمة مرور مؤقتة وتغييرها فور انتهاء الطلب. لا تكتب كلمة المرور هنا.",
         "fields": [
           {
             "id": "account-name",
             "type": "text",
-            "label": "اسم حساب روبلوكس",
+            "label": "اسم حساب روبلوكس (Username)",
             "required": true,
             "placeholder": "",
-            "hint": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. اتفق مع المتجر على طريقة التنفيذ في واتساب؛ لا تكتب كلمة المرور أو رموز التحقق هنا.",
+            "hint": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. ابعت بيانات الدخول في محادثة واتساب فقط بعد تأكيد الطلب، ويفضّل استخدام كلمة مرور مؤقتة وتغييرها فور انتهاء الطلب. لا تكتب كلمة المرور هنا.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -1124,15 +1155,15 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ff-level200-1",
+          "id": "ff-level-2",
           "label": "200 جوهرة",
           "price": 65,
           "group": "عروض المستوى",
-          "note": "متاح 4 شحنات فقط للحساب.",
+          "note": "حتى 4 شحنات للحساب.",
           "available": true
         },
         {
-          "id": "ff-level800-1",
+          "id": "ff-level-3",
           "label": "800 جوهرة",
           "price": 260,
           "group": "عروض المستوى",
@@ -1140,7 +1171,7 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ff-level350-1",
+          "id": "ff-level-4",
           "label": "350 جوهرة",
           "price": 85,
           "group": "عروض المستوى",
@@ -1148,23 +1179,23 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ff-week",
+          "id": "ff-member-1",
           "label": "العضوية الأسبوعية — 450 جوهرة",
           "price": 150,
           "group": "العضويات",
-          "note": "تُؤكَّد تفاصيل استلام الجواهر قبل الطلب.",
+          "note": "",
           "available": true
         },
         {
-          "id": "ff-month",
-          "label": "العضوية الشهرية — 2600 جوهرة",
+          "id": "ff-member-2",
+          "label": "العضوية الشهرية — 2,600 جوهرة",
           "price": 670,
           "group": "العضويات",
-          "note": "تُؤكَّد تفاصيل استلام الجواهر قبل الطلب.",
+          "note": "",
           "available": true
         },
         {
-          "id": "ff-1",
+          "id": "ff-gems-1",
           "label": "110 جوهرة",
           "price": 80,
           "group": "الجواهر العادية",
@@ -1172,7 +1203,7 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ff-2",
+          "id": "ff-gems-2",
           "label": "220 جوهرة",
           "price": 155,
           "group": "الجواهر العادية",
@@ -1180,7 +1211,7 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ff-3",
+          "id": "ff-gems-3",
           "label": "580 جوهرة",
           "price": 310,
           "group": "الجواهر العادية",
@@ -1188,7 +1219,7 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ff-4",
+          "id": "ff-gems-4",
           "label": "1,185 جوهرة",
           "price": 620,
           "group": "الجواهر العادية",
@@ -1196,7 +1227,7 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ff-5",
+          "id": "ff-gems-5",
           "label": "2,420 جوهرة",
           "price": 1230,
           "group": "الجواهر العادية",
@@ -1204,7 +1235,7 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ff-6",
+          "id": "ff-gems-6",
           "label": "3,605 جوهرة",
           "price": 1850,
           "group": "الجواهر العادية",
@@ -1213,7 +1244,7 @@ window.KENO_CATALOG = {
         }
       ],
       "notes": [
-        "عروض المستوى لها عدد شحنات محدود، وتُؤكَّد أهلية الحساب قبل الدفع."
+        "عروض المستوى لها عدد شحنات محدود، وتُؤكَّد أهلية الحساب قبل الدفع."
       ],
       "featured": true,
       "visible": true,
@@ -1228,8 +1259,8 @@ window.KENO_CATALOG = {
             "type": "id",
             "label": "رقم اللاعب (ID)",
             "required": true,
-            "placeholder": "",
-            "hint": "انسخ رقم اللاعب من الملف الشخصي داخل اللعبة؛ راجعه قبل الإرسال.",
+            "placeholder": "اكتب الرقم كما يظهر في اللعبة",
+            "hint": "افتح ملف اللاعب وانسخ رقم ID. لم يتم التحقق من صحة الحساب.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -1241,9 +1272,9 @@ window.KENO_CATALOG = {
         ],
         "featuredPlanIds": [
           "ff-level-1",
-          "ff-level200-1",
-          "ff-level800-1",
-          "ff-level350-1"
+          "ff-level-2",
+          "ff-level-4",
+          "ff-gems-1"
         ]
       },
       "aliases": "Free Fire FREE FIRE"
@@ -1252,103 +1283,103 @@ window.KENO_CATALOG = {
       "id": "fc-mobile",
       "name": "إف سي موبايل — FC Mobile",
       "category": "games",
-      "description": "شحن Silver وFIFA Points بالكميات المتاحة.",
+      "description": "شحن السيلفر وفيفا بوينت في FC Mobile.",
       "mark": "FC",
       "icon": "circle-dot",
       "plans": [
         {
           "id": "fc-silver-1",
-          "label": "99 Silver",
+          "label": "99 سيلفر",
           "price": 70,
-          "group": "Silver",
+          "group": "السيلفر",
           "note": "",
           "available": true
         },
         {
           "id": "fc-silver-2",
-          "label": "499 Silver",
+          "label": "499 سيلفر",
           "price": 340,
-          "group": "Silver",
+          "group": "السيلفر",
           "note": "",
           "available": true
         },
         {
           "id": "fc-silver-3",
-          "label": "999 Silver",
+          "label": "999 سيلفر",
           "price": 670,
-          "group": "Silver",
+          "group": "السيلفر",
           "note": "",
           "available": true
         },
         {
           "id": "fc-silver-4",
-          "label": "1,999 Silver",
+          "label": "1,999 سيلفر",
           "price": 1340,
-          "group": "Silver",
+          "group": "السيلفر",
           "note": "",
           "available": true
         },
         {
           "id": "fc-silver-5",
-          "label": "4,999 Silver",
+          "label": "4,999 سيلفر",
           "price": 3340,
-          "group": "Silver",
+          "group": "السيلفر",
           "note": "",
           "available": true
         },
         {
           "id": "fc-silver-6",
-          "label": "9,999 Silver",
+          "label": "9,999 سيلفر",
           "price": 6670,
-          "group": "Silver",
+          "group": "السيلفر",
           "note": "",
           "available": true
         },
         {
           "id": "fc-points-1",
-          "label": "100 FIFA Points",
+          "label": "100 فيفا بوينت",
           "price": 70,
-          "group": "FIFA Points",
+          "group": "فيفا بوينت",
           "note": "",
           "available": true
         },
         {
           "id": "fc-points-2",
-          "label": "520 FIFA Points",
+          "label": "520 فيفا بوينت",
           "price": 340,
-          "group": "FIFA Points",
+          "group": "فيفا بوينت",
           "note": "",
           "available": true
         },
         {
           "id": "fc-points-3",
-          "label": "1,070 FIFA Points",
+          "label": "1,070 فيفا بوينت",
           "price": 670,
-          "group": "FIFA Points",
+          "group": "فيفا بوينت",
           "note": "",
           "available": true
         },
         {
           "id": "fc-points-4",
-          "label": "2,200 FIFA Points",
+          "label": "2,200 فيفا بوينت",
           "price": 1340,
-          "group": "FIFA Points",
+          "group": "فيفا بوينت",
           "note": "",
           "available": true
         },
         {
           "id": "fc-points-5",
-          "label": "5,750 FIFA Points",
+          "label": "5,750 فيفا بوينت",
           "price": 3340,
-          "group": "FIFA Points",
+          "group": "فيفا بوينت",
           "note": "",
           "available": true
         },
         {
           "id": "fc-points-6",
-          "label": "12,000 FIFA Points",
+          "label": "12,000 فيفا بوينت",
           "price": 6670,
-          "group": "FIFA Points",
+          "group": "فيفا بوينت",
           "note": "",
           "available": true
         }
@@ -1398,7 +1429,7 @@ window.KENO_CATALOG = {
       "icon": "dices",
       "plans": [
         {
-          "id": "ludo-gem-1",
+          "id": "ludo-gems-1",
           "label": "830 جوهرة",
           "price": 150,
           "group": "الجواهر",
@@ -1406,7 +1437,7 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ludo-gem-2",
+          "id": "ludo-gems-2",
           "label": "2,320 جوهرة",
           "price": 365,
           "group": "الجواهر",
@@ -1414,7 +1445,7 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ludo-gem-3",
+          "id": "ludo-gems-3",
           "label": "5,150 جوهرة",
           "price": 710,
           "group": "الجواهر",
@@ -1422,7 +1453,7 @@ window.KENO_CATALOG = {
           "available": true
         },
         {
-          "id": "ludo-gem-4",
+          "id": "ludo-gems-4",
           "label": "13,580 جوهرة",
           "price": 1775,
           "group": "الجواهر",
@@ -1433,7 +1464,7 @@ window.KENO_CATALOG = {
           "id": "ludo-gold-1",
           "label": "68,500 ذهب",
           "price": 150,
-          "group": "الذهب",
+          "group": "القطع الذهبية",
           "note": "",
           "available": true
         },
@@ -1441,7 +1472,7 @@ window.KENO_CATALOG = {
           "id": "ludo-gold-2",
           "label": "223,700 ذهب",
           "price": 365,
-          "group": "الذهب",
+          "group": "القطع الذهبية",
           "note": "",
           "available": true
         },
@@ -1449,7 +1480,7 @@ window.KENO_CATALOG = {
           "id": "ludo-gold-3",
           "label": "1,463,320 ذهب",
           "price": 710,
-          "group": "الذهب",
+          "group": "القطع الذهبية",
           "note": "",
           "available": true
         },
@@ -1457,13 +1488,13 @@ window.KENO_CATALOG = {
           "id": "ludo-gold-4",
           "label": "3,666,470 ذهب",
           "price": 1775,
-          "group": "الذهب",
+          "group": "القطع الذهبية",
           "note": "",
           "available": true
         }
       ],
       "notes": [
-        "الشحن بالـ ID فقط، دون كلمة سر أو تسجيل دخول للحساب."
+        "الشحن بالـ ID فقط، ولا نحتاج إلى كلمة مرور أو تسجيل دخول."
       ],
       "featured": false,
       "visible": true,
@@ -1490,10 +1521,10 @@ window.KENO_CATALOG = {
           ""
         ],
         "featuredPlanIds": [
-          "ludo-gem-1",
-          "ludo-gem-2",
-          "ludo-gem-3",
-          "ludo-gem-4"
+          "ludo-gems-1",
+          "ludo-gems-2",
+          "ludo-gems-3",
+          "ludo-gems-4"
         ]
       },
       "aliases": "Yalla Ludo LUDO"
@@ -1502,26 +1533,85 @@ window.KENO_CATALOG = {
       "id": "pubg-vietnam",
       "name": "ببجي الفيتنامية — PUBG Vietnam",
       "category": "games",
-      "description": "شحن PUBG Vietnam؛ السعر حسب الكمية.",
+      "description": "شدات PUBG Vietnam بالـ ID.",
       "mark": "PUBG VN",
       "icon": "gamepad-2",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "pubgvn-1",
+          "label": "63 شدة",
+          "price": 75,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubgvn-2",
+          "label": "148 شدة",
+          "price": 160,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubgvn-3",
+          "label": "211 شدة",
+          "price": 235,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubgvn-4",
+          "label": "308 شدة",
+          "price": 300,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubgvn-5",
+          "label": "657 شدة",
+          "price": 590,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubgvn-6",
+          "label": "1,624 شدة",
+          "price": 1430,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "pubgvn-7",
+          "label": "3,572 شدة",
+          "price": 2830,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "الشحن بالـ ID فقط، ولا نحتاج إلى كلمة مرور أو تسجيل دخول."
+      ],
       "featured": false,
       "visible": true,
       "color": "gold",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
-        "description": "أكّد نسخة اللعبة وطريقة التنفيذ مع المتجر قبل الدفع.",
-        "securityNote": "لا ترسل كلمة المرور أو رموز التحقق هنا. نتفق على طريقة التنفيذ في المحادثة.",
+        "description": "اكتب رقم اللاعب من ملفك داخل اللعبة، وراجعه قبل الإرسال.",
+        "securityNote": "الطلب باستخدام رقم اللاعب فقط؛ لا تكتب كلمة المرور.",
         "fields": [
           {
-            "id": "details",
-            "type": "textarea",
-            "label": "نسخة اللعبة والكمية المطلوبة",
+            "id": "player-id",
+            "type": "id",
+            "label": "رقم اللاعب (ID)",
             "required": true,
-            "placeholder": "",
-            "hint": "يتم تأكيد طريقة التنفيذ قبل الدفع.",
+            "placeholder": "اكتب الرقم كما يظهر في اللعبة",
+            "hint": "افتح ملف اللاعب وانسخ رقم ID. لم يتم التحقق من صحة الحساب.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -1531,33 +1621,89 @@ window.KENO_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "pubgvn-1",
+          "pubgvn-2",
+          "pubgvn-3",
+          "pubgvn-4"
+        ]
       }
     },
     {
       "id": "mobile-legends",
       "name": "موبايل ليجندز — Mobile Legends",
       "category": "games",
-      "description": "شحن عملات موبايل ليجندز حسب العرض.",
+      "description": "شحن دايموند موبايل ليجندز برقم اللاعب.",
       "mark": "ML",
       "icon": "swords",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "ml-1",
+          "label": "55 دايموند",
+          "price": 70,
+          "group": "الدايموند",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "ml-2",
+          "label": "275 دايموند",
+          "price": 350,
+          "group": "الدايموند",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "ml-3",
+          "label": "565 دايموند",
+          "price": 695,
+          "group": "الدايموند",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "ml-4",
+          "label": "1,155 دايموند",
+          "price": 1380,
+          "group": "الدايموند",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "ml-5",
+          "label": "2,975 دايموند",
+          "price": 3440,
+          "group": "الدايموند",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "ml-6",
+          "label": "6,000 دايموند",
+          "price": 6880,
+          "group": "الدايموند",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "الشحن عن طريق رقم اللاعب (ID)."
+      ],
       "featured": false,
       "visible": true,
       "color": "blue",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
-        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
-        "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
+        "description": "اكتب رقم اللاعب من ملفك داخل اللعبة، وراجعه قبل الإرسال.",
+        "securityNote": "الطلب باستخدام رقم اللاعب فقط؛ لا تكتب كلمة المرور.",
         "fields": [
           {
-            "id": "details",
-            "type": "textarea",
-            "label": "تفاصيل تنفيذ الخدمة",
-            "required": false,
-            "placeholder": "وضّح المطلوب بدون كلمات مرور",
-            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "id": "player-id",
+            "type": "id",
+            "label": "رقم اللاعب (ID)",
+            "required": true,
+            "placeholder": "اكتب الرقم كما يظهر في اللعبة",
+            "hint": "افتح ملف اللاعب وانسخ رقم ID. لم يتم التحقق من صحة الحساب.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -1567,34 +1713,381 @@ window.KENO_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "ml-1",
+          "ml-2",
+          "ml-3",
+          "ml-4"
+        ]
       },
       "aliases": "Mobile Legends ML"
+    },
+    {
+      "id": "cod-mobile",
+      "name": "كول أوف ديوتي موبايل — Call of Duty: Mobile",
+      "category": "games",
+      "description": "شحن CP كول أوف ديوتي موبايل برقم اللاعب.",
+      "mark": "COD",
+      "badge": "",
+      "icon": "crosshair",
+      "plans": [
+        {
+          "id": "cod-1",
+          "label": "88 CP",
+          "price": 70,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "cod-2",
+          "label": "460 CP",
+          "price": 350,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "cod-3",
+          "label": "960 CP",
+          "price": 700,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "cod-4",
+          "label": "2,600 CP",
+          "price": 1740,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "cod-5",
+          "label": "5,400 CP",
+          "price": 3480,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "cod-6",
+          "label": "11,600 CP",
+          "price": 6950,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "cod-7",
+          "label": "23,200 CP",
+          "price": 13550,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "الشحن عن طريق رقم اللاعب (ID)."
+      ],
+      "featured": false,
+      "visible": true,
+      "color": "dark",
+      "fulfillment": {
+        "title": "بيانات الحساب / الشحن",
+        "description": "اكتب رقم اللاعب من ملفك داخل اللعبة، وراجعه قبل الإرسال.",
+        "securityNote": "الطلب باستخدام رقم اللاعب فقط؛ لا تكتب كلمة المرور.",
+        "fields": [
+          {
+            "id": "player-id",
+            "type": "id",
+            "label": "رقم اللاعب (ID)",
+            "required": true,
+            "placeholder": "اكتب الرقم كما يظهر في اللعبة",
+            "hint": "افتح ملف اللاعب وانسخ رقم ID. لم يتم التحقق من صحة الحساب.",
+            "helpImage": "",
+            "helpAlt": ""
+          }
+        ],
+        "audio": [
+          "",
+          "",
+          ""
+        ],
+        "featuredPlanIds": [
+          "cod-1",
+          "cod-2",
+          "cod-3",
+          "cod-4"
+        ]
+      },
+      "aliases": "COD CP كود كول اوف ديوتي"
+    },
+    {
+      "id": "fortnite",
+      "name": "فورت نايت — Fortnite",
+      "category": "games",
+      "description": "V-Bucks واشتراك Fortnite Crew الشهري.",
+      "mark": "FORTNITE",
+      "badge": "",
+      "icon": "gamepad-2",
+      "plans": [
+        {
+          "id": "fortnite-1",
+          "label": "800 V-Bucks",
+          "price": 205,
+          "group": "V-Bucks",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "fortnite-2",
+          "label": "2,400 V-Bucks",
+          "price": 510,
+          "group": "V-Bucks",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "fortnite-3",
+          "label": "4,500 V-Bucks",
+          "price": 820,
+          "group": "V-Bucks",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "fortnite-4",
+          "label": "12,500 V-Bucks",
+          "price": 2040,
+          "group": "V-Bucks",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "fortnite-crew-1",
+          "label": "اشتراك شهري",
+          "price": 310,
+          "group": "Fortnite Crew",
+          "note": "يشمل 800 V-Bucks وBattle Pass وMusic Pass وLEGO Pass وRocket Pass Premium وسكنات ومكافآت حصرية.",
+          "available": true
+        }
+      ],
+      "notes": [
+        "الشحن عن طريق تسجيل الدخول إلى الحساب (Account Login).",
+        "يفضّل استخدام كلمة مرور مؤقتة للشحن، ثم تغييرها فور انتهاء الطلب."
+      ],
+      "featured": false,
+      "visible": true,
+      "color": "blue",
+      "fulfillment": {
+        "title": "بيانات الحساب / الشحن",
+        "description": "اكتب اسم الحساب، وبيانات الدخول هتتبعت في واتساب بعد تأكيد الطلب.",
+        "securityNote": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. ابعت بيانات الدخول في محادثة واتساب فقط بعد تأكيد الطلب، ويفضّل استخدام كلمة مرور مؤقتة وتغييرها فور انتهاء الطلب. لا تكتب كلمة المرور هنا.",
+        "fields": [
+          {
+            "id": "account-name",
+            "type": "text",
+            "label": "اسم أو إيميل حساب Epic Games",
+            "required": true,
+            "placeholder": "",
+            "hint": "تنفيذ هذه الخدمة يحتاج الدخول إلى الحساب. ابعت بيانات الدخول في محادثة واتساب فقط بعد تأكيد الطلب، ويفضّل استخدام كلمة مرور مؤقتة وتغييرها فور انتهاء الطلب. لا تكتب كلمة المرور هنا.",
+            "helpImage": "",
+            "helpAlt": ""
+          }
+        ],
+        "audio": [
+          "",
+          "",
+          ""
+        ],
+        "featuredPlanIds": [
+          "fortnite-1",
+          "fortnite-2",
+          "fortnite-3",
+          "fortnite-4"
+        ]
+      },
+      "aliases": "Fortnite V-Bucks فورتنايت في باكس"
+    },
+    {
+      "id": "heroes-era",
+      "name": "عهد الأبطال — Heroes Era",
+      "category": "games",
+      "description": "شحن عهد الأبطال بمعرّف اللاعب.",
+      "mark": "HEROES",
+      "badge": "",
+      "icon": "swords",
+      "plans": [
+        {
+          "id": "heroes-1",
+          "label": "5 دولار",
+          "price": 335,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "heroes-2",
+          "label": "10 دولار",
+          "price": 670,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "heroes-3",
+          "label": "15 دولار",
+          "price": 1000,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "heroes-4",
+          "label": "30 دولار",
+          "price": 2000,
+          "group": "الشحن",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "الشحن عن طريق معرّف اللاعب (Player ID)."
+      ],
+      "featured": false,
+      "visible": true,
+      "color": "gold",
+      "fulfillment": {
+        "title": "بيانات الحساب / الشحن",
+        "description": "اكتب رقم اللاعب من ملفك داخل اللعبة، وراجعه قبل الإرسال.",
+        "securityNote": "الطلب باستخدام رقم اللاعب فقط؛ لا تكتب كلمة المرور.",
+        "fields": [
+          {
+            "id": "player-id",
+            "type": "id",
+            "label": "رقم اللاعب (ID)",
+            "required": true,
+            "placeholder": "اكتب الرقم كما يظهر في اللعبة",
+            "hint": "افتح ملف اللاعب وانسخ رقم ID. لم يتم التحقق من صحة الحساب.",
+            "helpImage": "",
+            "helpAlt": ""
+          }
+        ],
+        "audio": [
+          "",
+          "",
+          ""
+        ],
+        "featuredPlanIds": [
+          "heroes-1",
+          "heroes-2",
+          "heroes-3",
+          "heroes-4"
+        ]
+      },
+      "aliases": "عهد الابطال"
     },
     {
       "id": "blood-strike",
       "name": "بلود سترايك — Blood Strike",
       "category": "games",
-      "description": "شحن اللعبة بالكميات المتاحة.",
+      "description": "شحن جولد بلاد سترايك والباسات بالـ ID.",
       "mark": "BS",
       "icon": "crosshair",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "bs-gold-1",
+          "label": "100 جولد",
+          "price": 70,
+          "group": "الذهب (Gold)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "bs-gold-2",
+          "label": "320 جولد",
+          "price": 190,
+          "group": "الذهب (Gold)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "bs-gold-3",
+          "label": "540 جولد",
+          "price": 320,
+          "group": "الذهب (Gold)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "bs-gold-4",
+          "label": "1,100 جولد",
+          "price": 630,
+          "group": "الذهب (Gold)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "bs-gold-5",
+          "label": "2,260 جولد",
+          "price": 1255,
+          "group": "الذهب (Gold)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "bs-gold-6",
+          "label": "5,800 جولد",
+          "price": 3130,
+          "group": "الذهب (Gold)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "bs-pass-1",
+          "label": "تصريح رفع المستوى",
+          "price": 150,
+          "group": "الباسات والتصاريح",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "bs-pass-2",
+          "label": "Strike Pass Elite",
+          "price": 250,
+          "group": "الباسات والتصاريح",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "bs-pass-3",
+          "label": "Strike Pass Premium",
+          "price": 560,
+          "group": "الباسات والتصاريح",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "الشحن بالـ ID فقط، ولا نحتاج إلى كلمة مرور أو تسجيل دخول."
+      ],
       "featured": false,
       "visible": true,
       "color": "red",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
-        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
-        "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
+        "description": "اكتب رقم اللاعب من ملفك داخل اللعبة، وراجعه قبل الإرسال.",
+        "securityNote": "الطلب باستخدام رقم اللاعب فقط؛ لا تكتب كلمة المرور.",
         "fields": [
           {
-            "id": "details",
-            "type": "textarea",
-            "label": "تفاصيل تنفيذ الخدمة",
-            "required": false,
-            "placeholder": "وضّح المطلوب بدون كلمات مرور",
-            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "id": "player-id",
+            "type": "id",
+            "label": "رقم اللاعب (ID)",
+            "required": true,
+            "placeholder": "اكتب الرقم كما يظهر في اللعبة",
+            "hint": "افتح ملف اللاعب وانسخ رقم ID. لم يتم التحقق من صحة الحساب.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -1604,7 +2097,12 @@ window.KENO_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "bs-gold-1",
+          "bs-gold-2",
+          "bs-gold-3",
+          "bs-gold-4"
+        ]
       },
       "aliases": "Blood Strike BS"
     },
@@ -1796,11 +2294,40 @@ window.KENO_CATALOG = {
       "id": "iptv",
       "name": "آي بي تي في — IPTV",
       "category": "entertainment",
-      "description": "اسأل عن العروض والمحتوى والأجهزة المدعومة.",
+      "description": "مباريات وقنوات وأفلام ومسلسلات على كل أجهزتك.",
       "mark": "IPTV",
       "icon": "tv",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "iptv-1",
+          "label": "3 شهور",
+          "price": 290,
+          "group": "مدة الاشتراك",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "iptv-2",
+          "label": "6 شهور",
+          "price": 450,
+          "group": "مدة الاشتراك",
+          "note": "الأكثر طلبًا",
+          "available": true
+        },
+        {
+          "id": "iptv-3",
+          "label": "سنة كاملة",
+          "price": 750,
+          "group": "مدة الاشتراك",
+          "note": "أفضل قيمة",
+          "available": true
+        }
+      ],
+      "notes": [
+        "بث مباشر لمباريات كرة القدم والبطولات العالمية.",
+        "قنوات رياضية وترفيهية وإخبارية، ومكتبة أفلام ومسلسلات عربية وأجنبية عند الطلب.",
+        "الأجهزة المدعومة: آيفون، أندرويد، وشاشات Smart TV."
+      ],
       "featured": false,
       "visible": true,
       "color": "blue",
@@ -1825,7 +2352,11 @@ window.KENO_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "iptv-1",
+          "iptv-2",
+          "iptv-3"
+        ]
       },
       "aliases": "IPTV IPTV"
     },
@@ -2664,7 +3195,7 @@ window.KENO_CATALOG = {
       "name": "خدمة رقمية حسب طلبك — Custom Digital Service",
       "category": "custom",
       "description": "محتاج خدمة مش موجودة؟ ابعت تفاصيلها ونساعدك في تنفيذها.",
-      "mark": "KENO",
+      "mark": "MOX",
       "icon": "globe",
       "plans": [],
       "notes": [],
@@ -2701,14 +3232,14 @@ window.KENO_CATALOG = {
     "badge": "الأكثر طلبًا",
     "icon": "gamepad-2",
     "titleLine1": "PLAY MORE",
-    "titleLine2": "WITH KENO.",
+    "titleLine2": "WITH MOX.",
     "description": "شحن ببجي العالمية — شحن فوري وآمن بالـ ID",
     "serviceId": "pubg",
-    "planId": "pubg-3",
+    "planId": "pubg-8",
     "offerQuantity": "325 شدة",
-    "offerPrice": "270 جنيه",
+    "offerPrice": "295 جنيه",
     "buttonText": "شوف كل عروض ببجي",
     "theme": "red",
-    "tagline": "KENO / FEATURED"
+    "tagline": "MOX / FEATURED"
   }
 };

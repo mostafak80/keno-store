@@ -2,14 +2,14 @@
 (function () {
   'use strict';
   const root = document.documentElement;
-  const key = 'keno-theme';
+  const key = 'mox-theme';
   const valid = value => value === 'dark' || value === 'light';
   let preference = null;
   try { const saved = localStorage.getItem(key); if (valid(saved)) preference = saved; } catch (_) {}
   function apply(theme) {
     root.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#101114' : '#f5f6f8';
+    if (meta) meta.content = theme === 'dark' ? '#131111' : '#f5f6f8';
     const button = document.getElementById('themeToggle');
     if (button) {
       const label = theme === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع المظلم';

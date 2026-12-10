@@ -7,7 +7,7 @@ echo.
 
 git add .
 set /p commit_msg="اكتب وصف التعديل (أو اضغط Enter لكتابة وصف افتراضي): "
-if "%commit_msg%"=="" set commit_msg=Update Keno Store - %date% %time%
+if "%commit_msg%"=="" set commit_msg=Update MOX STORE - %date% %time%
 
 git commit -m "%commit_msg%"
 echo.

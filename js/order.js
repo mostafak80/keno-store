@@ -1,12 +1,12 @@
 /**
- * Keno Store — WhatsApp Ordering Engine & Clipboard Utilities
+ * MOX STORE — WhatsApp Ordering Engine & Clipboard Utilities
  * Solves single-service and multi-item cart ordering,
  * generates unique order tracking IDs, and handles clipboard fallbacks.
  */
 (function (root) {
   'use strict';
 
-  const KenoOrder = {
+  const MoxOrder = {
     // Receipts are untrusted even when loaded from the admin's database.
     safeReceiptUrl(value) {
       return typeof value === 'string' && value.length <= 700000 && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : '';
@@ -21,7 +21,7 @@
       const bytes = new Uint8Array(4);
       if (root.crypto?.getRandomValues) root.crypto.getRandomValues(bytes);
       else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
-      return `KENO-${Date.now().toString(36).toUpperCase()}-${Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+      return `MOX-${Date.now().toString(36).toUpperCase()}-${Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
     },
 
     /**
@@ -56,7 +56,7 @@
      * Builds structured WhatsApp order message for a single service & plan.
      */
     buildOrderText(catalog, service, plan, options = {}) {
-      const storeName = catalog?.settings?.storeName || 'Keno Store';
+      const storeName = catalog?.settings?.storeName || 'MOX STORE';
       const orderCode = options.orderCode || this.generateOrderCode();
 
       const serviceName = service?.name || 'خدمة رقمية';
@@ -99,7 +99,7 @@
      * Builds structured WhatsApp order message for multiple cart items.
      */
     buildCartOrderText(catalog, cartItems, options = {}) {
-      const storeName = catalog?.settings?.storeName || 'Keno Store';
+      const storeName = catalog?.settings?.storeName || 'MOX STORE';
       const orderCode = options.orderCode || this.generateOrderCode();
 
       let grandTotal = 0;
@@ -271,14 +271,14 @@
   };
 
   /**
-   * Keno Store — Orders & Receipts Storage Registry
+   * MOX STORE — Orders & Receipts Storage Registry
    * Uses modern browser IndexedDB with transparent fallback to localStorage.
    */
-  const KenoOrderStore = {
-    DB_NAME: 'keno_orders_db',
+  const MoxOrderStore = {
+    DB_NAME: 'mox_orders_db',
     DB_VERSION: 1,
     STORE_NAME: 'orders',
-    FALLBACK_KEY: 'keno_orders_history',
+    FALLBACK_KEY: 'mox_orders_history',
 
     _getDB() {
       if (typeof window === 'undefined' || !window.indexedDB) return Promise.resolve(null);
@@ -446,6 +446,6 @@
     }
   };
 
-  root.KenoOrder = KenoOrder;
-  root.KenoOrderStore = KenoOrderStore;
+  root.MoxOrder = MoxOrder;
+  root.MoxOrderStore = MoxOrderStore;
 })(typeof window !== 'undefined' ? window : this);

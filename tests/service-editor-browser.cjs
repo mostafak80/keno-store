@@ -3,15 +3,15 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),
 const {chromium}=require('C:/Users/Mostafa/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const root=path.resolve(__dirname,'..');
 const mock=`
-KenoFirebase.init=async()=>null;KenoFirebase.loadDesignSettings=async()=>null;
-KenoFirebase.fetchLiveCatalog=()=>new Promise(resolve=>window.__hydrate=resolve);
-KenoFirebase.listReviews=async()=>[];KenoFirebase.listReviewSubmissions=async()=>[];
-KenoFirebase.getCurrentUser=()=>window.__user||null;
-KenoFirebase.checkAdminAuthorization=async()=>({authorized:true,role:'EDITOR'});
-KenoFirebase.onAuthStateChanged=async callback=>{window.__auth=callback;return()=>{}};
-KenoFirebase.getOrders=async()=>window.__orders||[];
-KenoFirebase.createOrder=async order=>{window.__saved=order;return{success:true,cloud:false}};
-KenoFirebase.saveDesignSettings=async()=>false;
+MoxFirebase.init=async()=>null;MoxFirebase.loadDesignSettings=async()=>null;
+MoxFirebase.fetchLiveCatalog=()=>new Promise(resolve=>window.__hydrate=resolve);
+MoxFirebase.listReviews=async()=>[];MoxFirebase.listReviewSubmissions=async()=>[];
+MoxFirebase.getCurrentUser=()=>window.__user||null;
+MoxFirebase.checkAdminAuthorization=async()=>({authorized:true,role:'EDITOR'});
+MoxFirebase.onAuthStateChanged=async callback=>{window.__auth=callback;return()=>{}};
+MoxFirebase.getOrders=async()=>window.__orders||[];
+MoxFirebase.createOrder=async order=>{window.__saved=order;return{success:true,cloud:false}};
+MoxFirebase.saveDesignSettings=async()=>false;
 `;
 (async()=>{
  const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+(req.url.split('?')[0]==='/'?'/index.html':req.url.split('?')[0]));if(!file.startsWith(root+path.sep)){res.writeHead(403);return res.end();}try{let body=fs.readFileSync(file);if(file.endsWith(path.join('js','firebase.js')))body=Buffer.from(body+mock);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.woff':'font/woff','.svg':'image/svg+xml'})[path.extname(file)]||'application/octet-stream');res.end(body);}catch{res.writeHead(404);res.end();}}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));

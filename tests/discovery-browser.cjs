@@ -1,7 +1,7 @@
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('C:/Users/Mostafa/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const root=path.resolve(__dirname,'..');
-const mock=';KenoFirebase.init=async()=>null;KenoFirebase.fetchLiveCatalog=async()=>null;KenoFirebase.loadDesignSettings=async()=>null;KenoFirebase.listReviews=async()=>[];';
+const mock=';MoxFirebase.init=async()=>null;MoxFirebase.fetchLiveCatalog=async()=>null;MoxFirebase.loadDesignSettings=async()=>null;MoxFirebase.listReviews=async()=>[];';
 (async()=>{
  const server=http.createServer((req,res)=>{
   const file=path.resolve(root,'.'+(req.url.split('?')[0]==='/'?'/index.html':req.url.split('?')[0]));
@@ -37,21 +37,21 @@ const mock=';KenoFirebase.init=async()=>null;KenoFirebase.fetchLiveCatalog=async
       });assert(contrast>=4.5,'count contrast '+contrast);
      }
      await page.locator('#categoryTabs [data-category="ai"]').focus();
-     await page.locator('#categoryTabs [data-category="ai"]').press('Enter');await resultsVisible();
+     await page.locator('#categoryTabs [data-category="entertainment"]').press('Enter');await resultsVisible();
     }else{
      for(const category of ['games','entertainment','ai','apps','payments','marketing','social','all']){
       await page.locator('#mobileCategoryFilter').selectOption(category);await resultsVisible();
      }
-     await page.locator('#mobileCategoryFilter').selectOption('ai');await resultsVisible();
+     await page.locator('#mobileCategoryFilter').selectOption('entertainment');await resultsVisible();
     }
     await page.locator('#discoverService').click();
     const first=await page.locator('.discovery-result [data-open-service]').getAttribute('data-open-service');
-    assert(await page.evaluate(id=>getStoreCatalog().services.find(s=>s.id===id).category==='ai',first));
+    assert(await page.evaluate(id=>getStoreCatalog().services.find(s=>s.id===id).category==='entertainment',first));
     const expected=await page.evaluate(id=>Math.min(...getStoreCatalog().services.find(s=>s.id===id).plans.filter(p=>p.available).map(p=>p.price)),first);
     assert((await page.locator('.discovery-result-price').textContent()).includes(String(expected)));
     if(width===390)assert.equal(await page.locator('.discovery-result').evaluate(e=>getComputedStyle(e).animationName),'none');
     await page.locator('#discoverService').click();
-    const eligible=await page.evaluate(()=>getStoreCatalog().services.filter(s=>s.category==='ai'&&s.visible&&s.available!==false&&s.plans.some(p=>p.available&&p.price>0)).length);
+    const eligible=await page.evaluate(()=>getStoreCatalog().services.filter(s=>s.category==='entertainment'&&s.visible&&s.available!==false&&s.plans.some(p=>p.available&&p.price>0)).length);
     const next=await page.locator('.discovery-result [data-open-service]').getAttribute('data-open-service');if(eligible>1)assert.notEqual(first,next);
     await page.locator('.discovery-result [data-open-service]').click();await page.locator('#serviceDialog').waitFor({state:'visible'});
     await page.evaluate(()=>document.getElementById('serviceDialog').close());

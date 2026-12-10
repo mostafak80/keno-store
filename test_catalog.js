@@ -14,9 +14,9 @@ const catalogCode = fs.readFileSync('assets/catalog.js', 'utf8');
 vm.runInContext(catalogCode, context);
 
 try {
-  const catalog = context.window.KENO_CATALOG;
-  const parser = context.window.KenoCatalogParser;
-  console.log('Validating catalog data with KenoCatalogParser...');
+  const catalog = context.window.MOX_CATALOG;
+  const parser = context.window.MoxCatalogParser;
+  console.log('Validating catalog data with MoxCatalogParser...');
   const validated = parser.validate(catalog);
   console.log('✅ Catalog validation PASSED!');
   console.log(`- Services: ${validated.services.length}`);

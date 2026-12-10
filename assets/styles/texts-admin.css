@@ -1,5 +1,5 @@
 /* ================================================================
-   Keno Store — Texts & Copywriting Admin Panel Styles
+   MOX STORE — Texts & Copywriting Admin Panel Styles
    (لوحة التحكم الاحترافية في جميع نصوص وكلمات الموقع)
    ================================================================ */
 
@@ -12,7 +12,7 @@
 
 /* ── Top Header & Hero ── */
 .texts-header-panel {
-  background: linear-gradient(135deg, rgba(229, 45, 63, 0.08) 0%, rgba(25, 27, 32, 0.95) 100%);
+  background: linear-gradient(135deg, rgba(229, 45, 63, 0.08) 0%, rgba(30, 27, 27, 0.95) 100%);
   border: 1px solid rgba(229, 45, 63, 0.25);
   border-radius: 16px;
   padding: 22px 24px;
@@ -106,9 +106,9 @@
 }
 
 .texts-stat-chip.accent {
-  background: rgba(255, 206, 80, 0.12);
-  border-color: rgba(255, 206, 80, 0.3);
-  color: #ffce50;
+  background: rgba(255, 61, 65, 0.12);
+  border-color: rgba(255, 61, 65, 0.3);
+  color: #ff3d41;
 }
 
 .texts-stat-chip.success {
@@ -122,7 +122,7 @@
   position: sticky;
   top: 10px;
   z-index: 25;
-  background: rgba(20, 22, 28, 0.94);
+  background: rgba(25, 23, 23, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -260,7 +260,7 @@
 
 /* ── Section Groups ── */
 .texts-section-block {
-  background: var(--paper, #191b20);
+  background: var(--paper, #1e1b1b);
   border: 1px solid var(--line, rgba(255, 255, 255, 0.1));
   border-radius: 16px;
   overflow: hidden;
@@ -359,8 +359,8 @@
 }
 
 .text-item-card.is-modified {
-  border-color: rgba(255, 206, 80, 0.45);
-  background: linear-gradient(135deg, rgba(255, 206, 80, 0.03) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border-color: rgba(255, 61, 65, 0.45);
+  background: linear-gradient(135deg, rgba(255, 61, 65, 0.03) 0%, rgba(255, 255, 255, 0.03) 100%);
 }
 
 .text-card-top {
@@ -403,9 +403,9 @@
 }
 
 .text-item-card.is-modified .text-card-status-badge {
-  background: rgba(255, 206, 80, 0.2);
-  color: #ffce50;
-  border: 1px solid rgba(255, 206, 80, 0.35);
+  background: rgba(255, 61, 65, 0.2);
+  color: #ff3d41;
+  border: 1px solid rgba(255, 61, 65, 0.35);
 }
 
 /* Original Text Box */
@@ -445,9 +445,9 @@
 
 .text-field-input:focus {
   outline: none;
-  border-color: var(--accent, #ffce50);
+  border-color: var(--accent, #ff3d41);
   background: rgba(0, 0, 0, 0.6);
-  box-shadow: 0 0 0 3px rgba(255, 206, 80, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 61, 65, 0.15);
 }
 
 .text-card-bottom {
@@ -486,7 +486,7 @@
 
 /* Search Highlight */
 .text-highlight {
-  background: rgba(255, 206, 80, 0.35);
+  background: rgba(255, 61, 65, 0.35);
   color: #fff;
   padding: 0 2px;
   border-radius: 2px;

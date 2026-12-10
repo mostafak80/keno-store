@@ -23,8 +23,8 @@
 .fulfillment-editor input,.content-editor input{min-width:0}
 .review-form .form-grid{margin-block:16px}
 .review-moderation button{margin:4px}
-.keno-motion .floating-contact{width:auto;max-width:calc(100vw - 32px);border-radius:28px;padding:10px 16px;gap:8px;color:var(--ink);font-weight:800}
-.keno-motion .floating-contact>span{display:inline}
+.mox-motion .floating-contact{width:auto;max-width:calc(100vw - 32px);border-radius:28px;padding:10px 16px;gap:8px;color:var(--ink);font-weight:800}
+.mox-motion .floating-contact>span{display:inline}
 #serviceDialog .service-checkout-hero{margin-bottom:16px}
 #serviceDialog .service-hero-media{max-height:180px}
 #serviceDialog .checkout-scroll-body{scroll-behavior:auto}
@@ -34,7 +34,7 @@
 #serviceDialog .dialog-topbar-start{flex:1;min-width:0}
 #planFilterStatus,#budgetSelectionNotice{font-size:.9rem;margin-block:10px}
 #budgetSelectionNotice{color:var(--accent-readable)}
-@media(max-width:600px){.fulfillment-editor .form-grid,.content-editor .form-grid,.review-form .form-grid{grid-template-columns:1fr}.journey-progress{gap:6px}.journey-progress strong{font-size:.8rem}.journey-progress .button{padding:8px;font-size:.8rem}#serviceDialog .service-hero-media{max-height:120px}.review-account-card,.fulfillment-editor,.review-form,.content-editor{padding:12px}.keno-motion .floating-contact{bottom:84px;font-size:.85rem}}
+@media(max-width:600px){.fulfillment-editor .form-grid,.content-editor .form-grid,.review-form .form-grid{grid-template-columns:1fr}.journey-progress{gap:6px}.journey-progress strong{font-size:.8rem}.journey-progress .button{padding:8px;font-size:.8rem}#serviceDialog .service-hero-media{max-height:120px}.review-account-card,.fulfillment-editor,.review-form,.content-editor{padding:12px}.mox-motion .floating-contact{bottom:84px;font-size:.85rem}}
 @media print{.floating-contact,.journey-navigation,#serviceListen,#cartListen{display:none!important}}
 /* — Sectioned Content Editor — */
 .content-search-wrap{position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0;display:flex;align-items:center;gap:8px}
@@ -86,20 +86,20 @@ body {
 
 /* Service Grid Columns & Gaps */
 @media (min-width: 992px) {
-  body.keno-motion .service-grid,
+  body.mox-motion .service-grid,
   .service-grid {
     grid-template-columns: repeat(var(--grid-cols-desktop, 3), minmax(0, 1fr)) !important;
     gap: var(--card-gap, 20px) !important;
   }
 }
 @media (min-width: 601px) and (max-width: 991px) {
-  body.keno-motion .service-grid,
+  body.mox-motion .service-grid,
   .service-grid {
     gap: var(--card-gap, 16px) !important;
   }
 }
 @media (max-width: 600px) {
-  body.keno-motion .service-grid,
+  body.mox-motion .service-grid,
   .service-grid {
     gap: calc(var(--card-gap, 16px) * 0.65) !important;
   }
@@ -107,7 +107,7 @@ body {
 
 /* Service Card Padding & Border Radius */
 .service-card,
-.keno-card,
+.mox-card,
 .mini-offer,
 .hero-feature {
   border-radius: var(--card-radius, 16px) !important;
@@ -125,7 +125,7 @@ body {
 #storefront[hidden] {
   display: none !important;
 }
-body.keno-motion :is(.collections-section,.picks-section,.catalog-section,.trust-section,.how-section,.testimonials-section,.faq-section) {
+body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-section,.how-section,.testimonials-section,.faq-section) {
   padding-block: calc(var(--section-gap, 56px) * 0.3) !important;
 }
 
@@ -289,7 +289,7 @@ body.keno-motion :is(.collections-section,.picks-section,.catalog-section,.trust
   padding: 8px 6px !important;
   gap: 5px !important;
   border-radius: 12px !important;
-  background: rgba(18, 24, 38, 0.72) !important;
+  background: rgba(30, 26, 26, 0.72) !important;
   border: 1.5px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
   backdrop-filter: blur(10px) !important;
@@ -305,7 +305,7 @@ body.keno-motion :is(.collections-section,.picks-section,.catalog-section,.trust
 /* Hover effect */
 :is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-card-header:hover {
   transform: translateY(-2px) !important;
-  background: rgba(26, 34, 52, 0.88) !important;
+  background: rgba(41, 37, 37, 0.88) !important;
   border-color: rgba(255, 255, 255, 0.22) !important;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;
 }
@@ -389,7 +389,7 @@ body.keno-motion :is(.collections-section,.picks-section,.catalog-section,.trust
 :is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="vodafone"].selected .payment-card-header,
 :is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="vodafone"] .payment-card-header[aria-pressed="true"] {
   border-color: #ff334b !important;
-  background: linear-gradient(180deg, rgba(255, 51, 75, 0.16) 0%, rgba(20, 24, 38, 0.95) 100%) !important;
+  background: linear-gradient(180deg, rgba(255, 51, 75, 0.16) 0%, rgba(31, 27, 27, 0.95) 100%) !important;
   box-shadow: 0 0 16px -2px rgba(255, 51, 75, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
   transform: translateY(-2px) !important;
 }
@@ -406,7 +406,7 @@ body.keno-motion :is(.collections-section,.picks-section,.catalog-section,.trust
 :is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="insta"].selected .payment-card-header,
 :is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="insta"] .payment-card-header[aria-pressed="true"] {
   border-color: #10b981 !important;
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, rgba(20, 24, 38, 0.95) 100%) !important;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, rgba(31, 27, 27, 0.95) 100%) !important;
   box-shadow: 0 0 16px -2px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
   transform: translateY(-2px) !important;
 }
@@ -417,19 +417,19 @@ body.keno-motion :is(.collections-section,.picks-section,.catalog-section,.trust
 
 /* Telda */
 :is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="telda"] .payment-icon-wrap {
-  color: #06b6d4 !important;
-  background: rgba(6, 182, 212, 0.1) !important;
+  color: #d4060a !important;
+  background: rgba(212, 6, 10, 0.1) !important;
 }
 :is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="telda"].selected .payment-card-header,
 :is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="telda"] .payment-card-header[aria-pressed="true"] {
-  border-color: #06b6d4 !important;
-  background: linear-gradient(180deg, rgba(6, 182, 212, 0.16) 0%, rgba(20, 24, 38, 0.95) 100%) !important;
-  box-shadow: 0 0 16px -2px rgba(6, 182, 212, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  border-color: #d4060a !important;
+  background: linear-gradient(180deg, rgba(212, 6, 10, 0.16) 0%, rgba(31, 27, 27, 0.95) 100%) !important;
+  box-shadow: 0 0 16px -2px rgba(212, 6, 10, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
   transform: translateY(-2px) !important;
 }
 :is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="telda"].selected .custom-radio {
-  background: #06b6d4 !important;
-  box-shadow: 0 0 8px #06b6d4 !important;
+  background: #d4060a !important;
+  box-shadow: 0 0 8px #d4060a !important;
 }
 
 /* 2. Drop-Down Payment Details Drawer (Row 2 - Spans Full Width) */
@@ -460,7 +460,7 @@ body.keno-motion :is(.collections-section,.picks-section,.catalog-section,.trust
 
 /* Drawer Card Box Design */
 :is(#serviceDialog, #cartDrawer) .payment-drawer-card {
-  background: linear-gradient(180deg, rgba(20, 26, 42, 0.96) 0%, rgba(13, 17, 28, 0.98) 100%) !important;
+  background: linear-gradient(180deg, rgba(33, 29, 29, 0.96) 0%, rgba(22, 19, 19, 0.98) 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 14px !important;
   padding: 14px !important;
@@ -816,7 +816,7 @@ body.keno-motion :is(.collections-section,.picks-section,.catalog-section,.trust
 .admin-portal-card {
   width: 100%;
   max-width: 440px;
-  background: var(--paper, #12151c);
+  background: var(--paper, #181616);
   border: 1.5px solid var(--line, rgba(255, 255, 255, 0.1));
   border-radius: 20px;
   padding: 32px 24px;
@@ -876,7 +876,7 @@ body.keno-motion :is(.collections-section,.picks-section,.catalog-section,.trust
   font-size: 15px !important;
   font-weight: 700 !important;
   background: #ffffff !important;
-  color: #1f2937 !important;
+  color: #2e2828 !important;
   border-radius: 12px !important;
   border: 1px solid #e5e7eb !important;
   cursor: pointer !important;

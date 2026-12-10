@@ -230,7 +230,7 @@
     const sectionNames = {
       home: '🏠 البانر الرئيسي وبطاقة العرض (Hero & Card)',
       collections: '📦 أقسام وتصنيفات المتجر السريعة (Collections)',
-      picks: '⭐ مختارات كينو المميزة (Top Picks)',
+      picks: '⭐ مختارات موكس المميزة (Top Picks)',
       trust: '🛡️ شارات الضمان والمميزات (Trust Badges)',
       catalog: '🔍 كتالوج الخدمات الرئيسي والبحث (Catalog)',
       payments: '💳 طرق ووسائل الدفع والشحن (Payments)',
@@ -269,7 +269,7 @@
       { id: 'heroFeature', label: 'بطاقة العرض البارز في الهيرو' },
       { id: 'stageMiniOffers', label: 'العروض المصغرة تحت الهيرو' },
       { id: 'collections', label: 'قسم التصنيفات السريعة' },
-      { id: 'picks', label: 'قسم مختارات كينو' },
+      { id: 'picks', label: 'قسم مختارات موكس' },
       { id: 'trust', label: 'قسم شارات الضمان' },
       { id: 'catalog', label: 'قسم كتالوج الخدمات بالكامل' },
       { id: 'catalogToolbar', label: 'شريط البحث والترتيب في الكتالوج' },
@@ -296,7 +296,7 @@
     /* Brand / Logo / URL / Audio controls */
     html += `<details class="content-section"><summary>⚙️ إعدادات الشعار والألوان والدومين</summary>
       <div class="form-grid"><label>لون العلامة الأساسي<input type="color" id="settingBrandColor" value="${esc(settings.brandColor || '#e52d3f')}"></label><label>صورة شعار المتجر<input id="settingLogo" value="${esc(settings.logo || 'assets/logo.png')}"><input type="file" id="settingLogoUpload" accept="image/png,image/jpeg,image/webp"></label></div>
-      <label>العنوان المنشور للموقع<input id="settingSiteUrl" type="url" value="${esc(settings.siteUrl||'')}" placeholder="https://keno-store.vercel.app/"></label>
+      <label>العنوان المنشور للموقع<input id="settingSiteUrl" type="url" value="${esc(settings.siteUrl||'')}" placeholder="https://mox-store.vercel.app/"></label>
       <p>يحدّث canonical وبيانات المشاركة. عند تغيير الدومين نزّل ملفات SEO التالية وارفعها مع الموقع.</p>
       <button type="button" id="downloadSeo" class="button button-outline small">تنزيل sitemap.xml و robots.txt</button>
       <h4>تسجيلات مصرية عامة للخطوات الثلاث</h4><p>ارفع تسجيلاتك القصيرة حتى 100 كيلوبايت لكل ملف أو ضع روابط HTTPS. يمكن تخصيص التسجيلات لكل خدمة.</p><div id="globalAudioEditor" class="form-grid"></div>
@@ -326,10 +326,10 @@
     $('contentSettingsEditor').innerHTML = html;
 
     /* Media editor */
-    KenoCheckout.mediaEditor($('globalAudioEditor'),settings.stepAudio);
+    MoxCheckout.mediaEditor($('globalAudioEditor'),settings.stepAudio);
 
     /* Logo upload handler */
-    $('settingLogoUpload').onchange=async event=>{try{$('settingLogo').value=await KenoCheckout.readMedia(event.target.files[0],'image');$('settingLogo').dispatchEvent(new Event('input',{bubbles:true}));}catch(e){root.alert(e.message);}};
+    $('settingLogoUpload').onchange=async event=>{try{$('settingLogo').value=await MoxCheckout.readMedia(event.target.files[0],'image');$('settingLogo').dispatchEvent(new Event('input',{bubbles:true}));}catch(e){root.alert(e.message);}};
 
     /* SEO download handler */
     $('downloadSeo').onclick=()=>{
@@ -463,5 +463,5 @@
       }))
     };
   }
-  root.KenoContent={render,loadEditor,readEditor,getCopyItems:()=>copy,sections:SECTIONS};
+  root.MoxContent={render,loadEditor,readEditor,getCopyItems:()=>copy,sections:SECTIONS};
 })(window);

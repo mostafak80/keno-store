@@ -1,12 +1,12 @@
 /**
- * Keno Store — High-Performance Arabic Search & Filter Engine
+ * MOX STORE — High-Performance Arabic Search & Filter Engine
  * Normalizes diacritics, unifies Arabic letter variants, matches custom service aliases,
  * searches plan labels, and provides multi-criteria sorting.
  */
 (function (root) {
   'use strict';
 
-  const KenoSearch = {
+  const MoxSearch = {
     /**
      * Normalizes Arabic text for flexible matching.
      * @param {string} text
@@ -53,7 +53,7 @@
       if (!catalog || !Array.isArray(catalog.services)) return [];
 
       const terms = this.normalize(query).split(/\s+/).filter(Boolean);
-      const defaultAliases = root.KenoConfig?.DEFAULT_ALIASES || {};
+      const defaultAliases = root.MoxConfig?.DEFAULT_ALIASES || {};
 
       const filtered = catalog.services.filter(service => {
         // Only show visible services to visitors
@@ -112,5 +112,5 @@
     }
   };
 
-  root.KenoSearch = KenoSearch;
+  root.MoxSearch = MoxSearch;
 })(typeof window !== 'undefined' ? window : this);
