@@ -814,7 +814,12 @@
   function notePromo(orderObj, promoInfo) {
     if (!promoInfo) return;
     orderObj.notes = [orderObj.notes, promoInfo.line].filter(Boolean).join('\n').slice(0, 2000);
-    window.MoxPromo?.clear();
+  }
+  // Discount shown on a copied order text, without touching any order.
+  function previewPromo(settings, total) {
+    const promo = window.MoxPromo?.current(settings, total);
+    const discount = promo ? window.MoxPromo.discountFor(promo, total) : 0;
+    return discount ? { line: window.MoxPromo.describe(promo, discount), before: total, total: total - discount } : null;
   }
 
   function openService(idOrService, planId) {
@@ -1028,7 +1033,7 @@
   window.MoxPromo?.mount($('cartPromoBox'), () => viewData().settings, () => {
     const data = viewData();
     return getCartItems().reduce((sum, it) => {
-      const plan = data.services.find(s => s.id === it.serviceId)?.plans.find(p => p.id === it.planId && p.available);
+      const plan = data.services.find(s => s.id === it.serviceId && OrderUtils.isAvailable(s))?.plans.find(p => p.id === it.planId && p.available);
       return sum + (plan?.price || 0) * (it.quantity || 1);
     }, 0);
   }, () => renderCart());
@@ -1250,6 +1255,7 @@
       const opened = OrderUtils.openWhatsApp(url);
       if (opened) window.MoxCare?.whatsappOpened(orderObj);
       if (opened) window.MoxAnalytics?.purchase(orderObj);
+      if (opened && options.promo) window.MoxPromo?.clear();
       if (!opened) {
         toast('تعذر فتح واتساب، يرجى المحاولة مرة أخرى.');
         return;
@@ -1272,6 +1278,7 @@
       if (!service) return;
       const plan = service.plans.find(p => p.id === selectedPlan) || null;
       const options = getOrderOptionsFromDialog();
+      if (plan) options.promo = previewPromo(data.settings, plan.price);
       const text = OrderUtils.buildOrderText(data, service, plan, options);
       const success = await OrderUtils.copyToClipboard(text);
       if (success) {
@@ -1791,6 +1798,7 @@
       // Clear cart, reset stepper, close drawer
       window.MoxCare?.whatsappOpened(orderObj);
       window.MoxAnalytics?.purchase(orderObj);
+      if (cartPromo) window.MoxPromo?.clear();
       saveCartItems([]);
       currentCheckoutStep = 1;
       if ($('invoiceOrderCode')) $('invoiceOrderCode').dataset.code = '';
@@ -1838,6 +1846,7 @@
         orderNote: $('cartOrderNote')?.value.trim() || '',
         orderCode: $('invoiceOrderCode')?.dataset.code || OrderUtils.generateOrderCode()
       };
+      options.promo = previewPromo(data.settings, validItems.reduce((sum, it) => sum + (it.plan?.price || 0) * (it.quantity || 1), 0));
 
       const text = OrderUtils.buildCartOrderText(data, validItems, options);
       const success = await OrderUtils.copyToClipboard(text);

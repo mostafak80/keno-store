@@ -356,8 +356,14 @@
       try{
         const u=new URL($('settingSiteUrl').value);if(u.protocol!=='https:'||u.search||u.hash)throw Error();
         const base=u.href.replace(/\/$/,'') + '/';
-        download('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+esc(base)+'</loc></url></urlset>','application/xml');
-        download('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n','text/plain');
+        // Reuse the site's full sitemap (home + every service page) with the new address.
+        fetch('sitemap.xml',{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(xml=>{
+          const locs=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{try{const old=new URL(m[1]);return base+old.pathname.replace(/^\//,'');}catch(_){return '';}}).filter(Boolean);
+          return locs.length?locs:[base];
+        }).catch(()=>[base]).then(locs=>{
+          download('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(l=>'  <url><loc>'+esc(l)+'</loc></url>').join('\n')+'\n</urlset>\n','application/xml');
+          download('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n','text/plain');
+        });
       }catch(_){root.alert('أدخل عنوان HTTPS صحيحًا للموقع أولًا.');}
     };
 

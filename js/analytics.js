@@ -83,6 +83,7 @@
     if (!order || !/^MOX-/.test(order.id || '')) return;
     const value = Math.max(0, Number(order.total) || 0);
     const items = (order.items || []).map(it => ({ item_id: it.serviceId, item_name: plainName(it.serviceName), price: Number(it.price) || 0, quantity: Number(it.quantity) || 1 }));
+    contact('order');
     send('Purchase', 'purchase', {
       meta: { value, currency: 'EGP', content_ids: items.map(i => i.item_id), content_name: items.map(i => i.item_name).join('، ').slice(0, 200), content_type: 'product', num_items: items.length },
       ga: { transaction_id: order.id, value, currency: 'EGP', items },
@@ -93,11 +94,12 @@
     send('Contact', 'generate_lead', { meta: { content_name: source || 'whatsapp' }, ga: { method: 'whatsapp', lead_source: source || 'whatsapp' } });
   }
 
-  // Every WhatsApp button and link counts as a contact; orders finish on WhatsApp.
+  // WhatsApp links and the "talk to MOX" buttons (they open a WhatsApp chat) count as a contact.
+  // Order buttons count only once WhatsApp really opened (see purchase()).
   document.addEventListener('click', event => {
-    const target = event.target.closest?.('a[href^="https://wa.me/"], .contact-trigger, .mox-confirm-whatsapp-btn, #orderButton, #cartSubmitOrderBtn');
+    const target = event.target.closest?.('a[href^="https://wa.me/"], .contact-trigger');
     if (!target) return;
-    contact(target.id || (target.classList.contains('floating-whatsapp') ? 'floating-button' : target.dataset.content || 'whatsapp'));
+    contact(target.classList.contains('floating-whatsapp') ? 'floating-button' : (target.dataset.content || target.id || 'whatsapp'));
   }, true);
 
   root.MoxAnalytics = { init, viewService, beginCheckout, purchase, contact, get active() { return state.started; } };

@@ -63,7 +63,8 @@ test('discount appears in the WhatsApp order text', () => {
 test('every visible service has an up-to-date page and sitemap entry', () => {
   const catalog = parser.parse(source);
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  const visible = catalog.services.filter(s => s.visible !== false);
+  const { orderable } = require('../tools/build-service-pages.cjs');
+  const visible = catalog.services.filter(orderable);
   assert.ok(visible.length > 10);
   for (const service of visible) {
     const file = path.join(root, 'services', service.id, 'index.html');
@@ -76,7 +77,7 @@ test('every visible service has an up-to-date page and sitemap entry', () => {
     }
     assert.ok(sitemap.includes(`/services/${service.id}/</loc>`), `${service.id} missing from sitemap.xml`);
   }
-  for (const hidden of catalog.services.filter(s => s.visible === false)) {
+  for (const hidden of catalog.services.filter(s => !orderable(s))) {
     assert.ok(!fs.existsSync(path.join(root, 'services', hidden.id)), `hidden service ${hidden.id} should not have a page`);
   }
 });

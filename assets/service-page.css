@@ -1,4 +1,5 @@
 /* Light stylesheet for the per-service pages under /services/. Same MOX black and red identity. */
+[hidden] { display: none !important; }
 @font-face { font-family: Cairo; src: url("./cairo.woff2") format("woff2"), url("./cairo.woff") format("woff"); font-weight: 200 1000; font-display: swap; }
 :root { --bg:#0c0a0a; --paper:#161313; --line:#3a3333; --ink:#f6f2f2; --muted:#b9b0b0; --red:#ff3d41; --red-deep:#d9161a; }
 * { box-sizing: border-box; }

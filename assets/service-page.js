@@ -1,5 +1,5 @@
-/* Refreshes the price list on a /services/<id>/ page from the published catalog,
-   so the page stays right after the owner publishes new prices. */
+/* Keeps a /services/<id>/ page in step with the published catalog: prices, the
+   "starts from" line, and an "unavailable" notice when the service is off. */
 (function () {
   'use strict';
   var article = document.querySelector('[data-service-id]');
@@ -7,10 +7,30 @@
   var catalog = window.MOX_CATALOG;
   if (!article || !box || !catalog || !Array.isArray(catalog.services)) return;
   var service = catalog.services.find(function (s) { return s.id === article.dataset.serviceId; });
-  if (!service) return;
+  var orderable = service && service.visible !== false && service.available !== false && service.status !== 'unavailable';
+  var from = document.getElementById('spFrom');
+  if (!orderable) {
+    var off = document.createElement('p');
+    off.className = 'sp-quote';
+    off.textContent = 'الخدمة دي مش متاحة حاليًا. كلّمنا على واتساب ونبلغك أول ما ترجع.';
+    box.replaceChildren(off);
+    if (from) from.hidden = true;
+    document.querySelectorAll('.sp-order').forEach(function (a) { a.hidden = true; });
+    return;
+  }
   var plans = (service.plans || []).filter(function (p) { return p.available !== false && Number(p.price) > 0; });
-  if (!plans.length) return;
   var money = function (n) { return Number(n).toLocaleString('en-US'); };
+  if (from) {
+    if (plans.length) from.querySelector('bdi').textContent = money(Math.min.apply(null, plans.map(function (p) { return Number(p.price); })));
+    from.hidden = !plans.length;
+  }
+  if (!plans.length) {
+    var quote = document.createElement('p');
+    quote.className = 'sp-quote';
+    quote.textContent = 'السعر حسب طلبك. ابعت التفاصيل على واتساب ونرد عليك بالسعر.';
+    box.replaceChildren(quote);
+    return;
+  }
   var groups = [];
   plans.forEach(function (p) { var g = p.group || 'العروض المتاحة'; if (groups.indexOf(g) < 0) groups.push(g); });
   var fragment = document.createDocumentFragment();

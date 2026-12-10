@@ -28,6 +28,8 @@ const artFor = id => {
   const file = `assets/services-glass-v2/${id}-desktop.webp`;
   return fs.existsSync(path.join(ROOT, file)) ? `/${file}` : '/assets/og-image.jpg';
 };
+// Same rule as the store's ordering check (OrderUtils.isAvailable).
+const orderable = service => service.visible !== false && service.available !== false && service.status !== 'unavailable';
 const visiblePlans = service => (service.plans || []).filter(p => p.available !== false && Number(p.price) > 0);
 
 function planRows(service) {
@@ -137,9 +139,9 @@ function servicePage(service, catalog) {
           ${category ? `<span class="sp-eyebrow">${esc(category.name)}</span>` : ''}
           <h1>${esc(ar)}${en ? ` <span lang="en" dir="ltr">${esc(en)}</span>` : ''}</h1>
           <p>${esc(service.description || '')}</p>
-          ${from ? `<p class="sp-from">يبدأ من <b><bdi>${money(from)}</bdi> جنيه</b></p>` : ''}
+          ${from ? `<p class="sp-from" id="spFrom">يبدأ من <b><bdi>${money(from)}</bdi> جنيه</b></p>` : ''}
           <div class="sp-actions">
-            <a class="sp-btn" href="/#service/${encodeURIComponent(service.id)}">اطلب الآن من المتجر</a>
+            <a class="sp-btn sp-order" href="/#service/${encodeURIComponent(service.id)}">اطلب الآن من المتجر</a>
             ${wa ? `<a class="sp-btn sp-btn-wa" href="https://wa.me/${wa}?text=${waText}" rel="noopener" target="_blank">اسأل على واتساب</a>` : ''}
           </div>
         </div>
@@ -209,7 +211,7 @@ ${urls.map(u => `  <url>
 
 function build() {
   const catalog = loadCatalog();
-  const services = catalog.services.filter(s => s.visible !== false && /^[a-z0-9-]+$/.test(s.id));
+  const services = catalog.services.filter(s => orderable(s) && /^[a-z0-9-]+$/.test(s.id));
   fs.rmSync(OUT, { recursive: true, force: true });
   for (const service of services) {
     fs.mkdirSync(path.join(OUT, service.id), { recursive: true });
@@ -222,4 +224,4 @@ function build() {
 }
 
 if (require.main === module) console.log(`Service pages: ${build()}`);
-module.exports = { build, loadCatalog, visiblePlans, SITE };
+module.exports = { build, loadCatalog, visiblePlans, orderable, SITE };

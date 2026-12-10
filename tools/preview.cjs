@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.woff':'font/woff','.woff2':'font/woff2','.json':'application/json','.mp3':'audio/mpeg','.wav':'audio/wav'};
 const server=http.createServer((req,res)=>{
  try{
-  const url=new URL(req.url,'http://localhost'),relative=(decodeURIComponent(url.pathname).replace(/^\/+/, '')||'index.html').replace(/^(services\/(?:[a-z0-9-]+\/)?)$/,'$1index.html');
+  const url=new URL(req.url,'http://localhost'),relative=(decodeURIComponent(url.pathname).replace(/^\/+/, '')||'index.html').replace(/^(services(?:\/[a-z0-9-]+)?)\/?$/,'$1/index.html');
   if(!/^(index\.html|style\.css|app\.js|manifest\.json|sitemap\.xml|assets\/|js\/|services\/)/.test(relative))throw Error('Not found');
   const file=path.resolve(root,relative);if(!file.startsWith(root+path.sep))throw Error('Not found');
   let data=fs.readFileSync(file);

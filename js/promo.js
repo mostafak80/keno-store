@@ -9,7 +9,11 @@
   const KEY = 'mox_promo_code';
   const CODE_RE = /^[A-Z0-9][A-Z0-9-]{2,19}$/;
   const normalizeCode = value => String(value || '').trim().toUpperCase().replace(/\s+/g, '');
-  const today = () => new Date().toISOString().slice(0, 10);
+  // Expiry dates are Cairo calendar days.
+  const today = () => {
+    try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
+    catch (_) { return new Date().toISOString().slice(0, 10); }
+  };
 
   /** Validates and cleans the owner's list. Throws a readable error for a bad row. */
   function normalizeList(list) {
@@ -104,7 +108,12 @@
     if (!hasCodes) return null;
     const promo = current(settings, total);
     const status = box.querySelector('[data-promo-status]');
-    if (saved() && !promo && status && status.dataset.state === 'ok') {
+    if (!saved() && status?.dataset.state === 'ok') {
+      // The code was used on a sent order; start the next order clean.
+      status.textContent = ''; status.dataset.state = '';
+      const input = box.querySelector('[data-promo-input]');
+      if (input) input.value = '';
+    } else if (saved() && !promo && status && status.dataset.state === 'ok') {
       status.textContent = 'الكود مش متاح على الإجمالي الحالي.';
       status.dataset.state = 'error';
     }
