@@ -29,7 +29,7 @@ MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderSt
   await page.goto('http://127.0.0.1:'+server.address().port);
   await page.locator('#serviceGrid .service-card').first().waitFor();
   assert.equal(await page.locator('#serviceGrid .service-card').count(),42);
-  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://mox-store.vercel.app/');
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://keno-store.vercel.app/');
   assert.equal(await page.locator('.verified-tag').count(),0);
   for(const query of ['ببجي','Netflix']){
     await page.locator('#searchInput').fill(query);
@@ -89,7 +89,7 @@ MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderSt
   await page.locator('#settingsTab').click();
   await page.locator('#settingSiteUrl').locator('xpath=ancestor::details[1]').locator('summary').click();
   await page.locator('[data-content-setting]').first().locator('xpath=ancestor::details[1]').locator('summary').click();
-  await page.locator('#settingSiteUrl').fill('https://mox-store.vercel.app/');
+  await page.locator('#settingSiteUrl').fill('https://keno-store.vercel.app/');
   await page.locator('[data-content-setting]').first().fill('محتوى قابل للتعديل');
   await page.locator('#settingSiteUrl').scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(shots,'admin-content.png')});
