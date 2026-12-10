@@ -9,7 +9,7 @@
   const STORAGE_KEY = 'mox_design_settings_v1';
 
   const DEFAULTS = {
-    gridColumns: 4,
+    gridColumns: 5,
     gridGap: 18,
     cardStyle: 'default',
     cardRadius: 16,

@@ -126,6 +126,17 @@
     if(json)json.textContent=JSON.stringify({'@context':'https://schema.org','@type':'OnlineStore',name:settings.storeName,url:base,logo,description:settings.tagline});
   }
 
+  function promoRow(p={}){
+    return `<div class="form-grid promo-editor-row" data-promo-row>
+      <label>الكود<input data-promo-code dir="ltr" maxlength="20" value="${esc(p.code||'')}" placeholder="MOX10"></label>
+      <label>نوع الخصم<select data-promo-type><option value="percent"${p.type!=='amount'?' selected':''}>نسبة %</option><option value="amount"${p.type==='amount'?' selected':''}>مبلغ بالجنيه</option></select></label>
+      <label>قيمة الخصم<input data-promo-value type="number" min="1" step="1" value="${esc(p.value??'')}"></label>
+      <label>أقل إجمالي للطلب (اختياري)<input data-promo-min type="number" min="0" step="1" value="${esc(p.minTotal||'')}"></label>
+      <label>آخر يوم (اختياري)<input data-promo-expires type="date" value="${esc(p.expires||'')}"></label>
+      <label class="check-row"><input data-promo-active type="checkbox"${p.active!==false?' checked':''}> مفعّل</label>
+      <button type="button" class="button button-outline small" data-promo-remove>حذف الكود</button>
+    </div>`;
+  }
   function loadEditor(settings){
     current=settings;
 
@@ -299,6 +310,11 @@
       <label>العنوان المنشور للموقع<input id="settingSiteUrl" type="url" value="${esc(settings.siteUrl||'')}" placeholder="https://keno-store.vercel.app/"></label>
       <p>يحدّث canonical وبيانات المشاركة. عند تغيير الدومين نزّل ملفات SEO التالية وارفعها مع الموقع.</p>
       <button type="button" id="downloadSeo" class="button button-outline small">تنزيل sitemap.xml و robots.txt</button>
+      <h4>قياس الإعلانات والزيارات</h4><p>حط رقم Meta Pixel (من Events Manager) وكود Google Analytics 4 (بيبدأ بـ G-). سيبهم فاضيين لو مش جاهزين؛ الموقع مش بيحمّل أي أكواد تتبع من غيرهم.</p>
+      <div class="form-grid"><label>Meta Pixel ID<input id="settingMetaPixelId" inputmode="numeric" dir="ltr" value="${esc(settings.metaPixelId||'')}" placeholder="123456789012345"></label><label>Google Analytics 4<input id="settingGa4Id" dir="ltr" value="${esc(settings.ga4Id||'')}" placeholder="G-XXXXXXXXXX"></label></div>
+      <h4>أكواد الخصم</h4><p>العميل يكتب الكود في آخر خطوة أو في السلة، والخصم يظهر في الإجمالي وفي رسالة الواتساب. الأكواد بتبقى ظاهرة في ملفات الموقع، فما تستخدمش أكواد سرية.</p>
+      <div id="promoCodesEditor">${(settings.promoCodes||[]).map(promoRow).join('')}</div>
+      <button type="button" id="addPromoCode" class="button button-outline small">+ إضافة كود خصم</button>
       <h4>تسجيلات مصرية عامة للخطوات الثلاث</h4><p>ارفع تسجيلاتك القصيرة حتى 100 كيلوبايت لكل ملف أو ضع روابط HTTPS. يمكن تخصيص التسجيلات لكل خدمة.</p><div id="globalAudioEditor" class="form-grid"></div>
     </details>`;
 
@@ -327,6 +343,10 @@
 
     /* Media editor */
     MoxCheckout.mediaEditor($('globalAudioEditor'),settings.stepAudio);
+
+    /* Discount codes */
+    $('addPromoCode').onclick=()=>{$('promoCodesEditor').insertAdjacentHTML('beforeend',promoRow());$('promoCodesEditor').lastElementChild?.querySelector('[data-promo-code]')?.focus();};
+    $('promoCodesEditor').onclick=event=>{const btn=event.target.closest('[data-promo-remove]');if(btn){btn.closest('[data-promo-row]').remove();$('promoCodesEditor').dispatchEvent(new Event('input',{bubbles:true}));}};
 
     /* Logo upload handler */
     $('settingLogoUpload').onchange=async event=>{try{$('settingLogo').value=await MoxCheckout.readMedia(event.target.files[0],'image');$('settingLogo').dispatchEvent(new Event('input',{bubbles:true}));}catch(e){root.alert(e.message);}};
@@ -449,6 +469,18 @@
 
     return {
       siteUrl: $('settingSiteUrl')?.value.trim() || '',
+      metaPixelId: $('settingMetaPixelId')?.value.trim() || '',
+      ga4Id: $('settingGa4Id')?.value.trim() || '',
+      promoCodes: [...($('promoCodesEditor')?.querySelectorAll('[data-promo-row]') || [])]
+        .map(row=>({
+          code: row.querySelector('[data-promo-code]').value.trim().toUpperCase(),
+          type: row.querySelector('[data-promo-type]').value,
+          value: Number(row.querySelector('[data-promo-value]').value),
+          minTotal: Number(row.querySelector('[data-promo-min]').value) || 0,
+          expires: row.querySelector('[data-promo-expires]').value,
+          active: row.querySelector('[data-promo-active]').checked
+        }))
+        .filter(p=>p.code),
       logo: $('settingLogo')?.value.trim() || 'assets/logo.png',
       brandColor: $('settingBrandColor')?.value || '#e52d3f',
       content,

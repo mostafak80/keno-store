@@ -247,6 +247,14 @@
       settings.stepAudio = [0,1,2].map(i => media(s.stepAudio?.[i], 'audio'));
       settings.logo = media(s.logo || 'assets/logo.png', 'image');
       settings.brandColor = /^#[a-fA-F0-9]{6}$/.test(s.brandColor || '') ? s.brandColor : '#e52d3f';
+      // Ad and visitor measurement ids (public by design); strict formats keep them script-safe.
+      const pixelId = String(s.metaPixelId || '').trim();
+      if (pixelId && !/^\d{8,20}$/.test(pixelId)) throw new Error('رقم Meta Pixel لازم يكون أرقام بس (من 8 لـ 20 رقم).');
+      settings.metaPixelId = pixelId;
+      const gaId = String(s.ga4Id || '').trim().toUpperCase();
+      if (gaId && !/^G-[A-Z0-9]{4,16}$/.test(gaId)) throw new Error('كود Google Analytics لازم يبدأ بـ G- (مثال: G-AB12CD34EF).');
+      settings.ga4Id = gaId;
+      settings.promoCodes = root.MoxPromo ? root.MoxPromo.normalizeList(s.promoCodes) : [];
       settings.content = {};
       for (const [key, value] of Object.entries(s.content || {})) {
         if (!/^[a-zA-Z0-9_-]{1,80}$/.test(key) || Object.keys(settings.content).length >= 300) throw new Error('مفتاح محتوى غير صالح.');
