@@ -328,7 +328,7 @@ window.MOX_CATALOG = {
         }
       ],
       "notes": [
-        "عرض السيزون: باقة 325 شدة بسعر 295 جنيه، وفيه طريقة لشحن السيزون بـ 300 شدة فقط مع بقاء 25 شدة إضافية وإمكانية فتح السيزون كاملًا."
+        "عرض السيزون: عرض 325 شدة بسعر 295 جنيه، وفيه طريقة لشحن السيزون بـ 300 شدة فقط مع بقاء 25 شدة إضافية وإمكانية فتح السيزون كاملًا."
       ],
       "featured": true,
       "visible": true,
@@ -1000,7 +1000,7 @@ window.MOX_CATALOG = {
       "id": "roblox",
       "name": "روبلوكس — Roblox",
       "category": "games",
-      "description": "شحن روبكس بباقات عادية وعروض مميزة.",
+      "description": "شحن روبكس بعروض عادية وعروض مميزة.",
       "mark": "ROBLOX",
       "icon": "blocks",
       "plans": [
@@ -1008,7 +1008,7 @@ window.MOX_CATALOG = {
           "id": "robux-1",
           "label": "40 روبكس",
           "price": 40,
-          "group": "الباقات العادية",
+          "group": "العروض العادية",
           "note": "",
           "available": true
         },
@@ -1016,7 +1016,7 @@ window.MOX_CATALOG = {
           "id": "robux-2",
           "label": "80 روبكس",
           "price": 70,
-          "group": "الباقات العادية",
+          "group": "العروض العادية",
           "note": "",
           "available": true
         },
@@ -1024,7 +1024,7 @@ window.MOX_CATALOG = {
           "id": "robux-3",
           "label": "120 روبكس",
           "price": 110,
-          "group": "الباقات العادية",
+          "group": "العروض العادية",
           "note": "",
           "available": true
         },
@@ -1032,7 +1032,7 @@ window.MOX_CATALOG = {
           "id": "robux-4",
           "label": "160 روبكس",
           "price": 140,
-          "group": "الباقات العادية",
+          "group": "العروض العادية",
           "note": "",
           "available": true
         },
@@ -1040,7 +1040,7 @@ window.MOX_CATALOG = {
           "id": "robux-5",
           "label": "200 روبكس",
           "price": 180,
-          "group": "الباقات العادية",
+          "group": "العروض العادية",
           "note": "",
           "available": true
         },
@@ -1048,7 +1048,7 @@ window.MOX_CATALOG = {
           "id": "robux-6",
           "label": "240 روبكس",
           "price": 210,
-          "group": "الباقات العادية",
+          "group": "العروض العادية",
           "note": "",
           "available": true
         },
@@ -1056,7 +1056,7 @@ window.MOX_CATALOG = {
           "id": "robux-7",
           "label": "280 روبكس",
           "price": 250,
-          "group": "الباقات العادية",
+          "group": "العروض العادية",
           "note": "",
           "available": true
         },
@@ -1064,7 +1064,7 @@ window.MOX_CATALOG = {
           "id": "robux-8",
           "label": "320 روبكس",
           "price": 280,
-          "group": "الباقات العادية",
+          "group": "العروض العادية",
           "note": "",
           "available": true
         },

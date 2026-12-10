@@ -2079,7 +2079,7 @@
       return {lineId:OrderUtils.generateOrderCode(),addedAt:Date.now(),serviceId:service.id, planId:plan?.id || null, quantity:Math.min(99,Math.max(1,Number(it.quantity)||1)),
         quoteDetails:plan ? '' : it.planLabel, fields:Object.fromEntries((it.fulfillment || []).filter(f => allowed.has(f.id)).map(f => [f.id,f.value]))};
     }).filter(Boolean);
-    if (!items.length) { toast('عروض الطلب غير متاحة الآن. اختار باقة أخرى من المتجر.'); return false; }
+    if (!items.length) { toast('عروض الطلب غير متاحة الآن. اختار عرض تاني من المتجر.'); return false; }
     saveCartItems([...getCartItems(), ...items]); currentCheckoutStep = 1; openCart();
     toast(items.length < order.items.length ? 'أضفنا العروض المتاحة فقط بالسعر الحالي. راجع السلة وبيانات الحساب.' : 'أضفنا طلبك بالسعر الحالي. راجع السلة وبيانات الحساب قبل التأكيد.');
     return true;
