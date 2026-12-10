@@ -21,6 +21,7 @@
 @import url("./assets/styles/light.css");
 @import url("./assets/styles/reviews.css");
 @import url("./assets/styles/customer-care.css");
+@import url("./assets/styles/mox-brand.css");
 
 /* Master view state enforcement */
 [hidden],
@@ -30,4 +31,3 @@
 #adminLogin[hidden] {
   display: none !important;
 }
-@import url("./assets/styles/mox-brand.css");

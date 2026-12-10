@@ -1,6 +1,18 @@
 /** One theme owner, loaded before styles to avoid flashing the wrong palette. */
 (function () {
   'use strict';
+  // One-time move of browser data saved under the old Keno names (cart, orders, drafts, theme).
+  try {
+    for (const storage of [localStorage, sessionStorage]) {
+      const oldKeys = [];
+      for (let i = 0; i < storage.length; i++) { const k = storage.key(i); if (/^keno/i.test(k)) oldKeys.push(k); }
+      for (const k of oldKeys) {
+        const next = k.replace(/^keno/, 'mox').replace(/^KENO/, 'MOX').replace(/^Keno/, 'Mox');
+        if (storage.getItem(next) === null) storage.setItem(next, storage.getItem(k));
+        storage.removeItem(k);
+      }
+    }
+  } catch (_) {}
   const root = document.documentElement;
   const key = 'mox-theme';
   const valid = value => value === 'dark' || value === 'light';

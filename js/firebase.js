@@ -563,7 +563,7 @@
   MoxFirebase.submitReview = async function(review) {
     const clean = {orderId:review?.orderId,token:review?.token,serviceId:review?.serviceId,
       name:String(review?.name||'').trim(),rating:review?.rating,comment:String(review?.comment||'').trim()};
-    if (!/^MOX-[A-Z0-9-]{1,60}$/.test(clean.orderId||'') || !/^[a-f0-9]{48}$/.test(clean.token||'') ||
+    if (!/^(?:MOX|KENO)-[A-Z0-9-]{1,60}$/.test(clean.orderId||'') || !/^[a-f0-9]{48}$/.test(clean.token||'') ||
         typeof clean.serviceId !== 'string' || !clean.serviceId || clean.serviceId.length > 80 || clean.serviceId.includes('/') ||
         !clean.name || clean.name.length > 80 || !clean.comment || clean.comment.length > 1500 ||
         !Number.isInteger(clean.rating) || clean.rating < 1 || clean.rating > 5) throw new Error('راجع بيانات الطلب والاسم والتعليق وعدد النجوم.');

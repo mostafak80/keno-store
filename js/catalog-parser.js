@@ -596,7 +596,7 @@
         throw new Error('ملف البيانات أكبر من الحد الأقصى المسموح.');
       }
 
-      const match = source.trim().match(/^window\.MOX_CATALOG\s*=\s*([\s\S]+);$/);
+      const match = source.trim().match(/^window\.(?:MOX|KENO)_CATALOG\s*=\s*([\s\S]+);$/);
       if (!match) {
         throw new Error('صيغة ملف catalog.js غير متوافقة مع متجر موكس.');
       }

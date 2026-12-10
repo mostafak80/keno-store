@@ -111,7 +111,7 @@
     finally{submitting=false;updateFormState();}
   }
   function applyClaim(claim){remember({id:claim.id,reviewToken:claim.token,serviceIds:claim.serviceIds});$('reviewClaim').value=claim.id;updateServices();}
-  function readLink(){const claim=parseLink(location.hash);if(!claim||!$('reviewForm')||lastLink===location.hash)return;lastLink=location.hash;applyClaim(claim);$('testimonials').hidden=false;$('reviewForm').scrollIntoView({block:'start'});}
+  function readLink(){const claim=parseLink(location.hash);if(!claim||!$('reviewForm')||lastLink===location.hash)return;lastLink=location.hash;applyClaim(claim);$('testimonials').hidden=false;if($('reviewFormToggle'))$('reviewFormToggle').open=true;$('reviewForm').scrollIntoView({block:'start'});}
   function render(data){
     catalog=data;if(!$('testimonialsGrid'))return;if(!$('reviewForm'))createUI();
     const selected=$('reviewFilter').value;$('reviewFilter').innerHTML='<option value="">كل الخدمات</option>'+catalog.services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');if(catalog.services.some(s=>s.id===selected))$('reviewFilter').value=selected;

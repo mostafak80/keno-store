@@ -350,7 +350,7 @@
       { key: 'setting_announcement', prop: 'announcement', label: 'نص الشريط الإعلاني الترويجي المتحرك', loc: 'أعلى شريط في المتجر (Announcement Bar)', section: 'basic', val: settings.announcement || 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: MOX10', original: 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: MOX10' },
       { key: 'setting_workingHours', prop: 'workingHours', label: 'مواعيد العمل والدعم الفني', loc: 'الشريط الإعلاني والفوتر', section: 'basic', val: settings.workingHours || 'متاحون يوميًا من 10 ص حتى 2 ص', original: 'متاحون يوميًا من 10 ص حتى 2 ص' },
       { key: 'setting_whatsapp', prop: 'whatsapp', label: 'رقم واتساب المعتمد للطلبات والدعم', loc: 'إرسال الفواتير وأزرار التواصل', section: 'basic', val: settings.whatsapp || '01553881311', original: '01553881311' },
-      { key: 'setting_paymentPhone', prop: 'paymentPhone', label: 'رقم محفظة فودافون كاش لتحويل الأموال', loc: 'قسم الدفع ونافذة إتمام الطلب', section: 'basic', val: settings.paymentPhone || '01553881311', original: '01553881311' },
+      { key: 'setting_paymentPhone', prop: 'paymentPhone', label: 'رقم محفظة فودافون كاش لتحويل الأموال', loc: 'قسم الدفع ونافذة إتمام الطلب', section: 'basic', val: settings.paymentPhone || '01064870491', original: '01064870491' },
       { key: 'setting_instapay', prop: 'instapay', label: 'عنوان / حساب إنستاباي InstaPay', loc: 'طرق الدفع ونافذة الطلب', section: 'basic', val: settings.instapay || 'mostafakhamis80@instapay', original: 'mostafakhamis80@instapay' }
     ];
 

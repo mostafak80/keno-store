@@ -292,12 +292,39 @@
               store.createIndex('timestamp', 'timestamp', { unique: false });
             }
           };
-          request.onsuccess = () => resolve(request.result);
+          request.onsuccess = () => { const db = request.result; this._migrateLegacy(db).finally(() => resolve(db)); };
           request.onerror = () => resolve(null);
         } catch (_) {
           resolve(null);
         }
       });
+    },
+
+    // Copy orders saved before the MOX rename (keno_orders_db) once, then remove the old database.
+    _migrateLegacy(db) {
+      const LEGACY = 'keno_orders_db', FLAG = 'mox_orders_db_migrated';
+      try { if (localStorage.getItem(FLAG)) return Promise.resolve(); } catch (_) { return Promise.resolve(); }
+      const done = () => { try { localStorage.setItem(FLAG, '1'); } catch (_) {} };
+      const known = indexedDB.databases ? indexedDB.databases().then(list => list.some(d => d.name === LEGACY)).catch(() => false) : Promise.resolve(false);
+      return known.then(exists => new Promise(resolve => {
+        if (!exists) { done(); resolve(); return; }
+        const req = indexedDB.open(LEGACY);
+        req.onerror = () => resolve();
+        req.onsuccess = () => {
+          const old = req.result;
+          if (!old.objectStoreNames.contains(this.STORE_NAME)) { old.close(); done(); resolve(); return; }
+          const getAll = old.transaction(this.STORE_NAME, 'readonly').objectStore(this.STORE_NAME).getAll();
+          getAll.onerror = () => { old.close(); resolve(); };
+          getAll.onsuccess = () => {
+            const rows = getAll.result || [];
+            old.close();
+            const tx = db.transaction(this.STORE_NAME, 'readwrite'), store = tx.objectStore(this.STORE_NAME);
+            rows.forEach(row => { if (row && row.id) store.put(row); });
+            tx.oncomplete = () => { done(); try { indexedDB.deleteDatabase(LEGACY); } catch (_) {} resolve(); };
+            tx.onerror = tx.onabort = () => resolve();
+          };
+        };
+      })).catch(() => {});
     },
 
     async saveOrder(order) {

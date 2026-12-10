@@ -23,7 +23,7 @@
   const serviceNameHtml = name => {
     const [ar, ...rest] = String(name || '').split(' — ');
     const en = rest.join(' — ');
-    return en ? `<span class="svc-name-ar">${esc(ar)}</span><span class="svc-name-en" dir="ltr"><span class="sr-only"> — </span>${esc(en)}</span>` : esc(ar);
+    return en && /[A-Za-z]/.test(en) && !/[\u0600-\u06ff]/.test(en) ? `<span class="svc-name-ar">${esc(ar)}</span><span class="svc-name-en" dir="ltr"><span class="sr-only"> — </span>${esc(en)}</span>` : esc(ar);
   };
   window.MoxServiceNameHtml = serviceNameHtml;
 
