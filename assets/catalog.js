@@ -18,7 +18,7 @@ window.MOX_CATALOG = {
     "telegramEnabled": true,
     "announcement": "اختار خدمتك، شوف سعرها، وكمّل طلبك مع MOX STORE.",
     "currency": "EGP",
-    "siteUrl": "https://mox-store.vercel.app/",
+    "siteUrl": "https://keno-store.vercel.app/",
     "stepAudio": [
       "",
       "",
