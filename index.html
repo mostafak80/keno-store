@@ -31,7 +31,7 @@
   <title>MOX STORE | كل خدماتك الرقمية في مكان واحد</title>
 
   <!-- Preload critical assets for speed and zero layout shift -->
-  <link rel="preload" href="./assets/cairo.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/cairo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/logo.png" as="image">
 
   <!-- Icons and Manifest -->
@@ -45,12 +45,14 @@
   <!-- Core Modules (Zero-Build Vanilla Architecture) -->
   <script src="./assets/icons.js" defer></script>
   <script src="./js/config.js" defer></script>
+  <script src="./js/analytics.js" defer></script>
   <script src="./js/firebase.js" defer></script>
   <script src="./js/design-panel.js" defer></script>
   <script src="./js/image.js" defer></script>
   <script src="./js/service-art.js?v=glass-v2" defer></script>
   <script src="./js/order.js" defer></script>
   <script src="./js/github.js" defer></script>
+  <script src="./js/promo.js" defer></script>
   <script src="./js/catalog-parser.js" defer></script>
   <script src="./js/checkout.js" defer></script>
   <script src="./js/content.js" defer></script>
@@ -121,7 +123,7 @@
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="موكس ستور — الرئيسية" data-content="copy-1">
         <span class="mobile-brand-name" id="mobileBrandName" dir="ltr">MOX STORE</span>
-        <img src="./assets/logo.png" width="525" height="147" alt="MOX STORE — Digital Services" loading="eager" decoding="async">
+        <img src="./assets/logo.png" width="600" height="168" alt="MOX STORE — Digital Services" loading="eager" decoding="async">
       </a>
       <form class="discovery-search" id="discoverySearchForm" role="search">
         <label for="discoverySearch" class="sr-only" data-content="copy-2">ابحث في خدمات موكس</label>
@@ -554,6 +556,11 @@
 </div>
     <!-- Stepper Navigation Footer -->
     <div class="cart-footer" id="cartFooter" hidden>
+      <div class="promo-box" id="cartPromoBox" hidden>
+            <label for="cartPromoInput" class="promo-label">عندك كود خصم؟</label>
+            <div class="promo-row"><input id="cartPromoInput" data-promo-input dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="MOX10"><button type="button" class="button button-outline small" data-promo-apply>تطبيق</button></div>
+            <p class="promo-status" data-promo-status aria-live="polite"></p>
+          </div>
       <div class="cart-summary-bar">
         <span data-content="cart-total-label">الإجمالي:</span>
         <strong id="cartGrandTotal">0 ج.م</strong>
@@ -628,7 +635,7 @@
     <div class="admin-heading" id="adminHeading">
       <div>
         <span class="eyebrow">MOX / CONTROL ROOM</span>
-        <h1 id="adminTitle">لوحة إدارة المتجر</h1>
+        <h2 id="adminTitle" class="admin-title">لوحة إدارة المتجر</h2>
         <p id="adminSubtitle">الخدمات، العروض، الأقسام والإعدادات في مكان واحد.</p>
       </div>
       <a class="button button-outline" href="#catalog">
@@ -1051,7 +1058,7 @@
         <div class="admin-toolbar">
           <div>
             <h3>طرق ووسائل الدفع الإلكتروني</h3>
-            <p class="field-hint">تحكّم في وسائل الدفع المعروضة للعملاء (فودافون كاش، إنستاباي، تيلدا)، وأرقام وروابط التحويل وحالة التفعيل والترتيب.</p>
+            <p class="field-hint">تحكّم في وسائل الدفع المعروضة للعملاء (فودافون كاش، إنستاباي، تيلدا (Telda))، وأرقام وروابط التحويل وحالة التفعيل والترتيب.</p>
           </div>
           <button type="button" id="addPaymentButton" class="button button-red">
             <i data-icon="plus"></i>
@@ -2464,12 +2471,13 @@
     <div class="container footer-main">
       <div>
         <a href="#home" class="brand" aria-label="موكس ستور" data-content="copy-113">
-          <img src="./assets/logo.png" width="525" height="147" alt="MOX STORE" loading="lazy" decoding="async">
+          <img src="./assets/logo.png" width="600" height="168" alt="MOX STORE" loading="lazy" decoding="async">
         </a>
         <p id="footerTagline" data-content="copy-114">كل خدماتك الرقمية في مكان واحد.</p>
       </div>
       <div class="footer-links">
         <a href="#catalog" data-content="copy-115">تصفّح الخدمات</a>
+        <a href="/services/">كل الأسعار</a>
         <button type="button" class="contact-trigger" data-content="copy-116">تواصل معنا</button>
         <button type="button" class="copy-vodafone-quick" data-content="copy-117">نسخ رقم فودافون كاش</button>
         <button type="button" class="copy-instapay-quick" id="footerInstaBtn" hidden data-content="copy-118">نسخ إنستاباي</button>
@@ -2501,7 +2509,7 @@
 
   <!-- Floating Help & Contact Button -->
   <aside aria-label="مساعدة سريعة">
-    <button type="button" class="floating-contact contact-trigger" aria-label="ابعتلنا فويس بطلبك">🎙 <span data-content="float-voice">ابعتلنا فويس بطلبك</span></button>
+    <button type="button" class="floating-contact floating-whatsapp contact-trigger" aria-label="كلّمنا على واتساب أو ابعت فويس بطلبك" title="كلّمنا على واتساب"><svg class="wa-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span data-content="float-voice">كلّمنا واتساب</span></button>
   </aside>
 
   <!-- Draft Preview Sticky Banner -->
@@ -2665,6 +2673,15 @@
                 <span id="summarySavingsBadge" class="summary-savings-tag" hidden></span>
               </div>
             </div>
+            <div class="summary-row promo-total-row" id="servicePromoRow" hidden>
+              <span class="summary-row-label">بعد الخصم:</span>
+              <strong class="summary-price-amount" id="servicePromoTotal"></strong>
+            </div>
+          </div>
+          <div class="promo-box" id="servicePromoBox" hidden>
+            <label for="servicePromoInput" class="promo-label">عندك كود خصم؟</label>
+            <div class="promo-row"><input id="servicePromoInput" data-promo-input dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="MOX10"><button type="button" class="button button-outline small" data-promo-apply>تطبيق</button></div>
+            <p class="promo-status" data-promo-status aria-live="polite"></p>
           </div>
         </div>
       </section>

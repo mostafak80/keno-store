@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { verifyFirebaseToken } from '../server/firebase-token.mjs';
 const require = createRequire(import.meta.url);
 const parserModule = require('../js/catalog-parser.js');
-Object.assign(parserModule, require('../js/config.js'), require('../js/image.js'));
+Object.assign(parserModule, require('../js/config.js'), require('../js/image.js'), require('../js/promo.js'));
 const parser = parserModule.MoxCatalogParser;
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');

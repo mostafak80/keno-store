@@ -1,5 +1,5 @@
 /* foundation — owned component styles; loaded in explicit cascade order. */
-@font-face { font-family: Cairo; src: url("../cairo.woff") format("woff"); font-style: normal; font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: Cairo; src: url("../cairo.woff2") format("woff2"), url("../cairo.woff") format("woff"); font-style: normal; font-weight: 200 1000; font-display: swap; }
 
 :root {
   --bg: #111010;

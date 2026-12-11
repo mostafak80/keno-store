@@ -165,6 +165,18 @@
     {
       "id": "custom-service",
       "prompt": "Use case: ads-marketing. Asset: ONE square service-card image for MOX STORE, instantly recognizable at 100px on a phone. Subject: Bespoke digital service requests: dominant premium laptop with a luminous puzzle piece and small settings gear, clear digital customization concept. Violet turquoise highlights, no robot, no text. Style: premium polished 3D product illustration with iPhone-inspired liquid glass. One rounded transparent crystal backplate and thick glass plinth, realistic refraction, fine white specular highlights, subtle violet blue edge light. Deep midnight navy smooth background. Main emblem and objects stay sharp and opaque with their recognizable colors; glass enhances surroundings, never obscures the subject. One dominant visual and at most two small supporting objects, clean bold silhouette, centered composition occupying central 70%, 12% safe margin. Beautiful restrained studio lighting, no busy particles. No phone mockup, no interface screenshot, no prices, no promotional claims, no watermark, no extra text beyond specified brand label. Square 1024x1024."
+    },
+    {
+      "id": "cod-mobile",
+      "prompt": "Square premium service illustration for Call of Duty Mobile CP top-ups in the same liquid glass style: CALL OF DUTY MOBILE wordmark, tactical helmet with night-vision goggles, stack of gold CP coins, clear glass panel on a glass pedestal, violet and blue rim light, navy background, no person, no extra text."
+    },
+    {
+      "id": "fortnite",
+      "prompt": "Square premium service illustration for Fortnite V-Bucks in the same liquid glass style: FORTNITE wordmark, large glowing V-Bucks coin with smaller coins and the purple llama, clear glass panel on a glass pedestal, violet and blue rim light, navy background, no person, no extra text."
+    },
+    {
+      "id": "heroes-era",
+      "prompt": "Square premium service illustration for the game عهد الأبطال (Heroes Era) in the same liquid glass style: golden lion-head shield, two crossed swords, red banner and gold treasure coins, clear glass panel on a glass pedestal, violet and blue rim light, navy background, no person, no text (no official logo)."
     }
   ]
 }

@@ -259,7 +259,7 @@
               <div class="drawer-header-banner">
                 <div class="drawer-header-title">
                   <span class="drawer-header-icon">${icon(pm.icon || 'wallet-cards')}</span>
-                  <span>بيانات التحويل عبر <strong>${cleanName}</strong></span>
+                  <span>بيانات التحويل عبر <strong dir="auto">${esc(pm.name)}</strong></span>
                 </div>
                 <span class="drawer-secure-pill">${icon('shield-check')} <span>فوري ومؤكد</span></span>
               </div>
@@ -484,6 +484,7 @@
 
     document.title = `${s.storeName} | ${s.tagline}`;
     MoxContent.render(s);
+    window.MoxAnalytics?.init(s);
 
     // Ensure selected category is valid
     if (!data.categories.some(c => c.id === category && c.id !== 'custom')) {
@@ -801,6 +802,26 @@
     }
     return true;
   }
+  // Applies the customer's discount code to a new order. Returns the line for WhatsApp, or null.
+  function orderPromo(orderObj, settings) {
+    const promo = window.MoxPromo?.current(settings, orderObj.total);
+    const discount = promo ? window.MoxPromo.discountFor(promo, orderObj.total) : 0;
+    if (!discount) return null;
+    const before = orderObj.total;
+    orderObj.total = Math.max(0, before - discount);
+    return { line: window.MoxPromo.describe(promo, discount), before, total: orderObj.total };
+  }
+  function notePromo(orderObj, promoInfo) {
+    if (!promoInfo) return;
+    orderObj.notes = [orderObj.notes, promoInfo.line].filter(Boolean).join('\n').slice(0, 2000);
+  }
+  // Discount shown on a copied order text, without touching any order.
+  function previewPromo(settings, total) {
+    const promo = window.MoxPromo?.current(settings, total);
+    const discount = promo ? window.MoxPromo.discountFor(promo, total) : 0;
+    return discount ? { line: window.MoxPromo.describe(promo, discount), before: total, total: total - discount } : null;
+  }
+
   function openService(idOrService, planId) {
     const data = viewData();
     let service;
@@ -879,7 +900,7 @@
                       <span class="plan-price"><bdi>${money(p.price)}</bdi> <small>ج.م</small></span>
                       ${hasDiscount ? `<del class="plan-old-price"><bdi>${money(p.originalPrice)}</bdi></del>` : ''}
                     </div>
-                    ${p.note ? `<span class="plan-note">${esc(p.note)}</span>` : ''}
+                    ${p.note ? `<span class="plan-note" title="${esc(p.note)}">${esc(p.note)}</span>` : ''}
                     ${!p.available ? '<span class="plan-note out-of-stock">غير متاحة حاليًا</span>' : ''}
                   </div>
                 </label>
@@ -888,7 +909,8 @@
             </div>
           </fieldset>
         `;
-        }).join('');
+        }).join('') + '<p class="plan-selected-note" id="planSelectedNote" hidden></p>';
+        showSelectedPlanNote(service);
       } else {
         planGroupsContainer.innerHTML = `
           <div class="custom-quote-notice">
@@ -917,6 +939,7 @@
     }
     $('serviceDialog').showModal();
     $('serviceDialog').querySelector('.checkout-scroll-body')?.scrollTo({ top: 0, behavior: 'instant' });
+    if (!adminOpen) window.MoxAnalytics?.viewService(service);
   }
 
   $('serviceDialog')?.addEventListener('click', event => {
@@ -946,6 +969,13 @@
     if ($('selectedPrice')) $('selectedPrice').textContent = priceText;
     if ($('footerDisplayPrice')) $('footerDisplayPrice').textContent = priceText;
     if ($('reviewServiceArt')) $('reviewServiceArt').innerHTML=service.image?`<img src="${esc(service.image)}" alt="" loading="lazy">`:(window.MoxMobileUI?.artwork(service)||'');
+
+    // Discount code on the review step
+    const promoCode = window.MoxPromo?.refresh($('servicePromoBox'), viewData().settings, plan?.price || 0);
+    const promoDiscount = promoCode && plan ? window.MoxPromo.discountFor(promoCode, plan.price) : 0;
+    if ($('servicePromoRow')) $('servicePromoRow').hidden = !promoDiscount;
+    if (promoDiscount && $('servicePromoTotal')) $('servicePromoTotal').textContent = `${money(plan.price - promoDiscount)} جنيه`;
+    if (promoDiscount && $('footerDisplayPrice')) $('footerDisplayPrice').textContent = `${money(plan.price - promoDiscount)} جنيه`;
 
     // Update discounts & savings badges
     const origPriceEl = $('selectedOriginalPrice');
@@ -987,6 +1017,27 @@
     }
   }
 
+  // Narrow phone cards clip long offer notes; the chosen offer's full note shows under the grid.
+  function showSelectedPlanNote(service) {
+    const box = $('planSelectedNote');
+    if (!box) return;
+    const plan = (service?.plans || []).find(p => p.id === selectedPlan);
+    box.textContent = plan?.note || '';
+    box.hidden = !plan?.note;
+  }
+
+  window.MoxPromo?.mount($('servicePromoBox'), () => viewData().settings, () => {
+    const service = viewData().services.find(s => s.id === selectedService);
+    return service?.plans.find(p => p.id === selectedPlan)?.price || 0;
+  }, () => updateSelectedPlan());
+  window.MoxPromo?.mount($('cartPromoBox'), () => viewData().settings, () => {
+    const data = viewData();
+    return getCartItems().reduce((sum, it) => {
+      const plan = data.services.find(s => s.id === it.serviceId && OrderUtils.isAvailable(s))?.plans.find(p => p.id === it.planId && p.available);
+      return sum + (plan?.price || 0) * (it.quantity || 1);
+    }, 0);
+  }, () => renderCart());
+
   $('planGroups')?.addEventListener('change', event => {
     if (event.target.name === 'customer-plan') {
       selectedPlan = event.target.value;
@@ -994,6 +1045,7 @@
         const inp = opt.querySelector('input');
         opt.classList.toggle('selected', inp?.checked);
       });
+      showSelectedPlanNote(viewData().services.find(s => s.id === selectedService));
       updateSelectedPlan();
     }
   });
@@ -1159,6 +1211,7 @@
         orderObj.customerName = authUser.displayName || '';
       }
 
+      options.promo = orderPromo(orderObj, data?.settings);
       orderObj.serviceIds = [...new Set(orderObj.items.map(it=>it.serviceId))];
       window.MoxCare?.prepareOrder(orderObj);
       options.trackingUrl = window.MoxCare?.trackingLink(orderObj);
@@ -1178,6 +1231,7 @@
         toast('تعذر فتح واتساب، يرجى المحاولة مرة أخرى.');
         return;
       }
+      notePromo(orderObj, options.promo);
 
       if (!url || typeof url !== 'string' || !url.startsWith('https://wa.me/')) {
         toast('تعذر فتح واتساب، يرجى المحاولة مرة أخرى.');
@@ -1200,6 +1254,8 @@
       // 4. Open WhatsApp immediately with 1-click
       const opened = OrderUtils.openWhatsApp(url);
       if (opened) window.MoxCare?.whatsappOpened(orderObj);
+      if (opened) window.MoxAnalytics?.purchase(orderObj);
+      if (opened && options.promo) window.MoxPromo?.clear();
       if (!opened) {
         toast('تعذر فتح واتساب، يرجى المحاولة مرة أخرى.');
         return;
@@ -1222,6 +1278,7 @@
       if (!service) return;
       const plan = service.plans.find(p => p.id === selectedPlan) || null;
       const options = getOrderOptionsFromDialog();
+      if (plan) options.promo = previewPromo(data.settings, plan.price);
       const text = OrderUtils.buildOrderText(data, service, plan, options);
       const success = await OrderUtils.copyToClipboard(text);
       if (success) {
@@ -1388,7 +1445,9 @@
     });
 
     if ($('cartItemsCount')) $('cartItemsCount').textContent = totalCount;
-    if ($('cartGrandTotal')) $('cartGrandTotal').textContent = `${money(grandTotal)} ج.م${validItems.some(it => !it.service.plans.length) ? ' + خدمات تحتاج تسعيرًا' : ''}`;
+    const cartPromoCode = window.MoxPromo?.refresh($('cartPromoBox'), data.settings, grandTotal);
+    const cartDiscount = cartPromoCode ? window.MoxPromo.discountFor(cartPromoCode, grandTotal) : 0;
+    if ($('cartGrandTotal')) $('cartGrandTotal').textContent = `${cartDiscount ? `${money(grandTotal - cartDiscount)} ج.م بعد خصم ${money(cartDiscount)}` : `${money(grandTotal)} ج.م`}${validItems.some(it => !it.service.plans.length) ? ' + خدمات تحتاج تسعيرًا' : ''}`;
 
     const emptyEl = $('cartEmptyState');
     const footerEl = $('cartFooter');
@@ -1678,6 +1737,7 @@
         orderObj.customerName = authUserCart.displayName || '';
       }
 
+      const cartPromo = orderPromo(orderObj, data?.settings);
       orderObj.serviceIds = [...new Set(orderObj.items.map(it=>it.serviceId))];
       window.MoxCare?.prepareOrder(orderObj);
       MoxReviews.remember(orderObj);
@@ -1696,7 +1756,8 @@
         hasReceipt: orderObj.hasReceipt,
         orderNote: orderObj.notes,
         orderCode: orderCode,
-        trackingUrl: window.MoxCare?.trackingLink(orderObj)
+        trackingUrl: window.MoxCare?.trackingLink(orderObj),
+        promo: cartPromo
       };
 
       // 2. Generate & validate WhatsApp URL synchronously before opening to prevent popup blocking
@@ -1707,6 +1768,7 @@
         toast('تعذر فتح واتساب، يرجى المحاولة مرة أخرى.');
         return;
       }
+      notePromo(orderObj, cartPromo);
 
       if (!url || typeof url !== 'string' || !url.startsWith('https://wa.me/')) {
         toast('تعذر فتح واتساب، يرجى المحاولة مرة أخرى.');
@@ -1735,6 +1797,8 @@
 
       // Clear cart, reset stepper, close drawer
       window.MoxCare?.whatsappOpened(orderObj);
+      window.MoxAnalytics?.purchase(orderObj);
+      if (cartPromo) window.MoxPromo?.clear();
       saveCartItems([]);
       currentCheckoutStep = 1;
       if ($('invoiceOrderCode')) $('invoiceOrderCode').dataset.code = '';
@@ -1782,6 +1846,7 @@
         orderNote: $('cartOrderNote')?.value.trim() || '',
         orderCode: $('invoiceOrderCode')?.dataset.code || OrderUtils.generateOrderCode()
       };
+      options.promo = previewPromo(data.settings, validItems.reduce((sum, it) => sum + (it.plan?.price || 0) * (it.quantity || 1), 0));
 
       const text = OrderUtils.buildCartOrderText(data, validItems, options);
       const success = await OrderUtils.copyToClipboard(text);
@@ -1809,7 +1874,7 @@
         return;
       }
       const storeName = data?.settings?.storeName || 'MOX STORE';
-      const text = `أهلًا ${storeName}، هبعتلكم فويس بتفاصيل طلبي.`.normalize('NFC');
+      const text = `أهلًا ${storeName}، عايز أطلب خدمة وهبعتلكم التفاصيل هنا.`.normalize('NFC');
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
       const opened = OrderUtils.openWhatsApp(url);
       if (!opened) {

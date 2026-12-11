@@ -142,7 +142,7 @@
     if ($('payments')) $('payments').hidden = methods.length === 0;
     if ($('paymentShowcaseGrid')) $('paymentShowcaseGrid').innerHTML = methods.map(m => `
       <article class="payment-tile"><span class="payment-symbol">${icon(m.icon || 'wallet-cards')}</span>
-        <h3>${esc(m.name.replace(/\s*\(.*?\)/g,''))}</h3><bdi dir="ltr">${esc(m.number || m.accountName || '')}</bdi>
+        <h3 dir="auto">${esc(m.name)}</h3><bdi dir="ltr">${esc(m.number || m.accountName || '')}</bdi>
         ${m.accountName ? `<small dir="auto">${esc(m.accountName)}</small>` : ''}
         ${m.number ? `<button type="button" data-copy-method="${esc(m.id)}" aria-label="${esc('نسخ بيانات ' + m.name)}">${icon('copy')} نسخ البيانات</button>` : ''}
       </article>`).join('');
