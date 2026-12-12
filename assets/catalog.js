@@ -1,6 +1,6 @@
 window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T16:23:00.988Z",
+  "updatedAt": "2026-12-12T22:01:52.619Z",
   "settings": {
     "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
@@ -445,65 +445,46 @@ window.MOX_CATALOG = {
     },
     {
       "id": "chatgpt",
-      "name": "شات جي بي تي — ChatGPT",
+      "name": "شات جي بي تي بلس — ChatGPT Plus",
       "category": "ai",
-      "description": "للدراسة والبرمجة وكتابة المحتوى وتحليل الملفات.",
+      "description": "اشتراك ChatGPT Plus للدراسة والشغل والبرمجة. ابعت طلبك ونأكد معاك السعر والمدة على واتساب.",
       "mark": "GPT",
       "icon": "sparkles",
-      "plans": [
-        {
-          "id": "gpt-1",
-          "label": "شهر واحد",
-          "price": 300,
-          "group": "مدة الاشتراك",
-          "note": "",
-          "available": true
-        },
-        {
-          "id": "gpt-2",
-          "label": "3 شهور",
-          "price": 850,
-          "group": "مدة الاشتراك",
-          "note": "",
-          "available": true
-        },
-        {
-          "id": "gpt-3",
-          "label": "6 شهور",
-          "price": 1500,
-          "group": "مدة الاشتراك",
-          "note": "",
-          "available": true
-        }
-      ],
+      "plans": [],
       "notes": [
-        "الحساب مشترك، ويعمل على جهاز واحد فقط في نفس الوقت.",
-        "لا يُعامل الحساب المشترك كمساحة خاصة للملفات أو المحادثات الحساسة.",
-        "حدود الاستخدام والمزايا تخضع للخطة وتحديثات المنصة."
+        "السعر والمدة بيتأكدوا معاك على واتساب قبل الدفع."
       ],
       "featured": false,
-      "visible": false,
+      "visible": true,
       "color": "green",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
-        "description": "راجع شروط الحساب المشترك الموضحة بالأعلى. نرسل تفاصيل الاستلام في محادثة واتساب.",
-        "securityNote": "هذا عرض حساب مشترك؛ لا نحتاج بيانات الدخول إلى حسابك الشخصي. تجنب الملفات والمحادثات الحساسة في الحساب المشترك.",
-        "fields": [],
+        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
+        "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
+        "fields": [
+          {
+            "id": "details",
+            "type": "textarea",
+            "label": "تفاصيل تنفيذ الخدمة",
+            "required": false,
+            "placeholder": "وضّح المطلوب بدون كلمات مرور",
+            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "helpImage": "",
+            "helpAlt": ""
+          }
+        ],
         "audio": [
           "",
           "",
           ""
         ],
-        "featuredPlanIds": [
-          "gpt-1",
-          "gpt-2",
-          "gpt-3"
-        ]
-      }
+        "featuredPlanIds": []
+      },
+      "aliases": "ChatGPT Plus شات جي بي تي GPT اوبن اي اي OpenAI"
     },
     {
       "id": "shahid",
-      "name": "شاهد — Shahid",
+      "name": "شاهد VIP — Shahid VIP",
       "category": "entertainment",
       "description": "يوزر خاص محمي برمز PIN بجودة تصل إلى 4K.",
       "mark": "SHAHID",
@@ -578,7 +559,7 @@ window.MOX_CATALOG = {
           "shahid-4"
         ]
       },
-      "aliases": "شاهد SHAHID"
+      "aliases": "شاهد SHAHID شاهد في اي بي Shahid VIP"
     },
     {
       "id": "efootball",
@@ -1828,7 +1809,7 @@ window.MOX_CATALOG = {
       "id": "fortnite",
       "name": "فورت نايت — Fortnite",
       "category": "games",
-      "description": "V-Bucks واشتراك Fortnite Crew الشهري.",
+      "description": "V-Bucks واشتراك Fortnite Crew الشهري، والشحن عن طريق الأكونت مباشرة.",
       "mark": "FORTNITE",
       "badge": "",
       "icon": "gamepad-2",
@@ -1836,7 +1817,7 @@ window.MOX_CATALOG = {
         {
           "id": "fortnite-1",
           "label": "800 V-Bucks",
-          "price": 205,
+          "price": 350,
           "group": "V-Bucks",
           "note": "",
           "available": true
@@ -1844,7 +1825,7 @@ window.MOX_CATALOG = {
         {
           "id": "fortnite-2",
           "label": "2,400 V-Bucks",
-          "price": 510,
+          "price": 870,
           "group": "V-Bucks",
           "note": "",
           "available": true
@@ -1852,7 +1833,7 @@ window.MOX_CATALOG = {
         {
           "id": "fortnite-3",
           "label": "4,500 V-Bucks",
-          "price": 820,
+          "price": 1390,
           "group": "V-Bucks",
           "note": "",
           "available": true
@@ -1860,7 +1841,7 @@ window.MOX_CATALOG = {
         {
           "id": "fortnite-4",
           "label": "12,500 V-Bucks",
-          "price": 2040,
+          "price": 3500,
           "group": "V-Bucks",
           "note": "",
           "available": true
@@ -2254,6 +2235,154 @@ window.MOX_CATALOG = {
       "aliases": "Yango Play YANGO"
     },
     {
+      "id": "disney-plus",
+      "name": "ديزني بلس — Disney+",
+      "category": "entertainment",
+      "description": "اشتراك Disney+ للأفلام والمسلسلات والكرتون.",
+      "mark": "DISNEY+",
+      "icon": "tv",
+      "plans": [],
+      "notes": [],
+      "featured": false,
+      "visible": true,
+      "color": "blue",
+      "fulfillment": {
+        "title": "بيانات الحساب / الشحن",
+        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
+        "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
+        "fields": [
+          {
+            "id": "details",
+            "type": "textarea",
+            "label": "المدة المطلوبة وأي تفاصيل",
+            "required": false,
+            "placeholder": "",
+            "hint": "هنأكد معاك السعر والمدة المتاحة على واتساب قبل الدفع.",
+            "helpImage": "",
+            "helpAlt": ""
+          }
+        ],
+        "audio": [
+          "",
+          "",
+          ""
+        ],
+        "featuredPlanIds": []
+      },
+      "aliases": "Disney Plus ديزني بلس ديزني"
+    },
+    {
+      "id": "youtube-premium",
+      "name": "يوتيوب بريميوم — YouTube Premium",
+      "category": "entertainment",
+      "description": "يوتيوب من غير إعلانات، تشغيل في الخلفية، وYouTube Music.",
+      "mark": "YOUTUBE",
+      "icon": "play",
+      "plans": [],
+      "notes": [],
+      "featured": false,
+      "visible": true,
+      "color": "red",
+      "fulfillment": {
+        "title": "بيانات الحساب / الشحن",
+        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
+        "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
+        "fields": [
+          {
+            "id": "details",
+            "type": "textarea",
+            "label": "المدة المطلوبة وإيميل الحساب لو متاح",
+            "required": false,
+            "placeholder": "",
+            "hint": "هنأكد معاك السعر والمدة المتاحة على واتساب قبل الدفع.",
+            "helpImage": "",
+            "helpAlt": ""
+          }
+        ],
+        "audio": [
+          "",
+          "",
+          ""
+        ],
+        "featuredPlanIds": []
+      },
+      "aliases": "YouTube Premium يوتيوب بريميوم يوتيوب ميوزك"
+    },
+    {
+      "id": "watch-it",
+      "name": "واتش إت — WATCH IT",
+      "category": "entertainment",
+      "description": "اشتراك WATCH IT للمسلسلات والأفلام المصرية والعربية.",
+      "mark": "WATCH IT",
+      "icon": "tv",
+      "plans": [],
+      "notes": [],
+      "featured": false,
+      "visible": true,
+      "color": "orange",
+      "fulfillment": {
+        "title": "بيانات الحساب / الشحن",
+        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
+        "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
+        "fields": [
+          {
+            "id": "details",
+            "type": "textarea",
+            "label": "المدة المطلوبة وأي تفاصيل",
+            "required": false,
+            "placeholder": "",
+            "hint": "هنأكد معاك السعر والمدة المتاحة على واتساب قبل الدفع.",
+            "helpImage": "",
+            "helpAlt": ""
+          }
+        ],
+        "audio": [
+          "",
+          "",
+          ""
+        ],
+        "featuredPlanIds": []
+      },
+      "aliases": "Watch It واتش ات واتش إت"
+    },
+    {
+      "id": "tod",
+      "name": "تود — TOD",
+      "category": "entertainment",
+      "description": "اشتراك TOD لمشاهدة المباريات والبطولات والقنوات الرياضية.",
+      "mark": "TOD",
+      "icon": "tv",
+      "plans": [],
+      "notes": [],
+      "featured": false,
+      "visible": true,
+      "color": "blue",
+      "fulfillment": {
+        "title": "بيانات الحساب / الشحن",
+        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
+        "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
+        "fields": [
+          {
+            "id": "details",
+            "type": "textarea",
+            "label": "البطولة أو المدة المطلوبة",
+            "required": false,
+            "placeholder": "",
+            "hint": "هنأكد معاك السعر والمدة المتاحة على واتساب قبل الدفع.",
+            "helpImage": "",
+            "helpAlt": ""
+          }
+        ],
+        "audio": [
+          "",
+          "",
+          ""
+        ],
+        "featuredPlanIds": []
+      },
+      "aliases": "TOD تود beIN بي ان سبورت مباريات"
+    },
+    {
       "id": "crunchyroll",
       "name": "كرانشي رول — Crunchyroll",
       "category": "entertainment",
@@ -2400,7 +2529,7 @@ window.MOX_CATALOG = {
       "id": "gemini",
       "name": "جيميني — Google Gemini",
       "category": "ai",
-      "description": "اشتراكات أدوات Google للذكاء الاصطناعي حسب الخطة.",
+      "description": "اشتراكات Google Gemini وGoogle Antigravity حسب الخطة اللي تحتاجها.",
       "mark": "GEMINI",
       "icon": "sparkles",
       "plans": [],
@@ -2431,13 +2560,13 @@ window.MOX_CATALOG = {
         ],
         "featuredPlanIds": []
       },
-      "aliases": "Gemini Pro GEMINI"
+      "aliases": "Gemini Pro GEMINI Antigravity انتجرافتي جيمناي"
     },
     {
       "id": "claude",
       "name": "كلود — Claude",
       "category": "ai",
-      "description": "اشتراكات كلود للكتابة والتحليل والبرمجة.",
+      "description": "اشتراكات Claude للكتابة والتحليل والبرمجة حسب الخطة اللي تحتاجها.",
       "mark": "CLAUDE",
       "icon": "bot",
       "plans": [],
@@ -2472,9 +2601,9 @@ window.MOX_CATALOG = {
     },
     {
       "id": "other-ai",
-      "name": "أي منصة ذكاء اصطناعي — Other AI Platforms",
+      "name": "أي اشتراك ذكاء اصطناعي — Any AI Subscription",
       "category": "ai",
-      "description": "ابعت اسم الأداة والخطة المطلوبة للتسعير.",
+      "description": "متوفر عندنا كل اشتراكات الذكاء الاصطناعي. ابعتلنا لينك الموقع واسكرين للاشتراك اللي محتاجه، ونوفرهولك.",
       "mark": "AI",
       "icon": "brain-circuit",
       "plans": [],
@@ -2490,10 +2619,10 @@ window.MOX_CATALOG = {
           {
             "id": "details",
             "type": "textarea",
-            "label": "اسم الأداة والخطة والمدة",
+            "label": "لينك الموقع واسم الاشتراك أو الخطة",
             "required": true,
-            "placeholder": "",
-            "hint": "",
+            "placeholder": "مثال: https://... — خطة Pro شهر",
+            "hint": "ابعت اسكرين للاشتراك المطلوب في محادثة واتساب بعد تأكيد الطلب.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2510,7 +2639,7 @@ window.MOX_CATALOG = {
       "id": "google-play",
       "name": "جوجل بلاي — Google Play",
       "category": "apps",
-      "description": "شراء التطبيقات والألعاب والاشتراكات المتاحة.",
+      "description": "شراء أي تطبيق أو لعبة أو الاشتراك في أي اشتراك على Google Play.",
       "mark": "PLAY",
       "icon": "smartphone",
       "plans": [],
@@ -2526,10 +2655,10 @@ window.MOX_CATALOG = {
           {
             "id": "details",
             "type": "textarea",
-            "label": "تفاصيل تنفيذ الخدمة",
-            "required": false,
-            "placeholder": "وضّح المطلوب بدون كلمات مرور",
-            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "label": "اسم التطبيق أو اللعبة أو الاشتراك",
+            "required": true,
+            "placeholder": "مثال: اشتراك YouTube Premium شهر، أو لعبة …",
+            "hint": "هنأكد معاك السعر على واتساب قبل الدفع.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2547,7 +2676,7 @@ window.MOX_CATALOG = {
       "id": "app-store",
       "name": "آب ستور — App Store",
       "category": "apps",
-      "description": "شراء تطبيقات وألعاب واشتراكات أجهزة Apple.",
+      "description": "شحن رصيد App Store مصري (بالجنيه) أو أمريكي (بالدولار)، وشراء التطبيقات والألعاب والاشتراكات.",
       "mark": "APP",
       "icon": "tablet-smartphone",
       "plans": [],
@@ -2563,10 +2692,10 @@ window.MOX_CATALOG = {
           {
             "id": "details",
             "type": "textarea",
-            "label": "تفاصيل تنفيذ الخدمة",
-            "required": false,
-            "placeholder": "وضّح المطلوب بدون كلمات مرور",
-            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "label": "نوع الرصيد والقيمة المطلوبة",
+            "required": true,
+            "placeholder": "مثال: رصيد مصري 200 جنيه، أو رصيد أمريكي 10$",
+            "hint": "هنأكد معاك السعر على واتساب قبل الدفع.",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2578,7 +2707,7 @@ window.MOX_CATALOG = {
         ],
         "featuredPlanIds": []
       },
-      "aliases": "تطبيقات App Store APP"
+      "aliases": "تطبيقات App Store APP ابل ستور آبل ايتونز iTunes رصيد ابل"
     },
     {
       "id": "software",

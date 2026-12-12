@@ -28,14 +28,14 @@ MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderSt
   const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(8000);
   await page.goto('http://127.0.0.1:'+server.address().port);
   await page.locator('#serviceGrid .service-card').first().waitFor();
-  assert.equal(await page.locator('#serviceGrid .service-card').count(),42);
+  assert.equal(await page.locator('#serviceGrid .service-card').count(),47);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://keno-store.vercel.app/');
   assert.equal(await page.locator('.verified-tag').count(),0);
   for(const query of ['ببجي','Netflix']){
     await page.locator('#searchInput').fill(query);
-    await page.waitForFunction(()=>document.querySelectorAll('#serviceGrid .service-card').length<42);
+    await page.waitForFunction(()=>document.querySelectorAll('#serviceGrid .service-card').length<47);
     assert.ok(await page.locator('#serviceGrid .service-card').count()>0);
-    await page.locator('#clearSearch').click();await page.waitForFunction(()=>document.querySelectorAll('#serviceGrid .service-card').length===42);
+    await page.locator('#clearSearch').click();await page.waitForFunction(()=>document.querySelectorAll('#serviceGrid .service-card').length===47);
   }
   await page.evaluate(()=>{MoxOrder.openWhatsApp=url=>{window.__wa=url;return true;};});
   const open=async()=>{await page.locator('#picksGrid [data-open-service="pubg"]').click();await page.locator('#serviceDialog').waitFor();};

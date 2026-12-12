@@ -12,8 +12,8 @@ test('legacy game has no automatic account or password fields',()=>{
 test('Korean PUBG is charged by player ID only, as the MOX catalog states',()=>{
  const s=parser.validate(base).services.find(s=>s.id==='pubg-korea');assert.ok(s.fulfillment.fields.some(f=>f.type==='id'));assert.ok(s.fulfillment.fields.every(f=>f.type!=='password'));
 });
-test('shared account subscription does not ask for personal credentials',()=>{
- const s=parser.validate(base).services.find(s=>s.id==='chatgpt');assert.equal(s.fulfillment.fields.length,0);
+test('ChatGPT Plus request does not ask for personal credentials',()=>{
+ const s=parser.validate(base).services.find(s=>s.id==='chatgpt');assert.ok(s.fulfillment.fields.every(f=>f.type!=='password'&&!f.required));
 });
 for(const url of ['javascript:alert(1)','data:image/svg+xml;base64,AA==','http://example.com/a.png','assets/../secret.png','https://user:secret@example.com/a.png'])test('reject unsafe help media '+url,()=>{const data=copy();data.services[0].fulfillment.fields[0].helpImage=url;assert.throws(()=>parser.validate(data));});
 test('duplicate field identifiers and unsupported types cannot enter catalog',()=>{const d=copy(),f=d.services[0].fulfillment.fields;f.push({...f[0]});assert.throws(()=>parser.validate(d));f.pop();f[0].type='script';assert.throws(()=>parser.validate(d));});
