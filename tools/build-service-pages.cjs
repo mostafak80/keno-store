@@ -9,7 +9,7 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://keno-store.vercel.app';
+const SITE = 'https://moxstore.vercel.app';
 const OUT = path.join(ROOT, 'services');
 
 function loadCatalog() {

@@ -18,7 +18,7 @@ window.MOX_CATALOG = {
     "telegramEnabled": true,
     "announcement": "اختار خدمتك، شوف سعرها، وكمّل طلبك مع MOX STORE.",
     "currency": "EGP",
-    "siteUrl": "https://keno-store.vercel.app/",
+    "siteUrl": "https://moxstore.vercel.app/",
     "stepAudio": [
       "",
       "",
@@ -486,7 +486,7 @@ window.MOX_CATALOG = {
       "id": "shahid",
       "name": "شاهد VIP — Shahid VIP",
       "category": "entertainment",
-      "description": "يوزر خاص محمي برمز PIN بجودة تصل إلى 4K.",
+      "description": "اشتراك شاهد VIP بيوزر خاص محمي برمز PIN وجودة تصل إلى 4K.",
       "mark": "SHAHID",
       "icon": "tv",
       "plans": [

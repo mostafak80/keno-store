@@ -307,7 +307,7 @@
     /* Brand / Logo / URL / Audio controls */
     html += `<details class="content-section"><summary>⚙️ إعدادات الشعار والألوان والدومين</summary>
       <div class="form-grid"><label>لون العلامة الأساسي<input type="color" id="settingBrandColor" value="${esc(settings.brandColor || '#e52d3f')}"></label><label>صورة شعار المتجر<input id="settingLogo" value="${esc(settings.logo || 'assets/logo.png')}"><input type="file" id="settingLogoUpload" accept="image/png,image/jpeg,image/webp"></label></div>
-      <label>العنوان المنشور للموقع<input id="settingSiteUrl" type="url" value="${esc(settings.siteUrl||'')}" placeholder="https://keno-store.vercel.app/"></label>
+      <label>العنوان المنشور للموقع<input id="settingSiteUrl" type="url" value="${esc(settings.siteUrl||'')}" placeholder="https://moxstore.vercel.app/"></label>
       <p>يحدّث canonical وبيانات المشاركة. عند تغيير الدومين نزّل ملفات SEO التالية وارفعها مع الموقع.</p>
       <button type="button" id="downloadSeo" class="button button-outline small">تنزيل sitemap.xml و robots.txt</button>
       <h4>قياس الإعلانات والزيارات</h4><p>حط رقم Meta Pixel (من Events Manager) وكود Google Analytics 4 (بيبدأ بـ G-). سيبهم فاضيين لو مش جاهزين؛ الموقع مش بيحمّل أي أكواد تتبع من غيرهم.</p>
