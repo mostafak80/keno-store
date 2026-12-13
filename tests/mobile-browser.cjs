@@ -30,9 +30,9 @@ MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxCo
   assert.equal(await page.locator('#serviceGrid .service-card').count(),1,'phone search updates results as you type');
   await page.locator('#discoverySearch').fill('');
   await page.locator('#mobileCategoryFilter').selectOption('ai');
-  assert.ok(await page.locator('#serviceGrid .service-card').count()<47,'phone category selector works');
+  assert.ok(await page.locator('#serviceGrid .service-card').count()<48,'phone category selector works');
   await page.locator('#mobileCategoryFilter').selectOption('all');
-  assert.equal(await page.locator('#serviceGrid .service-card').count(),47);
+  assert.equal(await page.locator('#serviceGrid .service-card').count(),48);
   const overflow=async label=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,label);
   const dialogOverflow=async()=>assert.equal(await page.locator('#serviceDialog').evaluate(e=>e.scrollWidth>e.clientWidth+1),false,'dialog horizontal overflow');
   fs.mkdirSync(path.join(root,'qa'),{recursive:true});

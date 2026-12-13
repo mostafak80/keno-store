@@ -1,6 +1,6 @@
 window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T22:01:52.619Z",
+  "updatedAt": "2026-12-13T01:31:24.285Z",
   "settings": {
     "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
@@ -563,15 +563,15 @@ window.MOX_CATALOG = {
     },
     {
       "id": "efootball",
-      "name": "بيس إي فوتبول — eFootball",
+      "name": "إي فوتبول — eFootball",
       "category": "games",
-      "description": "كوينز بيس العادية والعروض الخاصة المتاحة لحسابك.",
-      "mark": "PES",
+      "description": "كوينز eFootball العادية والعروض الخاصة، والشحن عن طريق الحساب (Konami أو Google).",
+      "mark": "eFootball",
       "icon": "circle-dot",
       "plans": [
         {
           "id": "pes-1",
-          "label": "130 كوينز",
+          "label": "100 كوينز",
           "price": 90,
           "group": "الكوينز العادية",
           "note": "",
@@ -587,7 +587,7 @@ window.MOX_CATALOG = {
         },
         {
           "id": "pes-3",
-          "label": "550 كوينز",
+          "label": "500 كوينز",
           "price": 330,
           "group": "الكوينز العادية",
           "note": "",
@@ -595,15 +595,15 @@ window.MOX_CATALOG = {
         },
         {
           "id": "pes-4",
-          "label": "750 كوينز",
-          "price": 460,
+          "label": "800 كوينز",
+          "price": 480,
           "group": "الكوينز العادية",
           "note": "",
           "available": true
         },
         {
           "id": "pes-5",
-          "label": "1,040 كوينز",
+          "label": "1,000 كوينز",
           "price": 590,
           "group": "الكوينز العادية",
           "note": "",
@@ -611,7 +611,7 @@ window.MOX_CATALOG = {
         },
         {
           "id": "pes-6",
-          "label": "2,130 كوينز",
+          "label": "2,000 كوينز",
           "price": 1180,
           "group": "الكوينز العادية",
           "note": "",
@@ -619,7 +619,7 @@ window.MOX_CATALOG = {
         },
         {
           "id": "pes-7",
-          "label": "3,250 كوينز",
+          "label": "3,000 كوينز",
           "price": 1775,
           "group": "الكوينز العادية",
           "note": "",
@@ -627,7 +627,7 @@ window.MOX_CATALOG = {
         },
         {
           "id": "pes-8",
-          "label": "5,700 كوينز",
+          "label": "5,000 كوينز",
           "price": 2890,
           "group": "الكوينز العادية",
           "note": "",
@@ -635,7 +635,7 @@ window.MOX_CATALOG = {
         },
         {
           "id": "pes-9",
-          "label": "12,800 كوينز",
+          "label": "10,000 كوينز",
           "price": 6170,
           "group": "الكوينز العادية",
           "note": "",
@@ -676,10 +676,11 @@ window.MOX_CATALOG = {
       ],
       "notes": [
         "الشحن من خلال حساب Konami أو Google؛ غير متاح بالـ ID.",
-        "تُؤكَّد إتاحة العروض الخاصة مع فريق موكس قبل الدفع."
+        "العروض الخاصة مرة واحدة لكل حساب، وممكن ما تظهرش على كل الحسابات؛ بتتأكد مع MOX قبل الدفع.",
+        "يفضل تغيير كلمة المرور بعد الشحن."
       ],
       "featured": false,
-      "visible": false,
+      "visible": true,
       "color": "blue",
       "fulfillment": {
         "title": "بيانات الحساب / الشحن",
@@ -709,7 +710,7 @@ window.MOX_CATALOG = {
           "pes-4"
         ]
       },
-      "aliases": "eFootball / PES PES"
+      "aliases": "eFootball إي فوتبول اي فوتبول كوينز PES"
     },
     {
       "id": "tiktok",
