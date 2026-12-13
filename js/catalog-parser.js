@@ -26,7 +26,7 @@
     "netflix": ["نتفليكس — أفلام ومسلسلات","نتفليكس — Netflix"],
     "chatgpt": ["شات جي بي تي — مساعد للكتابة والدراسة","شات جي بي تي — ChatGPT"],
     "shahid": ["شاهد — مسلسلات وبرامج عربية","شاهد — Shahid"],
-    "efootball": ["بيس إي فوتبول — شحن كوينز","بيس إي فوتبول — eFootball"],
+    "efootball": ["بيس إي فوتبول — شحن كوينز","إي فوتبول — eFootball"],
     "tiktok": ["تيك توك — شحن عملات","شحن عملات تيك توك — TikTok Coins"],
     "pubg-korea": ["ببجي الكورية","ببجي الكورية — PUBG Korea"],
     "roblox": ["روبلوكس — شحن روبوكس","روبلوكس — Roblox"],
@@ -67,6 +67,7 @@
   function serviceName(service) {
     const name = displayString(service.name, 100, 'اسم الخدمة');
     const entry = Object.hasOwn(bilingualNames, service.id) ? bilingualNames[service.id] : null;
+    if (service.id === 'efootball' && /^بيس إي فوتبول(?: — eFootball)?$/.test(name)) return 'إي فوتبول — eFootball';
     return entry && (name === entry[0] || name === entry[0].split('—')[0].trim()) ? entry[1] : name;
   }
 
@@ -133,7 +134,7 @@
      */
     validate(raw, { deferSizeCheck = false } = {}) {
       if (!plainObject(raw) || raw.schemaVersion !== 1 || !plainObject(raw.settings)) {
-        throw new Error('ملف البيانات غير صالح أو لا يتبع بنية متجر موكس.');
+        throw new Error('ملف البيانات غير صالح أو لا يتبع بنية متجر MOX.');
       }
 
       const s = raw.settings;
@@ -606,7 +607,7 @@
 
       const match = source.trim().match(/^window\.(?:MOX|KENO)_CATALOG\s*=\s*([\s\S]+);$/);
       if (!match) {
-        throw new Error('صيغة ملف catalog.js غير متوافقة مع متجر موكس.');
+        throw new Error('صيغة ملف catalog.js غير متوافقة مع متجر MOX.');
       }
 
       let raw;

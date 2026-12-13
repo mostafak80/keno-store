@@ -572,7 +572,7 @@
 
     // Description
     if ($('heroDescription')) {
-      $('heroDescription').textContent = cardData?.description || (targetService ? targetService.description : 'شحن فوري ومضمون مع موكس.');
+      $('heroDescription').textContent = cardData?.description || (targetService ? targetService.description : 'شحن فوري ومضمون مع MOX.');
     }
 
     // Offer Quantity
@@ -706,7 +706,7 @@
             <div class="card-category">
               <span>${esc(cat?.name || '')}</span>
               ${s.plans?.length ? `<span class="plans-count-tag">${s.plans.length} عروض</span>` : ''}
-              ${s.featured ? '<span class="featured-tag">مختارات موكس</span>' : ''}
+              ${s.featured ? '<span class="featured-tag">مختارات MOX</span>' : ''}
             </div>
             <h3 dir="auto"><span class="desktop-service-name">${serviceNameHtml(s.name)}</span><span class="mobile-service-name">${serviceNameHtml(s.name)}</span></h3>
             <p class="card-description" dir="auto">${esc(s.description || 'خدمة رقمية فورية مع عروض متعددة وضمان كامل.')}</p>
@@ -840,7 +840,7 @@
     selectedPlan = (service.plans || []).some(p => p.id === planId && p.available) ? planId : ((service.plans || []).find(p => p.available)?.id || null);
 
     const categoryObj = data.categories.find(c => c.id === service.category);
-    const categoryName = categoryObj?.name || 'خدمات موكس';
+    const categoryName = categoryObj?.name || 'خدمات MOX';
 
     if ($('serviceDialogTitle')) $('serviceDialogTitle').textContent = service.name;
     if ($('summaryServiceName')) $('summaryServiceName').textContent = service.name;
@@ -850,7 +850,7 @@
     const premBadge = $('servicePremiumBadge');
     if (premBadge) {
       premBadge.hidden = service.id === 'pubg';
-      premBadge.textContent = service.badge || (service.featured ? '⭐ مختارات موكس الحصرية' : '🔥 الأكثر طلباً وشعبية');
+      premBadge.textContent = service.badge || (service.featured ? '⭐ مختارات MOX الحصرية' : '🔥 الأكثر طلباً وشعبية');
     }
 
     // Hero Banner: Hidden to maximize view area so customer doesn't have to scroll up and down
@@ -3295,7 +3295,7 @@
 
       if ($('orderModalCode')) $('orderModalCode').textContent = '#' + order.id;
       window.MoxCare?.renderOrderAdmin(order);
-      if ($('orderModalCustomerName')) $('orderModalCustomerName').textContent = order.customerName || 'عميل موكس';
+      if ($('orderModalCustomerName')) $('orderModalCustomerName').textContent = order.customerName || 'عميل MOX';
       if ($('orderModalCustomerPhone')) $('orderModalCustomerPhone').textContent = order.customerPhone || '—';
       
       const emailRow = $('orderModalEmailRow');
@@ -5159,8 +5159,8 @@
 
     register({
       name: 'search_mox_services',
-      title: 'البحث في خدمات موكس',
-      description: 'البحث في كتالوج خدمات موكس المتاحة وأسعارها.',
+      title: 'البحث في خدمات MOX',
+      description: 'البحث في كتالوج خدمات MOX المتاحة وأسعارها.',
       inputSchema: {
         type: 'object',
         properties: { query: { type: 'string', maxLength: 200 } },

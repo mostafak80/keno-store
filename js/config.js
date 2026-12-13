@@ -55,7 +55,7 @@
     COLORS: new Set(['red', 'gold', 'blue', 'green', 'orange', 'dark']),
 
     COLOR_LABELS: {
-      'red': 'أحمر موكس (مميز)',
+      'red': 'أحمر MOX (مميز)',
       'gold': 'ذهبي / أصفر',
       'blue': 'أزرق',
       'green': 'أخضر',
@@ -69,7 +69,7 @@
       { id: 'best-seller', label: '🔥 الأكثر مبيعًا' },
       { id: 'special-offer', label: '⚡ عرض خاص' },
       { id: 'instant', label: '🚀 شحن فوري' },
-      { id: 'exclusive', label: '👑 حصري لموكس' },
+      { id: 'exclusive', label: '👑 حصري لـ MOX' },
       { id: 'guaranteed', label: '🛡️ ضمان كامل' }
     ],
 
@@ -187,7 +187,7 @@
 
     // Featured Hero Card Themes
     FEATURED_THEMES: [
-      { id: 'red', label: 'أحمر قرمزي (موكس الأصلي)', primary: '#e11d48', accent: '#fc4044', bg: 'linear-gradient(135deg, #211d1d 0%, #20131d 50%, #131111 100%)' },
+      { id: 'red', label: 'أحمر قرمزي (MOX الأصلي)', primary: '#e11d48', accent: '#fc4044', bg: 'linear-gradient(135deg, #211d1d 0%, #20131d 50%, #131111 100%)' },
       { id: 'purple', label: 'أرجواني غيمينغ (Gaming Purple)', primary: '#f64649', accent: '#fdb4b5', bg: 'linear-gradient(135deg, #2c0b0b 0%, #440a0b 50%, #180606 100%)' },
       { id: 'blue', label: 'أزرق سايبر (Cyber Blue)', primary: '#3b82f6', accent: '#bfdbfe', bg: 'linear-gradient(135deg, #1f1c1c 0%, #2e2828 50%, #131010 100%)' },
       { id: 'emerald', label: 'زمردي نيون (Neon Emerald)', primary: '#10b981', accent: '#a7f3d0', bg: 'linear-gradient(135deg, #0d231a 0%, #133327 50%, #061510 100%)' },

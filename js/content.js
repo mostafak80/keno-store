@@ -241,7 +241,7 @@
     const sectionNames = {
       home: '🏠 البانر الرئيسي وبطاقة العرض (Hero & Card)',
       collections: '📦 أقسام وتصنيفات المتجر السريعة (Collections)',
-      picks: '⭐ مختارات موكس المميزة (Top Picks)',
+      picks: '⭐ مختارات MOX المميزة (Top Picks)',
       trust: '🛡️ شارات الضمان والمميزات (Trust Badges)',
       catalog: '🔍 كتالوج الخدمات الرئيسي والبحث (Catalog)',
       payments: '💳 طرق ووسائل الدفع والشحن (Payments)',
@@ -280,7 +280,7 @@
       { id: 'heroFeature', label: 'بطاقة العرض البارز في الهيرو' },
       { id: 'stageMiniOffers', label: 'العروض المصغرة تحت الهيرو' },
       { id: 'collections', label: 'قسم التصنيفات السريعة' },
-      { id: 'picks', label: 'قسم مختارات موكس' },
+      { id: 'picks', label: 'قسم مختارات MOX' },
       { id: 'trust', label: 'قسم شارات الضمان' },
       { id: 'catalog', label: 'قسم كتالوج الخدمات بالكامل' },
       { id: 'catalogToolbar', label: 'شريط البحث والترتيب في الكتالوج' },
