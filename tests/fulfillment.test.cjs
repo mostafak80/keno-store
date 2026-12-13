@@ -12,13 +12,13 @@ test('legacy game has no automatic account or password fields',()=>{
 test('Korean PUBG is charged by player ID only, as the MOX catalog states',()=>{
  const s=parser.validate(base).services.find(s=>s.id==='pubg-korea');assert.ok(s.fulfillment.fields.some(f=>f.type==='id'));assert.ok(s.fulfillment.fields.every(f=>f.type!=='password'));
 });
-test('shared account subscription does not ask for personal credentials',()=>{
- const s=parser.validate(base).services.find(s=>s.id==='chatgpt');assert.equal(s.fulfillment.fields.length,0);
+test('ChatGPT Plus request does not ask for personal credentials',()=>{
+ const s=parser.validate(base).services.find(s=>s.id==='chatgpt');assert.ok(s.fulfillment.fields.every(f=>f.type!=='password'&&!f.required));
 });
 for(const url of ['javascript:alert(1)','data:image/svg+xml;base64,AA==','http://example.com/a.png','assets/../secret.png','https://user:secret@example.com/a.png'])test('reject unsafe help media '+url,()=>{const data=copy();data.services[0].fulfillment.fields[0].helpImage=url;assert.throws(()=>parser.validate(data));});
 test('duplicate field identifiers and unsupported types cannot enter catalog',()=>{const d=copy(),f=d.services[0].fulfillment.fields;f.push({...f[0]});assert.throws(()=>parser.validate(d));f.pop();f[0].type='script';assert.throws(()=>parser.validate(d));});
 test('password execution note must explicitly describe password use',()=>{const d=copy();d.services[0].fulfillment.fields[0].type='password';d.services[0].fulfillment.securityNote='معلومات عامة';assert.throws(()=>parser.validate(d));});
 test('cart WhatsApp associates separate accounts with duplicate service packages',()=>{const s=parser.validate(base).services[0],p=s.plans[0];const text=ctx.window.MoxOrder.buildCartOrderText(base,[{service:s,plan:p,quantity:1,fields:{'player-id':'111111'}},{service:s,plan:p,quantity:2,fields:{'player-id':'222222'}}]);assert.match(text,/1\.[\s\S]*111111[\s\S]*2\.[\s\S]*222222/);});
-test('content and domain settings survive export, malformed domain rejected',()=>{const d=copy();d.settings.content={'copy-1-0':'نص جديد'};const out=parser.parse(parser.serialize(d));assert.equal(out.settings.content['copy-1-0'],'نص جديد');assert.equal(out.settings.siteUrl,'https://keno-store.vercel.app/');d.settings.siteUrl='javascript:alert(1)';assert.throws(()=>parser.validate(d));});
+test('content and domain settings survive export, malformed domain rejected',()=>{const d=copy();d.settings.content={'copy-1-0':'نص جديد'};const out=parser.parse(parser.serialize(d));assert.equal(out.settings.content['copy-1-0'],'نص جديد');assert.equal(out.settings.siteUrl,'https://moxstore.vercel.app/');d.settings.siteUrl='javascript:alert(1)';assert.throws(()=>parser.validate(d));});
 test('service availability survives roundtrip',()=>{const d=copy();d.services[0].available=false;d.services[0].status='unavailable';const out=parser.parse(parser.serialize(d));assert.equal(out.services[0].available,false);assert.equal(out.services[0].status,'unavailable');});
 test('custom quotes are not presented as a free package',()=>{const s=parser.validate(base).services.find(s=>!s.plans.length);const text=ctx.window.MoxOrder.buildCartOrderText(base,[{service:s,quantity:1,fields:{details:'طلب تجريبي'}}]);assert.match(text,/تحتاج تسعيرًا/);});

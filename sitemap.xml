@@ -1,266 +1,296 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://keno-store.vercel.app/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/pubg/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/pubg/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/netflix/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/netflix/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/shahid/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/chatgpt/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/tiktok/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/shahid/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/pubg-korea/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/tiktok/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/roblox/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/pubg-korea/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/free-fire/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/roblox/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/fc-mobile/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/free-fire/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/yalla-ludo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/fc-mobile/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/pubg-vietnam/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/yalla-ludo/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/mobile-legends/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/pubg-vietnam/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/cod-mobile/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/mobile-legends/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/fortnite/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/cod-mobile/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/heroes-era/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/fortnite/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/blood-strike/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/heroes-era/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/coin-master/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/blood-strike/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/other-games/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/coin-master/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/osn/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/other-games/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/yango/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/osn/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/crunchyroll/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/yango/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/iptv/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/disney-plus/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/music/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/youtube-premium/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/gemini/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/watch-it/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/claude/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/tod/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/other-ai/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/crunchyroll/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/google-play/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/iptv/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/app-store/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/music/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/software/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/gemini/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/renew/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/claude/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/courses/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/other-ai/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/websites/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/google-play/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/paypal/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/app-store/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/online-buy/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/software/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/facebook-ads/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/renew/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/instagram-ads/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/courses/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/tiktok-ads/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/websites/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/snapchat-ads/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/paypal/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/campaigns/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/online-buy/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/design/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/facebook-ads/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/facebook-pages/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/instagram-ads/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/social-setup/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/tiktok-ads/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keno-store.vercel.app/services/custom-service/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://moxstore.vercel.app/services/snapchat-ads/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://moxstore.vercel.app/services/campaigns/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://moxstore.vercel.app/services/design/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://moxstore.vercel.app/services/facebook-pages/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://moxstore.vercel.app/services/social-setup/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://moxstore.vercel.app/services/custom-service/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
