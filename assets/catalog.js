@@ -1651,9 +1651,9 @@ window.MOX_CATALOG = {
     },
     {
       "id": "mobile-legends",
-      "name": "موبايل ليجندز — Mobile Legends",
+      "name": "موبايل ليجند — Mobile Legends",
       "category": "games",
-      "description": "شحن دايموند موبايل ليجندز برقم اللاعب.",
+      "description": "شحن دايموند موبايل ليجند برقم اللاعب.",
       "mark": "ML",
       "icon": "swords",
       "plans": [
