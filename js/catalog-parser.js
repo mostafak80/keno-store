@@ -34,7 +34,7 @@
     "fc-mobile": ["إف سي موبايل — شحن عملات","إف سي موبايل — FC Mobile"],
     "yalla-ludo": ["يلا لودو — شحن ذهب وجواهر","يلا لودو — Yalla Ludo"],
     "pubg-vietnam": ["ببجي الفيتنامية","ببجي الفيتنامية — PUBG Vietnam"],
-    "mobile-legends": ["موبايل ليجندز — شحن عملات","موبايل ليجندز — Mobile Legends"],
+    "mobile-legends": ["موبايل ليجندز — شحن عملات","موبايل ليجند — Mobile Legends"],
     "blood-strike": ["بلود سترايك — شحن اللعبة","بلود سترايك — Blood Strike"],
     "coin-master": ["كوين ماستر — شحن اللعبة","كوين ماستر — Coin Master"],
     "other-games": ["أي لعبة أخرى","أي لعبة أخرى — Other Games"],
@@ -67,6 +67,7 @@
   function serviceName(service) {
     const name = displayString(service.name, 100, 'اسم الخدمة');
     const entry = Object.hasOwn(bilingualNames, service.id) ? bilingualNames[service.id] : null;
+    if (service.id === 'mobile-legends' && /^موبايل ليجندز(?: — Mobile Legends)?$/.test(name)) return 'موبايل ليجند — Mobile Legends';
     if (service.id === 'efootball' && /^بيس إي فوتبول(?: — eFootball)?$/.test(name)) return 'إي فوتبول — eFootball';
     return entry && (name === entry[0] || name === entry[0].split('—')[0].trim()) ? entry[1] : name;
   }
