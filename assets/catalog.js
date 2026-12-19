@@ -1,6 +1,6 @@
 window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T01:31:24.285Z",
+  "updatedAt": "2026-12-19T16:07:57.988Z",
   "settings": {
     "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
@@ -447,12 +447,45 @@ window.MOX_CATALOG = {
       "id": "chatgpt",
       "name": "شات جي بي تي بلس — ChatGPT Plus",
       "category": "ai",
-      "description": "اشتراك ChatGPT Plus للدراسة والشغل والبرمجة. ابعت طلبك ونأكد معاك السعر والمدة على واتساب.",
+      "description": "اشتراك ChatGPT Plus للدراسة والشغل والبرمجة، بمدد من شهر لحد سنة.",
       "mark": "GPT",
       "icon": "sparkles",
-      "plans": [],
+      "plans": [
+        {
+          "id": "gpt-1",
+          "label": "شهر واحد",
+          "price": 270,
+          "group": "مدة الاشتراك",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "gpt-2",
+          "label": "3 شهور",
+          "price": 810,
+          "group": "مدة الاشتراك",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "gpt-3",
+          "label": "6 شهور",
+          "price": 1590,
+          "group": "مدة الاشتراك",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "gpt-4",
+          "label": "سنة كاملة",
+          "price": 3120,
+          "group": "مدة الاشتراك",
+          "note": "",
+          "available": true
+        }
+      ],
       "notes": [
-        "السعر والمدة بيتأكدوا معاك على واتساب قبل الدفع."
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
       ],
       "featured": false,
       "visible": true,
@@ -478,7 +511,12 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "gpt-1",
+          "gpt-2",
+          "gpt-3",
+          "gpt-4"
+        ]
       },
       "aliases": "ChatGPT Plus شات جي بي تي GPT اوبن اي اي OpenAI"
     },
@@ -2565,13 +2603,81 @@ window.MOX_CATALOG = {
     },
     {
       "id": "claude",
-      "name": "كلود — Claude",
+      "name": "كلود برو — Claude Pro",
       "category": "ai",
-      "description": "اشتراكات Claude للكتابة والتحليل والبرمجة حسب الخطة اللي تحتاجها.",
+      "description": "اشتراك Claude Pro على حسابك الشخصي الخاص، أو حساب مشترك بسعر أقل.",
       "mark": "CLAUDE",
       "icon": "bot",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "claude-private-1",
+          "label": "شهر واحد",
+          "price": 1300,
+          "group": "Claude Pro — حساب خاص على حسابك الشخصي",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "claude-private-2",
+          "label": "3 شهور",
+          "price": 3900,
+          "group": "Claude Pro — حساب خاص على حسابك الشخصي",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "claude-private-3",
+          "label": "6 شهور",
+          "price": 7770,
+          "group": "Claude Pro — حساب خاص على حسابك الشخصي",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "claude-private-4",
+          "label": "سنة كاملة",
+          "price": 15480,
+          "group": "Claude Pro — حساب خاص على حسابك الشخصي",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "claude-shared-1",
+          "label": "شهر واحد",
+          "price": 650,
+          "group": "Claude Pro — حساب مشترك",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "claude-shared-2",
+          "label": "3 شهور",
+          "price": 1950,
+          "group": "Claude Pro — حساب مشترك",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "claude-shared-3",
+          "label": "6 شهور",
+          "price": 3870,
+          "group": "Claude Pro — حساب مشترك",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "claude-shared-4",
+          "label": "سنة كاملة",
+          "price": 7680,
+          "group": "Claude Pro — حساب مشترك",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "الحساب الخاص بيتفعّل على حسابك الشخصي، والحساب المشترك بيكون مع مستخدمين تانيين.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "orange",
@@ -2596,7 +2702,12 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "claude-private-1",
+          "claude-shared-1",
+          "claude-private-2",
+          "claude-shared-2"
+        ]
       },
       "aliases": "Claude CLAUDE"
     },
@@ -2680,8 +2791,171 @@ window.MOX_CATALOG = {
       "description": "شحن رصيد App Store مصري (بالجنيه) أو أمريكي (بالدولار)، وشراء التطبيقات والألعاب والاشتراكات.",
       "mark": "APP",
       "icon": "tablet-smartphone",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "appstore-egp-100",
+          "label": "100 جنيه رصيد",
+          "price": 140,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-200",
+          "label": "200 جنيه رصيد",
+          "price": 280,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-300",
+          "label": "300 جنيه رصيد",
+          "price": 420,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-400",
+          "label": "400 جنيه رصيد",
+          "price": 560,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-500",
+          "label": "500 جنيه رصيد",
+          "price": 700,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-600",
+          "label": "600 جنيه رصيد",
+          "price": 840,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-700",
+          "label": "700 جنيه رصيد",
+          "price": 980,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-800",
+          "label": "800 جنيه رصيد",
+          "price": 1120,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-900",
+          "label": "900 جنيه رصيد",
+          "price": 1260,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-1000",
+          "label": "1,000 جنيه رصيد",
+          "price": 1390,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-1500",
+          "label": "1,500 جنيه رصيد",
+          "price": 2090,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-2000",
+          "label": "2,000 جنيه رصيد",
+          "price": 2780,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-2500",
+          "label": "2,500 جنيه رصيد",
+          "price": 3480,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-3000",
+          "label": "3,000 جنيه رصيد",
+          "price": 4170,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-3500",
+          "label": "3,500 جنيه رصيد",
+          "price": 4870,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-4000",
+          "label": "4,000 جنيه رصيد",
+          "price": 5560,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-4500",
+          "label": "4,500 جنيه رصيد",
+          "price": 6260,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-5000",
+          "label": "5,000 جنيه رصيد",
+          "price": 6950,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-5500",
+          "label": "5,500 جنيه رصيد",
+          "price": 7650,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-egp-6000",
+          "label": "6,000 جنيه رصيد",
+          "price": 8340,
+          "group": "رصيد App Store مصري",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "رصيد الدولار (أمريكي) وشراء التطبيقات والاشتراكات سعرهم بيتأكد على واتساب."
+      ],
       "featured": false,
       "visible": true,
       "color": "blue",
@@ -2693,8 +2967,8 @@ window.MOX_CATALOG = {
           {
             "id": "details",
             "type": "textarea",
-            "label": "نوع الرصيد والقيمة المطلوبة",
-            "required": true,
+            "label": "ملاحظات (لو عايز رصيد دولار اكتب القيمة)",
+            "required": false,
             "placeholder": "مثال: رصيد مصري 200 جنيه، أو رصيد أمريكي 10$",
             "hint": "هنأكد معاك السعر على واتساب قبل الدفع.",
             "helpImage": "",
@@ -2706,7 +2980,12 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "appstore-egp-100",
+          "appstore-egp-500",
+          "appstore-egp-1000",
+          "appstore-egp-2000"
+        ]
       },
       "aliases": "تطبيقات App Store APP ابل ستور آبل ايتونز iTunes رصيد ابل"
     },
