@@ -6,50 +6,16 @@
 (function (root) {
   'use strict';
 
-  const STORAGE_KEY = 'mox_firebase_config_v1';
   const CDN_BASE = 'https://www.gstatic.com/firebasejs/10.12.0';
-  const CIPHER_PREFIX = 'enc_v2_';
-  const SALT = 'MoxStore#Firebase#SecureKey@2026';
 
-  /**
-   * Safe client-side encryption cipher with salt XOR and Base64 wrapping.
-   */
-  function safeEncrypt(text) {
+  async function emailHash(email) {
     try {
-      const codeUnits = new Uint16Array(text.length);
-      for (let i = 0; i < codeUnits.length; i++) {
-        codeUnits[i] = text.charCodeAt(i) ^ SALT.charCodeAt(i % SALT.length);
-      }
-      return CIPHER_PREFIX + btoa(String.fromCharCode(...new Uint8Array(codeUnits.buffer)));
-    } catch (_) {
-      return text;
-    }
+      const bytes = await root.crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
+      return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch (_) { return ''; } // Needs HTTPS; Firestore's users list still decides below.
   }
-
-  /**
-   * Safe client-side decryption cipher.
-   */
-  function safeDecrypt(enc) {
-    try {
-      if (typeof enc !== 'string') return enc;
-      if (!enc.startsWith(CIPHER_PREFIX)) {
-        return enc; // Fallback to raw JSON if stored previously unencrypted
-      }
-      const raw = atob(enc.slice(CIPHER_PREFIX.length));
-      const bytes = new Uint8Array(raw.length);
-      for (let i = 0; i < raw.length; i++) {
-        bytes[i] = raw.charCodeAt(i);
-      }
-      const codeUnits = new Uint16Array(bytes.buffer);
-      let result = '';
-      for (let i = 0; i < codeUnits.length; i++) {
-        result += String.fromCharCode(codeUnits[i] ^ SALT.charCodeAt(i % SALT.length));
-      }
-      return result;
-    } catch (_) {
-      return enc;
-    }
-  }
+  // Anyone can send an order, so nothing read back from the cloud is trusted to have the right shape.
+  const cleanOrder = order => root.MoxOrder?.normalizeOrder ? root.MoxOrder.normalizeOrder(order) : order;
 
   let firebaseApp = null;
   let firebaseAuth = null;
@@ -203,7 +169,7 @@
 
     /**
      * Checks if an email is authorized in the admin whitelist.
-     * Queries the Firestore 'users' collection or falls back to MoxConfig.AUTHORIZED_ADMINS.
+     * Queries the Firestore 'users' collection or the built-in list in MoxConfig.
      * Roles supported: OWNER, EDITOR, VIEWER.
      * @param {string} email
      * @returns {Promise<{ authorized: boolean, role: 'OWNER'|'EDITOR'|'VIEWER', info?: Object }>}
@@ -212,17 +178,14 @@
       const normalized = String(email || '').toLowerCase().trim();
       if (!normalized) return { authorized: false, role: 'VIEWER' };
 
-      // 1. Immediate Fast Check: local hidden whitelist in MoxConfig (0ms response)
-      const adminEmails = (root.MoxConfig?.ADMIN_EMAILS || []).map(e => String(e).toLowerCase().trim());
-      const staticAdmins = root.MoxConfig?.AUTHORIZED_ADMINS || {};
-
-      if (adminEmails.includes(normalized) || staticAdmins[normalized]) {
-        const adminData = staticAdmins[normalized] || {};
-        const rawRole = String(adminData.role || 'OWNER').toUpperCase();
-        const role = ['OWNER', 'EDITOR', 'VIEWER'].includes(rawRole) ? rawRole : 'OWNER';
+      // 1. Fast check against the built-in list (hashed emails, see js/config.js)
+      const adminData = (root.MoxConfig?.ADMIN_EMAILS || []).includes(normalized)
+        ? { role: 'OWNER' } : root.MoxConfig?.ADMIN_EMAIL_HASHES?.[await emailHash(normalized)];
+      if (adminData) {
+        const rawRole = String(adminData.role || 'VIEWER').toUpperCase();
         return {
           authorized: true,
-          role,
+          role: ['OWNER', 'EDITOR', 'VIEWER'].includes(rawRole) ? rawRole : 'VIEWER',
           info: adminData
         };
       }
@@ -345,7 +308,7 @@
           const unsubscribe = firestoreModules.onSnapshot(q, snapshot => {
             const orders = [];
             snapshot.forEach(doc => {
-              orders.push(doc.data());
+              orders.push(cleanOrder(doc.data()));
             });
             onUpdate(orders);
           }, err => {
@@ -548,17 +511,17 @@
     const fb=await cloud(),m=firestoreModules,since=Date.now()-30*86400000;
     const load=async (collection,limit)=>{const snap=await m.getDocs(m.query(m.collection(fb.db,collection),m.orderBy('timestamp','desc'),m.limit(limit)));return snap.docs.map(d=>({...d.data(),id:d.id}));};
     const [events,requests,orders]=await Promise.all([load('careEvents',1000),load('careRequests',200),load('orders',500)]);
-    return {events:events.filter(e=>e.timestamp>=since),requests,orders:orders.filter(o=>o.timestamp>=since)};
+    return {events:events.filter(e=>e.timestamp>=since),requests,orders:orders.map(cleanOrder).filter(o=>o.timestamp>=since)};
   };
   MoxFirebase.getOrder = async function(id) {
     const fb = await cloud();
     const snap = await firestoreModules.getDoc(firestoreModules.doc(fb.db,'orders',id));
-    return snap.exists() ? snap.data() : null;
+    return snap.exists() ? cleanOrder(snap.data()) : null;
   };
   MoxFirebase.getOrders = async function() {
     const fb = await cloud();
     const snap = await firestoreModules.getDocs(firestoreModules.query(firestoreModules.collection(fb.db,'orders'),firestoreModules.orderBy('timestamp','desc')));
-    return snap.docs.map(d=>d.data());
+    return snap.docs.map(d=>cleanOrder(d.data()));
   };
   MoxFirebase.submitReview = async function(review) {
     const clean = {orderId:review?.orderId,token:review?.token,serviceId:review?.serviceId,

@@ -91,7 +91,7 @@ function layout({ title, description, url, image, body, ld, extraScripts = '' })
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_EG">
-  <meta property="og:site_name" content="MOX STORE — متجر موكس">
+  <meta property="og:site_name" content="MOX STORE">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -111,7 +111,7 @@ function layout({ title, description, url, image, body, ld, extraScripts = '' })
   </main>
   <footer class="sp-footer"><div class="sp-wrap">
     <p>MOX STORE — كل خدماتك الرقمية في مكان واحد. الدفع بفودافون كاش وإنستاباي وتيلدا (Telda).</p>
-    <p class="sp-legal">أسماء المنصات والألعاب علامات تجارية لأصحابها؛ موكس متجر مستقل لتقديم الخدمات.</p>
+    <p class="sp-legal">أسماء المنصات والألعاب علامات تجارية لأصحابها؛ MOX متجر مستقل لتقديم الخدمات.</p>
   </div></footer>${extraScripts}
 </body>
 </html>

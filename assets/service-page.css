@@ -17,7 +17,8 @@ img { max-width: 100%; height: auto; }
 .sp-btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); min-height: 40px; font-size: 14px; }
 .sp-btn-wa { background: #25d366; border-color: #25d366; color: #05210f; }
 .sp-crumbs { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 10px; font-size: 13px; color: var(--muted); }
-.sp-crumbs a { text-decoration: none; color: var(--muted); }
+.sp-crumbs { align-items: center; }
+.sp-crumbs a { text-decoration: none; color: var(--muted); display: inline-flex; align-items: center; min-height: 36px; padding-inline: 4px; }
 .sp-crumbs a:hover { color: var(--ink); }
 .sp-hero { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 32px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, #b1111414, transparent); }
 .sp-art { width: 100%; border-radius: 18px; border: 1px solid #ff3d4133; background: #161313; }
@@ -56,3 +57,7 @@ img { max-width: 100%; height: auto; }
   .sp-actions .sp-btn { flex: 1 1 100%; }
   .sp-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.sp-missing { min-height: 60vh; display: grid; align-content: center; justify-items: center; text-align: center; gap: 8px; }
+.sp-missing h1 { margin: 0; font-size: clamp(28px, 6vw, 44px); }
+.sp-missing p { margin: 0; color: var(--muted); }
+.sp-missing .sp-actions { justify-content: center; }

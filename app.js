@@ -1908,7 +1908,7 @@
   function isAuthorizedAdmin() {
     const email = String(window.MoxFirebase?.getCurrentUser?.()?.email || '').toLowerCase().trim();
     if (!email) return false;
-    return email === verifiedAdminEmail || (Config.ADMIN_EMAILS || []).includes(email) || Boolean(Config.AUTHORIZED_ADMINS?.[email]);
+    return email === verifiedAdminEmail || (Config.ADMIN_EMAILS || []).includes(email);
   }
 
   function route() {
@@ -3057,8 +3057,25 @@
     }
   });
 
+  // Admin image previews: say so when a picture cannot load. Image errors do not bubble, so capture them.
+  document.addEventListener('error', event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-preview-image')) return;
+    const note = document.createElement('p');
+    note.className = 'preview-image-error'; note.setAttribute('role', 'status');
+    note.textContent = 'الصورة مش بتفتح. راجع الرابط أو ارفعها تاني.';
+    img.replaceWith(note);
+  }, true);
+
   // --- Admin Orders & Receipts Management ---
   let activeViewerReceipt = null;
+
+  /** The price in an order comes from the customer's browser, so compare it with the catalog. */
+  function priceWarning(order) {
+    const check = OrderUtils.priceCheck(order, live);
+    if (check) return `<span class="order-price-alert" role="note">⚠️ أقل من سعر الموقع الحالي (${esc(money(check.expected))} ج.م). راجع قبل التنفيذ.</span>`;
+    return order.malformed ? '<span class="order-price-alert" role="note">⚠️ الطلب فيه بيانات غير سليمة. راجعه مع العميل.</span>' : '';
+  }
 
   async function renderAdminOrders() {
     MoxReviews.admin();
@@ -3124,7 +3141,7 @@
         if (Array.isArray(o.items) && o.items.length > 0) {
           itemsHtml = o.items.map(it => `
             <div class="order-item-chip">
-              <strong>${esc(it.serviceName)}</strong>: ${esc(it.planLabel || 'الخدمة')}<pre dir="auto">${esc((Array.isArray(it.fulfillment) ? it.fulfillment : []).map(f=>f.label+": "+f.value).join("\n"))}</pre> ${it.quantity > 1 ? `<span class="quantity-badge">×${it.quantity}</span>` : ''}
+              <strong>${esc(it.serviceName)}</strong>: ${esc(it.planLabel || 'الخدمة')}<pre dir="auto">${esc((Array.isArray(it.fulfillment) ? it.fulfillment : []).map(f=>f.label+": "+f.value).join("\n"))}</pre> ${it.quantity > 1 ? `<span class="quantity-badge">×${esc(it.quantity)}</span>` : ''}
             </div>
           `).join('');
         } else if (o.serviceName) {
@@ -3163,7 +3180,7 @@
             </td>
             <td><div class="order-acc-cell">${accHtml}</div></td>
             <td><div class="order-items-cell">${itemsHtml}</div></td>
-            <td><strong class="order-price">${esc(o.total || 0)} ج.م</strong></td>
+            <td><strong class="order-price">${esc(o.total || 0)} ج.م</strong>${priceWarning(o)}</td>
             <td><span class="status-pill active-pill" style="font-size:0.75rem;">${esc(o.paymentMethod || 'فودافون كاش')}</span></td>
             <td>
               <select class="order-status-select" data-order-action="change-status" data-order-id="${esc(o.id)}" aria-label="تغيير حالة الطلب">
@@ -3262,7 +3279,7 @@
       const dateStr = order.dateStr || (order.timestamp ? new Date(order.timestamp).toLocaleString('ar-EG') : '—');
       if ($('orderModalDate')) $('orderModalDate').textContent = dateStr;
       if ($('orderModalPaymentMethod')) $('orderModalPaymentMethod').textContent = order.paymentMethod || '—';
-      if ($('orderModalTotalAmount')) $('orderModalTotalAmount').textContent = `${esc(order.total || 0)} ج.م`;
+      if ($('orderModalTotalAmount')) $('orderModalTotalAmount').innerHTML = `${esc(order.total || 0)} ج.م${priceWarning(order)}`;
 
       const statusBadge = $('orderModalStatusBadge');
       if (statusBadge) {
@@ -3643,7 +3660,7 @@
         desktopPreviewContainer.hidden = false;
         desktopPreviewContainer.innerHTML = `
           <div class="admin-image-preview-banner">
-            <img src="${esc(imgVal)}" alt="معاينة بانر الكمبيوتر" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100\\' height=\\'50\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%231e293b\\'/><text x=\\'50%\\' y=\\'50%\\' fill=\\'%2394a3b8\\' dominant-baseline=\\'middle\\' text-anchor=\\'middle\\' font-size=\\'10\\'>صورة غير صالحة</text></svg>'">
+            <img src="${esc(imgVal)}" alt="معاينة بانر الكمبيوتر" loading="lazy" decoding="async" data-preview-image>
             ${badgeVal ? `<span class="preview-badge-overlay">${esc(badgeVal)}</span>` : ''}
           </div>
           <div class="admin-image-preview-meta">
@@ -3679,7 +3696,7 @@
         mobilePreviewContainer.innerHTML = `
           <div class="mobile-mock-card" style="margin: 0 auto; max-width: 170px;">
             <div class="mobile-mock-visual">
-              <img src="${esc(mobileImgVal)}" alt="معاينة كارت الموبايل" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100\\' height=\\'100\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%23080c25\\'/><text x=\\'50%\\' y=\\'50%\\' fill=\\'%2394a3b8\\' dominant-baseline=\\'middle\\' text-anchor=\\'middle\\' font-size=\\'10\\'>صورة غير صالحة</text></svg>'">
+              <img src="${esc(mobileImgVal)}" alt="معاينة كارت الموبايل" loading="lazy" data-preview-image>
             </div>
             <div class="mobile-mock-body">
               <div class="mobile-mock-title" dir="auto">${esc(serviceName)}</div>

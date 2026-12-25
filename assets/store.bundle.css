@@ -7707,6 +7707,10 @@ align-items: flex-start;
 padding: 16px 12px;
 }
 }
+.order-price-alert { display:block; margin-top:6px; padding:6px 8px; max-width:220px; border:1px solid #f59e0b; border-radius:8px; background:#f59e0b1f; color:#fcd34d; font-size:.75rem; font-weight:700; line-height:1.6; }
+html[data-theme="light"] .order-price-alert { background:#fff4d6; color:#7a4b00; }
+.preview-image-error { margin:0; padding:18px 10px; text-align:center; color:#fcd34d; font-weight:700; font-size:.8rem; }
+html[data-theme="light"] .preview-image-error { color:#7a4b00; }
 .design-panel-grid {
 display: grid;
 grid-template-columns: 1fr 1fr;
@@ -12823,6 +12827,10 @@ body.kd-m-hide-cat .mx-card-cat { display:none; }
 }
 @media (prefers-reduced-motion:reduce) { .mx-card-art, .mx-card-art img { transition:none; } .mx-card:hover .mx-card-art img { transform:none !important; } }
 html[data-theme="light"] body.mox-motion :is(.site-header,.site-footer) .brand:not(.has-custom-logo) img { padding:5px 10px; border-radius:12px; background:#141111; }
+@media (max-width:780px) {
+body.mox-motion .site-footer .footer-links > :is(a,button) { display:inline-flex; align-items:center; min-height:40px; padding-inline:6px; }
+body.mox-motion .site-footer .footer-links { gap:4px 12px; }
+}
 #serviceDialog {
 --o-red:#e3141b; --o-red-text:#ff6a6d; --o-red-soft:#e3141b24; --o-line:#3d3636; --o-line-strong:#5a5050;
 --o-bg:#141111; --o-card:#1f1b1b; --o-card-2:#282323; --o-ink:#fff; --o-text:#e9e6e6; --o-muted:#b9b1b1; --o-green:#4ade80; --o-green-soft:#4ade801f;

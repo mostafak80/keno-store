@@ -173,3 +173,9 @@ body.mox-motion .trust-section { padding-block:20px; }
 
 /* The logo has white lettering, so the light theme gives it a dark plate. */
 html[data-theme="light"] body.mox-motion :is(.site-header,.site-footer) .brand:not(.has-custom-logo) img { padding:5px 10px; border-radius:12px; background:#141111; }
+
+/* Footer links are easy to tap on phones */
+@media (max-width:780px) {
+  body.mox-motion .site-footer .footer-links > :is(a,button) { display:inline-flex; align-items:center; min-height:40px; padding-inline:6px; }
+  body.mox-motion .site-footer .footer-links { gap:4px 12px; }
+}

@@ -445,14 +445,14 @@
       const catInfo = CATEGORIES.find(c => c.id === secId) || { icon: '📦', label: secId };
       html += `
         <div class="texts-section-block" data-section-block="${secId}">
-          <div class="texts-section-header" onclick="this.parentElement.classList.toggle('collapsed')">
+          <div class="texts-section-header">
             <div class="texts-section-title-wrap">
               <span class="texts-section-icon">${catInfo.icon}</span>
               <h4 class="texts-section-title">${esc(catInfo.label)}</h4>
             </div>
             <div class="texts-section-meta">
               <span class="texts-pill-count">${items.length} نصوص</span>
-              <button type="button" class="texts-section-toggle-btn">▼</button>
+              <button type="button" class="texts-section-toggle-btn" aria-expanded="true" aria-label="طي أو فتح القسم">▼</button>
             </div>
           </div>
           <div class="texts-cards-grid">
@@ -463,6 +463,10 @@
     }
 
     list.innerHTML = html;
+    list.querySelectorAll('.texts-section-header').forEach(header => header.addEventListener('click', () => {
+      const collapsed = header.parentElement.classList.toggle('collapsed');
+      header.querySelector('.texts-section-toggle-btn').setAttribute('aria-expanded', String(!collapsed));
+    }));
     bindCardInputs();
   }
 

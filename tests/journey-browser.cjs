@@ -8,7 +8,7 @@ MoxFirebase.getOrders=()=>MoxOrderStore.getOrders();
 MoxFirebase.getOrder=id=>MoxOrderStore.getOrder(id);
 MoxFirebase.listReviews=async()=>[];
 MoxFirebase.listReviewSubmissions=async()=>[];
-MoxFirebase.getCurrentUser=()=>{try{return sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS?.[0]||Object.keys(MoxConfig.AUTHORIZED_ADMINS)[0]}:null}catch(_){return null}};
+MoxConfig.ADMIN_EMAILS=['owner@example.test'];MoxFirebase.getCurrentUser=()=>{try{return sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS[0]}:null}catch(_){return null}};
 MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderStore.saveOrder(order);return{success:true,cloud:false}};
 `;
 (async()=>{

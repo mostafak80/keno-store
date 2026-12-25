@@ -7,7 +7,7 @@ MoxFirebase.init=async()=>null;MoxFirebase.fetchLiveCatalog=async()=>null;
 MoxFirebase.loadDesignSettings=async()=>null;
 MoxFirebase.listReviews=async()=>[];MoxFirebase.listReviewSubmissions=async()=>[];
 MoxFirebase.getOrders=()=>MoxOrderStore.getOrders();
-MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS?.[0]||Object.keys(MoxConfig.AUTHORIZED_ADMINS)[0]}:null;
+MoxConfig.ADMIN_EMAILS=['owner@example.test'];MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS[0]}:null;
 `;
 (async()=>{
  const server=http.createServer((req,res)=>{

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { verifyFirebaseToken } from '../server/firebase-token.mjs';
-import handler from '../api/publish.js';
+import handler from '../api/publish.mjs';
 import fs from 'node:fs';
 const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
 const pem=publicKey.export({type:'spki',format:'pem'});

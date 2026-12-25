@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');
 const mock=`
 window.__careEvents=[];window.__careRequests=[];window.__tracking={};
 MoxFirebase.init=async()=>null;MoxFirebase.fetchLiveCatalog=async()=>null;MoxFirebase.listReviews=async()=>[];MoxFirebase.listReviewSubmissions=async()=>[];
-MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS[0]}:null;
+MoxConfig.ADMIN_EMAILS=['owner@example.test'];MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS[0]}:null;
 MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderStore.saveOrder(order);__tracking[order.trackingToken]=MoxCare.projection(order);MoxCare.remember({...order,cloud:true});return{success:true,cloud:true};};
 MoxFirebase.getOrders=()=>MoxOrderStore.getOrders();MoxFirebase.getOrder=id=>MoxOrderStore.getOrder(id);
 MoxFirebase.getTracking=async token=>{if(window.__offline)throw Error('offline');return __tracking[token]||null;};

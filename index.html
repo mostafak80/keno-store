@@ -645,7 +645,7 @@
       </a>
     </div>
 
-    <!-- Admin Login Layout (Dual Portal: Master PIN & Google) -->
+    <!-- Admin login: Google account only -->
     <div id="adminLogin" class="admin-portal-wrapper" hidden>
       <div class="admin-portal-card">
         <div class="admin-portal-badge">
@@ -655,36 +655,6 @@
           <span class="portal-tag">بوابة التحكم الآمنة</span>
           <h2 class="portal-title">MOX STORE Control Room</h2>
           <p class="portal-subtitle">لوحة الإدارة والتحكم الشامل في أسعار وخدمات MOX STORE.</p>
-        </div>
-
-        <!-- Master PIN Entry (100% Reliable Offline, Local & Server) -->
-        <form id="adminPinForm" class="admin-pin-form">
-          <div class="pin-field-wrapper">
-            <label for="adminPinInput" class="pin-label">رمز المرور السري للمدير</label>
-            <div class="pin-input-group">
-              <i data-icon="lock-keyhole" class="pin-icon"></i>
-              <input type="password" id="adminPinInput" class="admin-pin-input" placeholder="الرمز السري (الافتراضي: 2026)" autocomplete="current-password" required>
-              <button type="button" id="togglePinVisibilityBtn" class="pin-toggle-btn" aria-label="إظهار / إخفاء الرمز" title="إظهار / إخفاء الرمز">
-                <i data-icon="eye"></i>
-              </button>
-            </div>
-          </div>
-          
-          <div class="admin-remember-row">
-            <label class="remember-label">
-              <input type="checkbox" id="adminRememberMe" checked>
-              <span>تذكر تسجيل دخولي على هذا الجهاز</span>
-            </label>
-          </div>
-
-          <button type="submit" id="adminPinSubmitBtn" class="button button-red full-width admin-pin-btn">
-            <i data-icon="shield"></i>
-            <span>دخول لوحة التحكم</span>
-          </button>
-        </form>
-
-        <div class="portal-divider">
-          <span>أو الدخول بحساب Google المعتمد</span>
         </div>
 
         <button type="button" id="googleSignInBtn" class="button button-google-signin full-width">
