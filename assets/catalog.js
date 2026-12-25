@@ -1,6 +1,6 @@
 window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T00:57:25.764Z",
+  "updatedAt": "2026-12-25T06:34:57.000Z",
   "settings": {
     "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
@@ -2572,14 +2572,6 @@ window.MOX_CATALOG = {
           "available": true
         },
         {
-          "id": "ytp-3",
-          "label": "طالب",
-          "price": 80,
-          "group": "YouTube Premium — شهر",
-          "note": "",
-          "available": true
-        },
-        {
           "id": "ytp-4",
           "label": "Lite",
           "price": 80,
@@ -2629,7 +2621,6 @@ window.MOX_CATALOG = {
         "featuredPlanIds": [
           "ytp-1",
           "ytp-2",
-          "ytp-3",
           "ytp-4"
         ]
       },
@@ -3004,14 +2995,6 @@ window.MOX_CATALOG = {
           "id": "music-3",
           "label": "Family",
           "price": 195,
-          "group": "Spotify — شهر",
-          "note": "",
-          "available": true
-        },
-        {
-          "id": "music-4",
-          "label": "طالب",
-          "price": 60,
           "group": "Spotify — شهر",
           "note": "",
           "available": true
