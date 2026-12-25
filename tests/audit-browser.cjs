@@ -21,13 +21,13 @@ MoxFirebase.saveDesignSettings=async()=>false;
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(8000);
  const load=async()=>{await page.goto(url);await page.locator('#serviceGrid .service-card').first().waitFor();await page.evaluate(()=>{MoxOrder.openWhatsApp=()=>true;});};
  const open=async()=>page.locator('#serviceGrid [data-service="pubg"],#picksGrid [data-open-service="pubg"]').last().click();
- const review=async()=>{await page.locator('#serviceNext').click();await page.locator('#fulfill-player-id').fill('٥١٢٣٤٥٦٧٨٩');await page.locator('#serviceNext').click();await page.locator('#reviewConfirmed').check();};
+ const review=async()=>{await page.locator('#fulfill-player-id').fill('٥١٢٣٤٥٦٧٨٩');};
  await load();await open();await review();
  await page.evaluate(()=>{const next=structuredClone(MOX_CATALOG);next.updatedAt='2099-01-01T00:00:00.000Z';next.services.find(s=>s.id==='pubg').plans[0].price=999;__hydrate(next);});
- await page.waitForFunction(()=>document.querySelector('#serviceDialog').dataset.step==='1');
- await page.locator('#serviceNext').click();assert.equal(await page.locator('#fulfill-player-id').inputValue(),'5123456789');await page.locator('#serviceNext').click();
- assert.equal(await page.locator('#reviewConfirmed').isChecked(),false);await page.locator('#orderButton').click();assert.equal(await page.evaluate(()=>window.__saved),undefined);
- await page.locator('#reviewConfirmed').check();await page.locator('#orderButton').click();await page.waitForFunction(()=>window.__saved);assert.equal(await page.evaluate(()=>__saved.total),999);
+ // A live price change refreshes the open sheet, keeps the typed ID and never sends the old price.
+ await page.waitForFunction(()=>document.querySelector('#selectedPrice').textContent.includes('999'));
+ assert.equal(await page.locator('#fulfill-player-id').inputValue(),'٥١٢٣٤٥٦٧٨٩');assert.equal(await page.evaluate(()=>window.__saved),undefined);
+ await page.locator('#orderButton').click();await page.waitForFunction(()=>window.__saved);assert.equal(await page.evaluate(()=>__saved.total),999);assert.equal(await page.evaluate(()=>__saved.items[0].fulfillment[0].value),'5123456789');
  await load();await open();await review();await page.locator('#addToCartBtn').click();
  await page.evaluate(()=>{const next=structuredClone(MOX_CATALOG);next.updatedAt='2099-01-01T00:00:00.000Z';next.services.find(s=>s.id==='pubg').available=false;__hydrate(next);});
  await page.waitForFunction(()=>document.querySelectorAll('.cart-item-card').length===0);assert.equal(await page.locator('#cartSubmitOrderBtn').isVisible(),false);await page.locator('#closeCartBtn').click();

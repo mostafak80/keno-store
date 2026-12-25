@@ -39,29 +39,30 @@ MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderSt
   }
   await page.evaluate(()=>{MoxOrder.openWhatsApp=url=>{window.__wa=url;return true;};});
   const open=async()=>{await page.locator('#picksGrid [data-open-service="pubg"]').click();await page.locator('#serviceDialog').waitFor();};
-  const fill=async id=>{await page.locator('#serviceNext').click();await page.locator('#fulfill-player-id').fill(id);await page.locator('#serviceNext').click();await page.locator('#reviewConfirmed').check();};
+  const fill=async id=>{await page.locator('#fulfill-player-id').fill(id);};
   await open();
-  assert.equal(await page.locator('#accountInfoSection').isVisible(),false);
-  assert.equal(await page.locator('#paymentSelectionSection').isVisible(),false);
-  assert.equal(await page.locator('#orderButton').isVisible(),false);
+  // One page: offers, details, payment and the summary are all there from the start.
+  for(const id of ['#planSelectionSection','#accountInfoSection','#paymentSelectionSection','#orderButton'])assert.equal(await page.locator(id).isVisible(),true,id);
+  assert.equal(await page.locator('#dialogOrderFooter').getAttribute('data-ready'),'false');
   const collapsed=await page.locator('.plan-option:visible').count();
   await page.locator('#allPlans').click();assert.ok(await page.locator('.plan-option:visible').count()>collapsed);
-  await page.locator('#planBudget').fill('1');assert.equal(await page.locator('.plan-option:visible').count(),0);assert.equal(await page.locator('#serviceNext').isDisabled(),true);
-  await page.locator('#planBudget').fill('');await page.locator('#serviceNext').click();
-  await page.locator('#serviceNext').click();assert.equal(await page.locator('#accountInfoSection').isVisible(),true);
+  await page.locator('#planBudget').fill('1');assert.equal(await page.locator('.plan-option:visible').count(),0);assert.match(await page.locator('#planFilterStatus').textContent(),/مفيش عروض/);
+  await page.locator('#planBudget').fill('');
+  await page.locator('label[data-plan-id="pubg-4"]').click();
+  assert.equal(await page.locator('#selectedPrice').textContent(),await page.locator('#footerDisplayPrice').textContent());
+  // Without the required ID nothing is sent and the field gets the focus.
+  await page.locator('#orderButton').click();assert.equal(await page.evaluate(()=>window.__savedOrder),undefined);assert.equal(await page.evaluate(()=>document.activeElement.id),'fulfill-player-id');
   await page.locator('#fulfill-player-id').fill('5123456789');
-  await page.locator('#servicePrev').click();await page.locator('#serviceNext').click();assert.equal(await page.locator('#fulfill-player-id').inputValue(),'5123456789');
-  await page.locator('#serviceNext').click();assert.match(await page.locator('#serviceReview').textContent(),/5123456789/);
+  assert.equal(await page.locator('#dialogOrderFooter').getAttribute('data-ready'),'true');
+  assert.match(await page.locator('#serviceReview').textContent(),/5123456789/);
   for(const card of await page.locator('#dialogPaymentMethods .payment-card').all()){
     await card.locator('.payment-card-header').click();assert.equal(await card.locator('input').isChecked(),true);
     assert.ok(await page.locator('#dialogPaymentMethods .payment-details-drawer.open').count()<=1);
   }
-  await page.locator('#orderButton').click();assert.equal(await page.evaluate(()=>window.__wa),undefined);
-  await page.locator('#reviewConfirmed').check();
   await page.screenshot({path:path.join(shots,'desktop-review.png')});
   await page.locator('#orderButton').click();await page.waitForFunction(()=>window.__savedOrder);
   assert.match(await page.evaluate(()=>decodeURIComponent(window.__wa)),/5123456789/);
-  assert.equal(await page.evaluate(()=>__savedOrder.items[0].fulfillment[0].value),'5123456789');
+  assert.equal(await page.evaluate(()=>__savedOrder.items[0].fulfillment[0].value),'5123456789');assert.equal(await page.evaluate(()=>__savedOrder.items[0].planId),'pubg-4');
   assert.equal(await page.evaluate(()=>__savedOrder.reviewToken.length),48);
   // Duplicate package, different account: two independent cart lines, no merging.
   for(const id of ['11111111','22222222']){await open();await fill(id);await page.locator('#addToCartBtn').click();await page.locator('#closeCartBtn').click();}
@@ -96,8 +97,8 @@ MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderSt
   await page.locator('#settingsForm button[type="submit"]').click();
   assert.ok(Object.values(await page.evaluate(()=>getAdminDraft().settings.content)).includes('محتوى قابل للتعديل'));
   // Preview uses draft schema and media; inputs are not thrown away by navigation.
-  await page.locator('#previewDraft').click();await open();assert.equal(await page.locator('#serviceListen').isEnabled(),true);
-  await page.locator('#serviceNext').click();assert.equal(await page.locator('#accountStepTitle').textContent(),'بيانات شحن تجريبية');assert.equal(await page.locator('.field-help summary').count(),1);
+  await page.locator('#previewDraft').click();await open();assert.equal(await page.locator('[data-step-audio="0"]').isVisible(),true);assert.equal(await page.locator('[data-step-audio="1"]').isVisible(),false);
+  assert.equal(await page.locator('#accountStepTitle').textContent(),'بيانات شحن تجريبية');assert.equal(await page.locator('.field-help summary').count(),1);
   await page.locator('[data-close-dialog="serviceDialog"]').first().click();
   for(const width of [320,390,768,1440]){
     await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'page overflow '+width);
@@ -120,6 +121,6 @@ MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderSt
   const rp=await reduced.newPage();rp.on('pageerror',e=>errors.push(e.message));await rp.goto('http://127.0.0.1:'+server.address().port);
   await rp.locator('#themeToggle').click();assert.equal(await rp.getAttribute('html','data-theme'),'light');
   assert.equal(await rp.locator('#heroFeature').evaluate(el=>getComputedStyle(el).animationName),'none');await reduced.close();
-  assert.deepEqual(errors,[]);console.log('PASS: 3 steps, validation, budget, separate cart accounts, order payload, admin save, content, preview, 4 viewport sizes, no page errors.');
+  assert.deepEqual(errors,[]);console.log('PASS: one-page order, validation, budget, separate cart accounts, order payload, admin save, content, preview, 4 viewport sizes, no page errors.');
  }catch(e){console.error(e);process.exitCode=1;}finally{await browser.close();server.close();}
 })();

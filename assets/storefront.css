@@ -143,42 +143,17 @@ body.mox-motion {
 .mox-motion .category-tabs button { background: var(--paper); color: var(--muted); border: 1px solid var(--line); border-radius: 9px; min-height: 42px; padding: 8px 14px; font-size: 11px; }
 .mox-motion .category-tabs button[aria-pressed="true"] { background: #ff3d41 !important; color: var(--ink) !important; border-color: #ff3d41; }
 .mox-motion .category-tabs button[aria-pressed="true"] .icon { color: inherit; }
-.mox-motion .category-count { background: #ffffff12; font-size: 10px; }
-.mox-motion .category-tabs button[aria-pressed="true"] .category-count { background: #0001; color: var(--ink); }
 .mox-motion .results-meta { padding-block: 12px; color: var(--muted); font-size: 11px; }
 .mox-motion .results-meta h3 { font-size: 14px !important; }
 .mox-motion .service-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
 .mox-motion .service-card { background: var(--paper); border: 1px solid #ffffff12; border-radius: 16px; box-shadow: none; overflow: hidden; transition: transform .25s var(--motion-ease), border-color .25s; }
 .mox-motion .service-card:hover { transform: translateY(-5px); border-color: #ffffff40; box-shadow: 0 14px 30px #0003; }
-.mox-motion .card-visual { min-height: 134px; height: 134px; padding: 20px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; overflow: hidden; background: var(--paper); }
-.mox-motion .card-visual.tone-gold { background: #423c24; color: #f74549; }
-.mox-motion .card-visual.tone-red { background: #49232b; color: #ff9c9f; }
-.mox-motion .card-visual.tone-green { background: #203d34; color: #b3d9c4; }
-.mox-motion .card-visual.tone-blue { background: #383131; color: #a8c9e8; }
-.mox-motion .card-visual.tone-orange { background: #493022; color: #f4c8a0; }
-.mox-motion .card-visual.tone-dark { background: #322c2c; color: #cdd0d9; }
-.mox-motion .card-visual > .icon { width: 46px; height: 46px; opacity: .8; stroke-width: 1.1; flex-shrink: 0; }
-.mox-motion .card-mark { position: static; font-family: Arial,var(--font); font-weight: 900; font-size: 27px; letter-spacing: -.7px; color: inherit; opacity: 1; overflow-wrap: anywhere; line-height: 1.2; text-align: end; }
-.mox-motion .card-badge { inset-block-start: 9px; inset-inline-end: 10px; background: #111a; color: var(--ink); font-size: 9px; padding: 3px 7px; border: 1px solid #ffffff1a; box-shadow: none; }
-.mox-motion .card-visual:has(.card-badge) { padding-top: 32px; }
-.mox-motion .card-visual.has-image { background: var(--paper); padding: 12px; }
-.mox-motion .card-visual.has-image .service-image { width: 100%; height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; }
-.mox-motion .card-visual.has-image::after { display: none; }
-.mox-motion .card-body { padding: 16px; }
-.mox-motion .card-category { font-size: 9px; gap: 6px; margin-bottom: 10px; }
-.mox-motion .plans-count-tag, .mox-motion .featured-tag { font-size: 8px; padding: 1px 5px; }
-.mox-motion .featured-tag { color: #ee4f52; background: #ff3d4110; }
+.mox-motion .plans-count-tag { font-size: 8px; padding: 1px 5px; }
 .mox-motion .service-card h3 { font-size: 16px !important; margin: 0 0 7px; line-height: 1.6; }
 .mox-motion .card-description { font-size: 11px !important; line-height: 1.9 !important; color: var(--muted); min-height: 42px; }
-.mox-motion .card-footer { gap: 8px; padding-top: 14px; margin-top: 14px; flex-wrap: wrap; }
 .mox-motion .card-price > span { color: var(--muted); font-size: 10px; }
 .mox-motion .card-price strong { font-size: 23px; font-weight: 850; color: var(--ink); }
 .mox-motion .card-price small { color: var(--muted); font-size: 10px; }
-.mox-motion .card-price .quote-price { font-size: 17px; }
-.mox-motion .original-price { color: var(--muted); font-size: 10px; }
-.mox-motion .saving-badge { font-size: 9px; color: #d0daba; background: #5269382b; }
-.mox-motion .card-action-indicator { color: #ee4f52; font-size: 10px; gap: 5px; }
-.mox-motion .card-action-indicator .icon { width: 15px; }
 .mox-motion .custom-banner { background: var(--paper); border: 1px solid #ff3d4128; border-radius: 16px; padding: 28px; margin-top: 28px; }
 .mox-motion .custom-banner h3 { font-size: 17px !important; }
 .mox-motion .custom-banner p { font-size: 12px !important; color: var(--muted); }
@@ -330,16 +305,8 @@ html.motion-paused { scroll-behavior: auto !important; }
   .mox-motion .catalog-toolbar .sort-label { justify-self: end; }
   .mox-motion .sort-label select { min-height: 40px; width: auto; font-size: 11px; }
   .mox-motion .service-grid { gap: 10px; }
-  .mox-motion .card-visual { height: 108px; min-height: 108px; padding: 14px; gap: 7px; }
-  .mox-motion .card-visual > .icon { width: 30px; height: 30px; }
-  .mox-motion .card-mark { font-size: 23px; }
-  .mox-motion .card-body { padding: 12px; }
-  .mox-motion .card-category { font-size: 9px; margin-bottom: 7px; }
-  .mox-motion .featured-tag { display: none; }
   .mox-motion .service-card h3 { font-size: 13px !important; }
   .mox-motion .card-description { font-size: 10px !important; }
-  .mox-motion .card-footer { display: flex; align-items: start; flex-direction: column; margin-top: 10px; padding-top: 12px; }
-  .mox-motion .card-action-indicator { width: 100%; justify-content: space-between; padding-top: 4px; min-height: 26px; }
   .mox-motion .card-price strong { font-size: 23px; }
   .mox-motion .payment-showcase { padding: 22px 16px; gap: 20px; margin-bottom: 40px; }
   .mox-motion .payment-showcase-grid { gap: 8px; }
@@ -375,7 +342,5 @@ html.motion-paused { scroll-behavior: auto !important; }
     min-width:0; width:100%; min-height:48px; justify-content:flex-start;
     white-space:normal; text-align:start; gap:8px; padding:10px 14px;
   }
-  body.mox-motion:not(.kd-preview-mobile) #categoryTabs .icon,
-  body.mox-motion:not(.kd-preview-mobile) #categoryTabs .category-count { flex-shrink:0; }
-  body.mox-motion:not(.kd-preview-mobile) #categoryTabs .category-count { margin-inline-start:auto; }
+  body.mox-motion:not(.kd-preview-mobile) #categoryTabs .icon { flex-shrink:0; }
 }

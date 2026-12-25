@@ -224,32 +224,6 @@ input::placeholder, textarea::placeholder {
   box-shadow: var(--shadow-md) !important;
 }
 
-.category-count {
-  background-image: initial !important;
-  background-position-x: initial !important;
-  background-position-y: initial !important;
-  background-size: initial !important;
-  background-repeat: initial !important;
-  background-attachment: initial !important;
-  background-origin: initial !important;
-  background-clip: initial !important;
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: var(--muted-light) !important;
-}
-
-.category-tabs button[aria-pressed="true"] .category-count {
-  background-image: initial !important;
-  background-position-x: initial !important;
-  background-position-y: initial !important;
-  background-size: initial !important;
-  background-repeat: initial !important;
-  background-attachment: initial !important;
-  background-origin: initial !important;
-  background-clip: initial !important;
-  background-color: rgba(225, 29, 72, 0.2) !important;
-  color: rgb(253, 164, 175) !important;
-}
-
 .service-card {
   position: relative;
   box-shadow: var(--shadow-sm) !important;
@@ -263,42 +237,6 @@ input::placeholder, textarea::placeholder {
 .service-card:hover {
   transform: translateY(-4px) !important;
   box-shadow: var(--shadow-lg) !important;
-}
-
-.service-card.is-featured {
-  border-top-color: rgba(245, 158, 11, 0.35) !important;
-  border-right-color: rgba(245, 158, 11, 0.35) !important;
-  border-bottom-color: rgba(245, 158, 11, 0.35) !important;
-  border-left-color: rgba(245, 158, 11, 0.35) !important;
-}
-
-.service-card.is-featured:hover {
-  border-top-color: rgba(245, 158, 11, 0.6) !important;
-  border-right-color: rgba(245, 158, 11, 0.6) !important;
-  border-bottom-color: rgba(245, 158, 11, 0.6) !important;
-  border-left-color: rgba(245, 158, 11, 0.6) !important;
-}
-
-.card-visual.has-image {
-}
-
-.card-visual.has-image::after {
-  content: "";
-  position: absolute;
-  top: 0px;
-  right: 0px;
-  bottom: 0px;
-  left: 0px;
-  background-image: linear-gradient(transparent 65%, rgba(30, 26, 26, 0.9) 100%);
-  background-position-x: initial;
-  background-position-y: initial;
-  background-size: initial;
-  background-repeat: initial;
-  background-attachment: initial;
-  background-origin: initial;
-  background-clip: initial;
-  background-color: initial;
-  pointer-events: none;
 }
 
 .tone-red {
@@ -481,92 +419,8 @@ input::placeholder, textarea::placeholder {
   border-image-repeat: stretch !important;
 }
 
-.card-category {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-
-.card-category > span:first-child {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 12px;
-  margin-top: auto;
-}
-
 .card-price > span {
   display: block;
-}
-
-.card-action-indicator {
-  display: inline-flex;
-  align-items: center;
-  row-gap: 6px;
-  column-gap: 6px;
-  color: var(--red);
-  padding-top: 6px;
-  padding-right: 12px;
-  padding-bottom: 6px;
-  padding-left: 12px;
-}
-
-.service-card:hover .card-action-indicator {
-  color: var(--ink);
-  transform: translateX(-3px);
-}
-
-.card-action-indicator svg {
-  width: 14px;
-  height: 14px;
-  stroke-width: 2.2;
-}
-
-.unavailable-badge {
-  display: inline-flex;
-  align-items: center;
-  row-gap: 5px;
-  column-gap: 5px;
-  padding-top: 3px;
-  padding-right: 9px;
-  padding-bottom: 3px;
-  padding-left: 9px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  background-image: initial !important;
-  background-position-x: initial !important;
-  background-position-y: initial !important;
-  background-size: initial !important;
-  background-repeat: initial !important;
-  background-attachment: initial !important;
-  background-origin: initial !important;
-  background-clip: initial !important;
-  background-color: rgba(245, 158, 11, 0.15) !important;
-  border-top-width: 1px !important;
-  border-right-width: 1px !important;
-  border-bottom-width: 1px !important;
-  border-left-width: 1px !important;
-  border-top-style: solid !important;
-  border-right-style: solid !important;
-  border-bottom-style: solid !important;
-  border-left-style: solid !important;
-  border-top-color: rgba(245, 158, 11, 0.35) !important;
-  border-right-color: rgba(245, 158, 11, 0.35) !important;
-  border-bottom-color: rgba(245, 158, 11, 0.35) !important;
-  border-left-color: rgba(245, 158, 11, 0.35) !important;
-  border-image-source: none !important;
-  border-image-slice: 100% !important;
-  border-image-width: 1 !important;
-  border-image-outset: 0 !important;
-  border-image-repeat: stretch !important;
-  color: rgb(251, 36, 40) !important;
 }
 
 .service-card.is-unavailable {
@@ -574,24 +428,6 @@ input::placeholder, textarea::placeholder {
   border-right-color: rgba(245, 158, 11, 0.25) !important;
   border-bottom-color: rgba(245, 158, 11, 0.25) !important;
   border-left-color: rgba(245, 158, 11, 0.25) !important;
-}
-
-.service-card.is-unavailable .card-visual .service-image {
-  filter: grayscale(40%) contrast(90%);
-  opacity: 0.8;
-}
-
-.service-card.is-unavailable .card-action-indicator {
-  background-image: initial;
-  background-position-x: initial;
-  background-position-y: initial;
-  background-size: initial;
-  background-repeat: initial;
-  background-attachment: initial;
-  background-origin: initial;
-  background-clip: initial;
-  background-color: rgba(245, 158, 11, 0.12);
-  color: rgb(251, 36, 40);
 }
 
 .how-section {
@@ -668,27 +504,6 @@ dialog::backdrop {
   backdrop-filter: blur(6px) !important;
 }
 
-.service-dialog {
-  border-top-width: 1px !important;
-  border-right-width: 1px !important;
-  border-bottom-width: 1px !important;
-  border-left-width: 1px !important;
-  border-top-style: solid !important;
-  border-right-style: solid !important;
-  border-bottom-style: solid !important;
-  border-left-style: solid !important;
-  border-top-color: rgba(255, 255, 255, 0.12) !important;
-  border-right-color: rgba(255, 255, 255, 0.12) !important;
-  border-bottom-color: rgba(255, 255, 255, 0.12) !important;
-  border-left-color: rgba(255, 255, 255, 0.12) !important;
-  border-image-source: none !important;
-  border-image-slice: 100% !important;
-  border-image-width: 1 !important;
-  border-image-outset: 0 !important;
-  border-image-repeat: stretch !important;
-  box-shadow: var(--shadow-xl) !important;
-}
-
 .service-checkout-header {
 }
 
@@ -698,14 +513,6 @@ dialog::backdrop {
 
 .dialog-service-desc {
   color: var(--muted) !important;
-}
-
-.step-number-badge {
-  color: var(--ink) !important;
-}
-
-.step-title {
-  color: var(--ink) !important;
 }
 
 .plan-card {
@@ -732,11 +539,6 @@ dialog::backdrop {
   color: var(--ink) !important;
 }
 
-.plan-card .plan-price {
-  font-weight: 900;
-  color: var(--ink) !important;
-}
-
 .payment-method-card {
   color: var(--ink) !important;
 }
@@ -757,7 +559,7 @@ dialog::backdrop {
   box-shadow: 0 0 0 1px var(--green) !important;
 }
 
-.service-order-proof-notice, .order-whatsapp-notice {
+.service-order-proof-notice {
   display: flex;
   align-items: flex-start;
   row-gap: 12px;
@@ -795,36 +597,18 @@ dialog::backdrop {
   border-image-repeat: stretch !important;
 }
 
-.service-order-proof-notice .notice-icon, .order-whatsapp-notice .notice-icon {
-  width: 22px;
-  height: 22px;
-  color: var(--green);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.service-order-proof-notice .notice-content, .order-whatsapp-notice .notice-text {
+.service-order-proof-notice .notice-content {
   flex-grow: 1;
   flex-shrink: 1;
   flex-basis: 0%;
 }
 
-.service-order-proof-notice .notice-title, .order-whatsapp-notice .notice-text strong {
+.service-order-proof-notice .notice-title {
   display: block;
   font-size: 0.875rem;
   font-weight: 800;
   color: rgb(134, 239, 172);
   margin-bottom: 3px;
-}
-
-.service-order-proof-notice .notice-text, .order-whatsapp-notice .notice-text span {
-  font-size: 0.8rem;
-  color: var(--muted);
-  line-height: 1.6;
-  margin-top: 0px;
-  margin-right: 0px;
-  margin-bottom: 0px;
-  margin-left: 0px;
 }
 
 .checkout-actions-container {

@@ -505,7 +505,6 @@
       <button type="button" data-category="${esc(c.id)}" aria-pressed="${c.id === category}">
         <span class="category-symbol" aria-hidden="true">${icon(c.icon)}</span>
         <span class="category-name">${esc(c.name)}</span>
-        <span class="category-count">${c.count}</span>
       </button>
     `).join('');
 
@@ -631,6 +630,29 @@
     renderCart();
   }
 
+  function serviceCardHtml(s, categoryName) {
+    const minPrice = SearchEngine.minPrice(s);
+    const minPlan = (s.plans || []).find(p => p.available && p.price === minPrice);
+    const several = new Set((s.plans || []).filter(p => p.available).map(p => p.price)).size > 1;
+    const image = s.mobileImage || s.image || window.MoxServiceArt?.mobile(s.id) || '';
+    const isUnavailable = s.available === false || s.status === 'unavailable';
+    const badge = isUnavailable ? '<span class="mx-card-badge">غير متاح حاليًا</span>'
+      : s.badge && s.id !== 'pubg' ? `<span class="mx-card-badge">${esc(s.badge)}</span>` : '';
+    const discount = minPlan && hasPlanDiscount(s, minPlan) ? `<del>${money(minPlan.originalPrice)}</del>` : '';
+    const price = minPrice === null
+      ? `<strong class="is-quote">${s.plans?.length ? 'غير متاحة حاليًا' : 'حسب الطلب'}</strong>`
+      : `${several ? '<span>من</span> ' : ''}<strong><bdi>${money(minPrice)}</bdi></strong> <small>ج.م</small>${discount}`;
+    return `
+      <article class="service-card mx-card ${isUnavailable ? 'is-unavailable' : ''}" data-open-service="${esc(s.id)}" role="button" tabindex="0" aria-label="${esc('عرض وتفاصيل خدمة ' + s.name)}">
+        <div class="mx-card-art">${badge}${image ? `<img src="${esc(image)}" alt="" width="480" height="480" loading="lazy" decoding="async">` : icon(s.icon)}</div>
+        <div class="mx-card-body">
+          <span class="mx-card-cat">${esc(categoryName)}</span>
+          <h3>${serviceNameHtml(s.name)}</h3>
+          <p class="mx-card-price">${price}</p>
+        </div>
+      </article>`;
+  }
+
   function renderGrid() {
     const data = viewData();
     const services = SearchEngine.filter(data, { query, category, sort });
@@ -651,79 +673,22 @@
     const grid = $('serviceGrid');
     if (!grid) return;
 
-    grid.innerHTML = services.map(s => {
-      const minPrice = SearchEngine.minPrice(s);
-      const entryPlan = (s.plans || []).find(p => p.available && p.price === minPrice);
-      const cat = data.categories.find(c => c.id === s.category);
-      const toneClass = `tone-${s.color || 'red'}`;
-
-      const hasImage = Boolean(s.image || window.MoxServiceArt?.desktop(s.id));
-      const resolvedImage = s.image || window.MoxServiceArt?.desktop(s.id) || '';
-      const desktopVisualHtml = resolvedImage
-        ? `<img class="service-image" src="${esc(resolvedImage)}" alt="${esc(s.name)}" loading="lazy" decoding="async" ${ImageUtils.getFallbackAttr?.() || ''}><span class="fallback-icon" style="display:none;">${icon(s.icon)}</span>`
-        : `${icon(s.icon)}<span class="card-mark" dir="auto">${esc(s.mark || 'MOX')}</span>`;
-
-      const visualHtml = `
-        <div class="desktop-card-visual" aria-hidden="true">${desktopVisualHtml}</div>
-        ${window.MoxMobileUI?.artwork(s) || ''}
-      `;
-
-      // Check for lowest price plan with discount
-      let priceDisplayHtml = '';
-      if (minPrice !== null) {
-        const minPlan = (s.plans || []).find(p => p.price === minPrice && p.available);
-        if (hasPlanDiscount(s, minPlan)) {
-          const saving = Math.round((minPlan.originalPrice - minPrice) * 100) / 100;
-          priceDisplayHtml = `
-            <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;">
-              <strong><bdi>${money(minPrice)}</bdi> <small>جنيه</small></strong>
-              <del class="original-price">${money(minPlan.originalPrice)}</del>
-              <span class="saving-badge">وفر ${money(saving)} ج.م</span>
-            </div>
-          `;
-        } else {
-          priceDisplayHtml = `<strong><bdi>${money(minPrice)}</bdi> <small>جنيه</small></strong>`;
-        }
-      } else {
-        priceDisplayHtml = `<strong class="quote-price">${s.plans?.length ? 'غير متاحة حاليًا' : 'حسب الطلب'}</strong>`;
-      }
-
-      const isUnavailable = s.available === false || s.status === 'unavailable';
-      let badgeHtml = '';
-      if (isUnavailable) {
-        badgeHtml = '<span class="card-badge unavailable-badge">غير متاح حاليًا</span>';
-      } else if (s.badge && s.id !== 'pubg') {
-        badgeHtml = `<span class="card-badge">${esc(s.badge)}</span>`;
-      }
-
+    const catName = id => data.categories.find(c => c.id === id)?.name || '';
+    // The full catalog reads as one shelf per category; a filter, search or sort shows one plain grid.
+    const shelves = category === 'all' && !query.trim() && sort === 'featured';
+    grid.classList.toggle('mx-shelves', shelves);
+    grid.innerHTML = shelves ? data.categories.map(c => {
+      const items = services.filter(s => s.category === c.id);
+      if (!items.length) return '';
       return `
-        <article class="service-card ${isUnavailable ? 'is-unavailable' : ''} ${s.featured ? 'is-featured' : ''}" data-open-service="${esc(s.id)}" role="button" tabindex="0" aria-label="${esc('عرض وتفاصيل خدمة ' + s.name)}">
-          <div class="card-visual ${hasImage ? 'has-image' : toneClass}">
-            ${badgeHtml}
-            ${visualHtml}
+        <section class="mx-shelf" aria-labelledby="shelf-${esc(c.id)}">
+          <div class="mx-shelf-head">
+            <h3 id="shelf-${esc(c.id)}"><span class="mx-shelf-icon" aria-hidden="true">${icon(c.icon)}</span>${esc(c.name)} <small>${items.length}</small></h3>
+            ${items.length > 3 ? `<button type="button" class="mx-shelf-all" data-show-category="${esc(c.id)}" aria-label="${esc('عرض كل خدمات ' + c.name)}">عرض الكل ${icon('arrow-left')}</button>` : ''}
           </div>
-          <div class="card-body">
-            <div class="card-category">
-              <span>${esc(cat?.name || '')}</span>
-              ${s.plans?.length ? `<span class="plans-count-tag">${s.plans.length} عروض</span>` : ''}
-              ${s.featured ? '<span class="featured-tag">مختارات MOX</span>' : ''}
-            </div>
-            <h3 dir="auto"><span class="desktop-service-name">${serviceNameHtml(s.name)}</span><span class="mobile-service-name">${serviceNameHtml(s.name)}</span></h3>
-            <p class="card-description" dir="auto">${esc(s.description || 'خدمة رقمية فورية مع عروض متعددة وضمان كامل.')}</p>
-            <div class="card-footer">
-              <div class="card-price">
-                <span>${minPrice === null ? 'السعر' : esc(entryPlan?.label || 'تبدأ من')}</span>
-                ${priceDisplayHtml}
-              </div>
-              <span class="card-action-indicator" aria-hidden="true">
-                <span>${s.plans?.length ? 'تصفح الأسعار' : 'طلب السعر'}</span>
-                ${icon('arrow-left')}
-              </span>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
+          <div class="mx-rail">${items.map(s => serviceCardHtml(s, c.name)).join('')}</div>
+        </section>`;
+    }).join('') : services.map(s => serviceCardHtml(s, catName(s.category))).join('');
     window.MoxStorefront?.refresh();
     window.MoxMobileUI?.refresh(data);
     window.MoxCare?.refresh(data);
@@ -749,6 +714,12 @@
     });
     renderGrid();
     window.MoxStorefront?.scrollToServices();
+  });
+
+  $('serviceGrid')?.addEventListener('click', event => {
+    const all = event.target.closest('[data-show-category]');
+    if (!all) return;
+    [...$('categoryTabs').querySelectorAll('[data-category]')].find(b => b.dataset.category === all.dataset.showCategory)?.click();
   });
 
   function resetFilters() {
@@ -780,7 +751,6 @@
   function ensureServiceCurrent() {
     const service = viewData().services.find(s => s.id === selectedService);
     if (!service) {
-      $('reviewConfirmed').checked = false;
       toast('الخدمة لم تعد متاحة. بياناتك محفوظة في هذه النافذة للمراجعة.');
       return false;
     }
@@ -796,7 +766,6 @@
       return false;
     }
     if (!OrderUtils.isAvailable(service) || (service.plans.length && !service.plans.some(p => p.id === selectedPlan && p.available))) {
-      $('reviewConfirmed').checked = false;
       toast('الخدمة أو العرض غير متاح حاليًا. اختار عرضًا متاحًا قبل المتابعة.');
       return false;
     }
@@ -842,87 +811,43 @@
     const categoryObj = data.categories.find(c => c.id === service.category);
     const categoryName = categoryObj?.name || 'خدمات MOX';
 
-    if ($('serviceDialogTitle')) $('serviceDialogTitle').textContent = service.name;
+    if ($('serviceDialogTitle')) $('serviceDialogTitle').innerHTML = serviceNameHtml(service.name);
     if ($('summaryServiceName')) $('summaryServiceName').textContent = service.name;
     if ($('dialogCategory')) $('dialogCategory').textContent = categoryName;
     if ($('dialogDescription')) $('dialogDescription').textContent = service.description || '';
 
     const premBadge = $('servicePremiumBadge');
     if (premBadge) {
-      premBadge.hidden = service.id === 'pubg';
-      premBadge.textContent = service.badge || (service.featured ? '⭐ مختارات MOX الحصرية' : '🔥 الأكثر طلباً وشعبية');
+      premBadge.hidden = !service.badge;
+      premBadge.textContent = service.badge || '';
     }
-
-    // Hero Banner: Hidden to maximize view area so customer doesn't have to scroll up and down
-    const bannerContainer = $('serviceDialogBanner');
-    if (bannerContainer) {
-      bannerContainer.hidden = true;
-      bannerContainer.style.display = 'none';
-      bannerContainer.innerHTML = '';
-    }
+    if ($('serviceDialogBanner')) $('serviceDialogBanner').innerHTML = serviceArtHtml(service);
 
     // Service terms/notes
     const notesContainer = $('serviceNotes');
     if (notesContainer) {
       notesContainer.hidden = !service.notes || service.notes.length === 0;
-      notesContainer.innerHTML = '<details '+(matchMedia('(max-width:780px)').matches?'':'open')+'><summary class="service-notes-header"><i data-icon="alert-circle"></i><span>تنبيهات وملاحظات الخدمة</span></summary><ul>' + (service.notes || []).map(n => `<li>${esc(n)}</li>`).join('') + '</ul></details>';
+      notesContainer.innerHTML = '<details><summary><i data-icon="shield-check"></i><span>تفاصيل وشروط الخدمة</span></summary><ul>' + (service.notes || []).map(n => `<li>${esc(n)}</li>`).join('') + '</ul></details>';
     }
 
     // Plan selector groups
-    const groups = [...new Set((service.plans || []).map(p => p.group || 'العروض المتاحة'))];
     const planGroupsContainer = $('planGroups');
     if (planGroupsContainer) {
-      if (service.plans.length > 0) {
-        planGroupsContainer.innerHTML = groups.map(group => {
-          const groupPlans = service.plans.filter(p => (p.group || 'العروض المتاحة') === group);
-          return `
-          <fieldset class="plan-group">
-            <legend><i data-icon="sparkles"></i> ${esc(group)}</legend>
-            <div class="plan-grid">
-              ${groupPlans.map(p => {
-                const isSelected = selectedPlan === p.id;
-                const hasDiscount = hasPlanDiscount(service, p);
-                const savings = hasDiscount ? Math.round(p.originalPrice - p.price) : 0;
-                const discountPct = hasDiscount ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
-                return `
-                <label class="plan-option ${isSelected ? 'selected' : ''} ${hasDiscount ? 'has-discount' : ''}" data-plan-id="${esc(p.id)}">
-                  <input type="radio" name="customer-plan" value="${esc(p.id)}" ${isSelected ? 'checked' : ''} ${!p.available ? 'disabled' : ''}>
-                  <div class="plan-selection-indicator">
-                    <span class="plan-check-icon">${icon('check')}</span>
-                  </div>
-                  <div class="plan-card-body">
-                    <span class="plan-art" aria-hidden="true">${icon(service.id.startsWith('pubg') ? 'coins' : service.icon)}${service.id.startsWith('pubg') ? '<b>UC</b>' : ''}</span>
-                    <div class="plan-card-header plan-card-top">
-                      <span class="plan-label">${esc(p.label)}</span>
-                      ${hasDiscount ? `<span class="plan-discount-tag">وفر ${savings} ج.م</span>` : ''}
-                    </div>
-                    <div class="plan-price-row">
-                      <span class="plan-price"><bdi>${money(p.price)}</bdi> <small>ج.م</small></span>
-                      ${hasDiscount ? `<del class="plan-old-price"><bdi>${money(p.originalPrice)}</bdi></del>` : ''}
-                    </div>
-                    ${p.note ? `<span class="plan-note" title="${esc(p.note)}">${esc(p.note)}</span>` : ''}
-                    ${!p.available ? '<span class="plan-note out-of-stock">غير متاحة حاليًا</span>' : ''}
-                  </div>
-                </label>
-              `;
-              }).join('')}
-            </div>
-          </fieldset>
-        `;
-        }).join('') + '<p class="plan-selected-note" id="planSelectedNote" hidden></p>';
-        showSelectedPlanNote(service);
-      } else {
-        planGroupsContainer.innerHTML = `
-          <div class="custom-quote-notice">
-            <i data-icon="message-square"></i>
-            <span>هذه الخدمة تتطلب تسعيراً مخصصاً؛ اكتب مواصفاتك واطلب فوراً عبر واتساب.</span>
-          </div>
-        `;
-      }
+      const { groupOf, hints, layout } = window.MoxOffers;
+      const value = hints(service.plans);
+      const groups = [...new Set(service.plans.map(groupOf))];
+      planGroupsContainer.innerHTML = service.plans.length ? groups.map(group => {
+        const groupPlans = service.plans.filter(p => groupOf(p) === group);
+        return `
+          <fieldset class="plan-group" data-group="${esc(group)}">
+            <legend class="sr-only">${esc(group)}</legend>
+            <div class="mx-plans" data-layout="${layout(groupPlans)}">${groupPlans.map(p => planOptionHtml(service, p, value.get(p.id))).join('')}</div>
+          </fieldset>`;
+      }).join('') : `
+        <div class="mx-quote-notice"><i data-icon="messages-square"></i><span>السعر على حسب طلبك. اكتب التفاصيل وابعتها على واتساب، وهنرد عليك بالسعر قبل أي تحويل.</span></div>`;
     }
 
     // On-demand quote inputs
-    if ($('quoteFields')) $('quoteFields').hidden = service.plans.length > 0;
     if ($('quoteDetails')) $('quoteDetails').value = '';
     if ($('customerAccount')) $('customerAccount').value = '';
     if ($('orderNote')) $('orderNote').value = '';
@@ -938,20 +863,46 @@
       window.Icons.hydrate();
     }
     $('serviceDialog').showModal();
-    $('serviceDialog').querySelector('.checkout-scroll-body')?.scrollTo({ top: 0, behavior: 'instant' });
+    $('serviceOrderScroll')?.scrollTo({ top: 0, behavior: 'instant' });
     if (!adminOpen) window.MoxAnalytics?.viewService(service);
   }
 
   $('serviceDialog')?.addEventListener('click', event => {
+    if (event.target === $('serviceDialog')) { closeDialog('serviceDialog'); return; }
     const jump = event.target.closest('[data-checkout-jump]');
-    if (!jump) return;
-    const target = $(jump.dataset.checkoutJump);
-    if (!target || !$('serviceDialog').contains(target)) return;
+    const target = jump && $(jump.dataset.checkoutJump);
+    if (!target) return;
     target.setAttribute('tabindex', '-1');
-    const scroller = $('serviceDialog').querySelector('.checkout-scroll-body');
-    scroller.scrollTo({ top: scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 8, behavior: 'instant' });
+    target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     target.focus({ preventScroll: true });
   });
+
+  function serviceArtHtml(service) {
+    const src = service.mobileImage || service.image || window.MoxServiceArt?.mobile(service.id);
+    return src ? `<img src="${esc(src)}" alt="" decoding="async">` : `<span class="fallback-icon">${icon(service.icon)}</span>`;
+  }
+
+  function planOptionHtml(service, p, hint = {}) {
+    const discount = hasPlanDiscount(service, p) ? Math.round(p.originalPrice - p.price) : 0;
+    const selected = selectedPlan === p.id;
+    const details = [
+      hint.perMonth ? `<span>${money(Math.round(hint.perMonth))} ج.م في الشهر</span>` : '',
+      discount ? `<span class="mx-save">وفّر ${money(discount)} ج.م</span>` : '',
+      !discount && hint.saveAmount ? `<span class="mx-save">وفّر ${money(hint.saveAmount)} ج.م</span>` : '',
+      !discount && hint.savePct ? `<span class="mx-save" data-save-pct>وفّر ${hint.savePct}%</span>` : '',
+      p.note ? `<span class="plan-note">${esc(p.note)}</span>` : '',
+      p.available ? '' : '<span class="plan-note out-of-stock">غير متاح حاليًا</span>'
+    ].join('');
+    return `
+      <label class="plan-option ${selected ? 'selected' : ''} ${hint.best ? 'is-best' : ''}" data-plan-id="${esc(p.id)}">
+        <input type="radio" name="customer-plan" value="${esc(p.id)}" ${selected ? 'checked' : ''} ${p.available ? '' : 'disabled'}>
+        ${hint.best ? '<span class="mx-best">أوفر قيمة</span>' : ''}
+        <span class="mx-check" aria-hidden="true">${icon('check')}</span>
+        <span class="plan-label">${window.MoxOffers.textHtml(p.label)}</span>
+        <span class="mx-plan-info">${details}</span>
+        <span class="plan-price">${discount ? `<del><bdi>${money(p.originalPrice)}</bdi></del>` : ''}<strong><bdi>${money(p.price)}</bdi></strong> <small>ج.م</small></span>
+      </label>`;
+  }
 
   function updateSelectedPlan() {
     const service = MoxCheckout.active?.id === selectedService ? MoxCheckout.active : viewData().services.find(s => s.id === selectedService);
@@ -961,14 +912,14 @@
     const planName = plan
       ? plan.label
       : (service.plans.length ? 'اختار العرض المناسب' : 'سعر حسب مواصفات طلبك');
-    const priceText = plan ? `${money(plan.price)} جنيه` : (service.plans.length ? '0 جنيه' : 'حسب المواصفات');
+    const priceText = plan ? `${money(plan.price)} جنيه` : (service.plans.length ? '0 جنيه' : 'حسب الطلب');
 
     // Update Dialog footer labels
     if ($('selectedPlanLabel')) $('selectedPlanLabel').textContent = planName;
     if ($('summaryPlanLabel')) $('summaryPlanLabel').textContent = planName;
     if ($('selectedPrice')) $('selectedPrice').textContent = priceText;
     if ($('footerDisplayPrice')) $('footerDisplayPrice').textContent = priceText;
-    if ($('reviewServiceArt')) $('reviewServiceArt').innerHTML=service.image?`<img src="${esc(service.image)}" alt="" loading="lazy">`:(window.MoxMobileUI?.artwork(service)||'');
+    if ($('reviewServiceArt')) $('reviewServiceArt').innerHTML = serviceArtHtml(service);
 
     // Discount code on the review step
     const promoCode = window.MoxPromo?.refresh($('servicePromoBox'), viewData().settings, plan?.price || 0);
@@ -988,7 +939,7 @@
       }
       if (savingsBadgeEl) {
         savingsBadgeEl.hidden = false;
-        savingsBadgeEl.textContent = `وفرت ${diff} ج.م 🔥`;
+        savingsBadgeEl.textContent = `وفّرت ${diff} ج.م`;
       }
     } else {
       if (origPriceEl) origPriceEl.hidden = true;
@@ -998,32 +949,11 @@
     // Disable buttons if service is marked unavailable or service has plans but no available plan is selected
     const isUnavailable = service.available === false || service.status === 'unavailable';
     const isDisabled = isUnavailable || (service.plans.length > 0 && !plan);
-    const orderBtn = $('orderButton');
-    if (orderBtn) {
-      orderBtn.disabled = isDisabled;
-      const headingEl = orderBtn.querySelector('.btn-action-heading');
-      if (isUnavailable) {
-        if (headingEl) headingEl.textContent = 'الخدمة غير متاحة حالياً';
-      } else {
-        if (headingEl) headingEl.textContent = 'تأكيد الطلب عبر واتساب';
-      }
-      if ($('footerDisplayPrice')) {
-        $('footerDisplayPrice').textContent = priceText;
-      }
-    }
+    if ($('orderButton')) $('orderButton').disabled = isDisabled;
     if ($('addToCartBtn')) {
       $('addToCartBtn').disabled = isDisabled;
-      $('addToCartBtn').hidden = isUnavailable || $('paymentSelectionSection').hidden;
+      $('addToCartBtn').hidden = isUnavailable;
     }
-  }
-
-  // Narrow phone cards clip long offer notes; the chosen offer's full note shows under the grid.
-  function showSelectedPlanNote(service) {
-    const box = $('planSelectedNote');
-    if (!box) return;
-    const plan = (service?.plans || []).find(p => p.id === selectedPlan);
-    box.textContent = plan?.note || '';
-    box.hidden = !plan?.note;
   }
 
   window.MoxPromo?.mount($('servicePromoBox'), () => viewData().settings, () => {
@@ -1045,7 +975,6 @@
         const inp = opt.querySelector('input');
         opt.classList.toggle('selected', inp?.checked);
       });
-      showSelectedPlanNote(viewData().services.find(s => s.id === selectedService));
       updateSelectedPlan();
     }
   });
@@ -1172,7 +1101,7 @@
 
       syncCustomerAccount();
 
-      if (!MoxCheckout.ready()) { toast('راجع بيانات الطلب وأكد المراجعة.'); return; }
+      if (!MoxCheckout.ready()) { toast('كمّل البيانات المطلوبة وبعدها ابعت الطلب.'); return; }
       const options = getOrderOptionsFromDialog();
       const orderCode = OrderUtils.generateOrderCode();
       options.orderCode = orderCode;
@@ -1626,7 +1555,8 @@
   // Add to Cart from Service Dialog
   $('addToCartBtn')?.addEventListener('click', () => {
     if (!ensureServiceCurrent()) return;
-    if (!selectedService || !MoxCheckout.ready()) return;
+    // The cart asks for each item's details itself, so a chosen offer is enough here.
+    if (!selectedService || (!selectedPlan && !MoxCheckout.ready())) return;
     addToCart(selectedService, selectedPlan, 1);
     closeDialog('serviceDialog');
     currentCheckoutStep = 1;
@@ -1904,7 +1834,20 @@
   if ($('branchInput')) $('branchInput').value = lastConnection?.branch || 'main';
 
   let adminScriptPromise = null;
+  /** Visitors get a smaller stylesheet; the admin swaps in the complete one, in the same rule order. */
+  function loadAdminStyles() {
+    const current = $('storeStyles');
+    if (!current || current.dataset.full) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet'; link.href = './assets/store.bundle.css'; link.dataset.full = '1';
+      link.onload = () => { current.remove(); link.id = 'storeStyles'; resolve(); };
+      link.onerror = () => { link.remove(); reject(new Error('تعذر تحميل تصميم لوحة الإدارة')); };
+      current.after(link);
+    });
+  }
   async function loadAdminAssets() {
+    await loadAdminStyles();
     for (const src of ['./js/design-admin.js', './js/texts-admin.js']) {
       if (document.querySelector('script[data-admin-src="'+src+'"]')) continue;
       await new Promise((resolve,reject) => {
@@ -1998,7 +1941,7 @@
 
     const isAdmin = requestedAdmin && isAuthorizedAdmin();
     document.querySelectorAll('.mobile-nav a').forEach(link => {
-      const active = link.getAttribute('href') === (!hash || hash==='#home' ? '#catalog' : hash);
+      const active = link.getAttribute('href') === (hash || '#home');
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });

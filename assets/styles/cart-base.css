@@ -664,57 +664,6 @@
   text-wrap-mode: nowrap;
 }
 
-.original-price {
-  font-size: 0.95rem;
-  color: var(--muted);
-  text-decoration-line: line-through;
-  text-decoration-thickness: initial;
-  text-decoration-style: initial;
-  text-decoration-color: initial;
-  margin-inline-start: 6px;
-  font-weight: 600;
-}
-
-.saving-badge {
-  display: inline-flex;
-  align-items: center;
-  row-gap: 3px;
-  column-gap: 3px;
-  color: rgb(5, 150, 105);
-  font-size: 0.72rem;
-  font-weight: 850;
-  padding-top: 2px;
-  padding-right: 8px;
-  padding-bottom: 2px;
-  padding-left: 8px;
-  margin-inline-start: 6px;
-}
-
-.card-badge {
-  position: absolute;
-  top: 10px;
-  inset-inline-start: 10px;
-  background-image: initial;
-  background-position-x: initial;
-  background-position-y: initial;
-  background-size: initial;
-  background-repeat: initial;
-  background-attachment: initial;
-  background-origin: initial;
-  background-clip: initial;
-  background-color: rgba(30, 27, 27, 0.88);
-  backdrop-filter: blur(6px);
-  color: var(--ink);
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding-top: 3px;
-  padding-right: 10px;
-  padding-bottom: 3px;
-  padding-left: 10px;
-  z-index: 2;
-  box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 8px;
-}
-
 .price-display-wrapper {
   display: flex;
   align-items: baseline;
@@ -834,7 +783,7 @@
     flex-direction: column;
   }
 
-  .service-dialog, .editor-dialog {
+  .editor-dialog {
     max-width: 100%;
     width: 100%;
     max-height: 94dvh;
@@ -842,10 +791,6 @@
     margin-right: 0px;
     margin-bottom: 0px;
     margin-left: 0px;
-  }
-
-  .plan-grid {
-    grid-template-columns: 1fr;
   }
 
   .form-grid {

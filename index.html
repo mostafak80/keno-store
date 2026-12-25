@@ -31,7 +31,7 @@
   <title>MOX STORE | كل خدماتك الرقمية في مكان واحد</title>
 
   <!-- Preload critical assets for speed and zero layout shift -->
-  <link rel="preload" href="./assets/cairo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/cairo-v2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/logo.png" as="image">
 
   <!-- Icons and Manifest -->
@@ -40,7 +40,7 @@
   <link rel="manifest" href="./manifest.json">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="./assets/store.bundle.css">
+  <link rel="stylesheet" href="./assets/store.css" id="storeStyles">
 
   <!-- Core Modules (Zero-Build Vanilla Architecture) -->
   <script src="./assets/icons.js" defer></script>
@@ -54,6 +54,7 @@
   <script src="./js/github.js" defer></script>
   <script src="./js/promo.js" defer></script>
   <script src="./js/catalog-parser.js" defer></script>
+  <script src="./js/offers.js" defer></script>
   <script src="./js/checkout.js" defer></script>
   <script src="./js/content.js" defer></script>
   <script src="./js/reviews.js" defer></script>
@@ -178,7 +179,7 @@
     <div class="store-nav-shell">
       <nav class="container store-nav" aria-label="القائمة الرئيسية">
         <a href="#catalog" class="nav-primary" data-content="copy-11"><i data-icon="layout-grid"></i>كل الخدمات</a>
-        <a href="#collections" data-content="copy-12">الأقسام</a>
+        <a href="#catalog" data-jump-categories data-content="copy-12">الأقسام</a>
         <a href="#picks" data-content="copy-13">مختارات MOX</a>
         <a href="#payments" data-content="copy-14">طرق الدفع</a>
         <a href="#how" data-content="copy-15">إزاي تطلب؟</a>
@@ -191,11 +192,11 @@
 
   <!-- Storefront Main Content -->
   <main id="storefront">
-    <section class="mox-brand-banner container" aria-label="MOX STORE — كل ما تحتاجه في مكان واحد">
-      <img src="./assets/mox-banner.webp" width="1400" height="614" alt="MOX STORE — كل ما تحتاجه... في مكان واحد. خدمات رقمية موثوقة وسريعة وآمنة" decoding="async" fetchpriority="high">
-    </section>
     <!-- Hero Section -->
-    <section class="hero container" id="home" aria-labelledby="heroTitle">
+    <section class="hero container mx-hero" id="home" aria-labelledby="heroTitle">
+      <a class="mox-brand-banner" href="#catalog" aria-label="تصفّح كل خدمات MOX STORE">
+        <img src="./assets/mox-banner.webp" srcset="./assets/mox-banner-800.webp 800w, ./assets/mox-banner-1080.webp 1080w, ./assets/mox-banner.webp 1400w" sizes="(max-width:780px) calc(100vw - 32px), 710px" width="1400" height="614" alt="MOX STORE — كل ما تحتاجه... في مكان واحد. خدمات رقمية موثوقة وسريعة وآمنة" decoding="async" fetchpriority="high">
+      </a>
       <div class="hero-copy">
         <span class="eyebrow" data-content="copy-17"><span class="eyebrow-line" data-content="copy-18"></span>خدمات رقمية. اختيارات على مزاجك.</span>
         <h1 id="heroTitle" data-content="copy-19">اشحن لعبك.<br>جدّد اشتراكك.<br><span data-content="copy-20">كمّل مع MOX<span class="hero-period" data-content="copy-21">.</span></span></h1>
@@ -288,16 +289,7 @@
       </div>
 
       <!-- Dynamic Category Tabs -->
-      <nav id="categoryTabs" class="category-tabs" aria-label="تصفية حسب نوع الخدمة"></nav>
-
-      <section class="discovery-play" id="discoveryPlay" aria-labelledby="discoveryPlayTitle">
-        <div class="discovery-play-heading">
-          <span class="discovery-play-icon" aria-hidden="true"><i data-icon="sparkles"></i></span>
-          <div><h3 id="discoveryPlayTitle" data-content="discovery-title">نكتشف حاجة جديدة؟</h3><p data-content="discovery-desc">جرّب اقتراح من الخدمات اللي بتتصفحها.</p></div>
-          <button type="button" id="discoverService" class="button button-outline"><i data-icon="sparkles"></i><span data-content="discovery-action">فاجئني بخدمة</span></button>
-        </div>
-        <div id="discoverySuggestion" aria-live="polite" aria-atomic="true"></div>
-      </section>
+      <nav id="categoryTabs" class="mx-chips" aria-label="تصفية حسب نوع الخدمة"></nav>
 
       <!-- Results Meta -->
       <div class="results-meta">
@@ -319,6 +311,15 @@
           <button type="button" class="button button-red contact-trigger" data-content="copy-70">طلب خدمة مخصصة</button>
         </div>
       </div>
+
+      <section class="discovery-play" id="discoveryPlay" aria-labelledby="discoveryPlayTitle">
+        <div class="discovery-play-heading">
+          <span class="discovery-play-icon" aria-hidden="true"><i data-icon="sparkles"></i></span>
+          <div><h3 id="discoveryPlayTitle" data-content="discovery-title">نكتشف حاجة جديدة؟</h3><p data-content="discovery-desc">جرّب اقتراح من الخدمات اللي بتتصفحها.</p></div>
+          <button type="button" id="discoverService" class="button button-outline"><i data-icon="sparkles"></i><span data-content="discovery-action">فاجئني بخدمة</span></button>
+        </div>
+        <div id="discoverySuggestion" aria-live="polite" aria-atomic="true"></div>
+      </section>
 
       <!-- Custom Service Banner -->
       <div class="custom-banner">
@@ -599,11 +600,11 @@
   <!-- Sticky Mobile Bottom Navigation -->
   <nav class="mobile-nav" id="mobileNav" aria-label="التنقل السريع على الموبايل">
     <button type="button" class="mobile-nav-item" id="mobileAccountBtn" aria-label="حسابي"><i data-icon="circle-dot"></i><span>حسابي</span></button>
-    <a href="#catalog" class="mobile-nav-item mobile-home-link" aria-label="الرئيسية">
+    <a href="#home" class="mobile-nav-item mobile-home-link" aria-label="الرئيسية">
       <i data-icon="store"></i>
       <span data-content="nav-home">الرئيسية</span>
     </a>
-    <a href="#collections" class="mobile-nav-item mobile-collections-link" aria-label="الأقسام">
+    <a href="#catalog" data-jump-categories class="mobile-nav-item mobile-collections-link" aria-label="الأقسام">
       <i data-icon="layout-grid"></i>
       <span data-content="nav-services">الأقسام</span>
     </a>
@@ -2518,205 +2519,118 @@
     <button type="button" class="button button-yellow small" id="returnFromPreview" data-content="preview-back">العودة للوحة الإدارة</button>
   </div>
 
-  <!-- Service Details & Order Dialog -->
-  <dialog id="serviceDialog" class="service-dialog modern-service-checkout" aria-labelledby="serviceDialogTitle">
-    <!-- Top Floating Controls / Header Bar -->
-    <div class="service-dialog-topbar">
-      <div class="dialog-topbar-start">
-        <div class="journey-progress"><strong id="serviceStepLabel" tabindex="-1" aria-live="polite"></strong><button type="button" id="serviceListen" class="button button-outline small" data-content="dlg-listen">🔊 اسمع الخطوة</button></div>
-      </div>
-      <div class="dialog-topbar-actions">
-        <button type="button" class="dialog-action-icon-btn" id="shareServiceBtn" title="مشاركة رابط الخدمة" aria-label="مشاركة رابط الخدمة">
-          <i data-icon="share-2"></i>
-        </button>
-        <button type="button" class="dialog-action-icon-btn dialog-close-btn" data-close-dialog="serviceDialog" aria-label="إغلاق تفاصيل الخدمة">
-          <i data-icon="x"></i>
-        </button>
-      </div>
+  <!-- Service order sheet: offer, details and payment on one page with a live summary -->
+  <dialog id="serviceDialog" class="mx-order" aria-labelledby="serviceDialogTitle">
+    <div class="mx-order-top">
+      <span class="mx-order-top-title" id="serviceStepLabel" data-content="mx-top-title">اختار عرضك واطلبه في دقيقة</span>
+      <button type="button" class="mx-icon-btn" id="shareServiceBtn" title="مشاركة رابط الخدمة" aria-label="مشاركة رابط الخدمة"><i data-icon="share-2"></i></button>
+      <button type="button" class="mx-icon-btn" data-close-dialog="serviceDialog" aria-label="إغلاق تفاصيل الخدمة"><i data-icon="x"></i></button>
     </div>
 
-    <!-- Scrollable Body -->
-    <div class="dialog-scroll checkout-scroll-body">
-      
-      <!-- 1. Premium Service Header Unit -->
-      <header class="service-checkout-hero" id="serviceCheckoutHero">
-        <!-- Service Media / Large Image (Hidden to maximize view area without scrolling) -->
-        <div id="serviceDialogBanner" class="service-hero-media" hidden style="display:none !important;">
-          <img id="serviceDialogBannerImg" src="" alt="Service Banner" loading="eager" decoding="async">
-        </div>
-
-        <div class="service-hero-details">
-          <div class="service-hero-tags">
-            <span class="hero-premium-badge" id="servicePremiumBadge">
-              <i data-icon="sparkles"></i>
-              <span data-content="dlg-premium">مختارات MOX المميزة</span>
-            </span>
-            <span class="hero-category-tag" id="dialogCategory">الألعاب والشحن</span>
+    <div class="mx-order-scroll" id="serviceOrderScroll">
+      <div class="mx-order-main">
+        <div class="mx-order-hero">
+          <div id="serviceDialogBanner" class="mx-order-art" aria-hidden="true"></div>
+          <div class="mx-order-intro">
+            <div class="mx-order-tags"><span id="dialogCategory"></span><span class="mx-order-badge" id="servicePremiumBadge" hidden></span></div>
+            <h2 id="serviceDialogTitle" tabindex="-1" autofocus></h2>
+            <p id="dialogDescription"></p>
           </div>
-          <h2 id="serviceDialogTitle" class="service-hero-name">اسم الخدمة</h2>
-          <p id="dialogDescription" class="service-hero-desc">وصف الخدمة الفوري...</p>
+          <ul class="mx-order-trust" id="serviceTrust">
+            <li data-priced-only><i data-icon="zap"></i><span data-content="mx-trust-fast">شحن في دقايق</span></li>
+            <li><i data-icon="shield-check"></i><span data-content="mx-trust-safe">مضمون 100%</span></li>
+            <li><i data-icon="message-circle"></i><span data-content="mx-trust-wa">متابعة على واتساب</span></li>
+          </ul>
         </div>
-      </header>
 
-      <!-- Service Important Notes Card -->
-      <ol class="service-journey-steps" aria-label="خطوات الطلب"><li data-journey-indicator="1"><b>1</b><span>اختار العرض</span></li><li data-journey-indicator="2"><b>2</b><span>البيانات</span></li><li data-journey-indicator="3"><b>3</b><span>المراجعة</span></li></ol>
-      <div class="mobile-review-heading"><i data-icon="receipt"></i><div><h3 data-content="mobile-review-title">مراجعة تفاصيل الطلب</h3><p data-content="mobile-review-desc">راجع بياناتك ثم افتح واتساب لإرسال الطلب</p></div></div>
-      <div id="serviceNotes" class="service-notes-card" hidden></div>
-
-      <!-- Step 1: Offer Selection Section -->
-      <section class="checkout-step-section" id="planSelectionSection">
-        <div class="checkout-step-header">
-          <span class="step-number-badge">1</span>
-          <div>
-            <h3 class="step-title" data-content="dlg-s1-title">اختر العرض المناسب</h3>
-            <p class="step-desc" data-content="dlg-s1-desc">حدد العرض المطلوب لمعرفة السعر الفوري ومميزات التنفيذ.</p>
+        <section class="mx-order-section" id="planSelectionSection" aria-labelledby="planStepTitle">
+          <div class="mx-order-heading">
+            <span class="mx-order-num" aria-hidden="true">1</span>
+            <h3 id="planStepTitle" data-content="dlg-s1-title">اختار العرض</h3>
+            <button type="button" class="mx-listen" data-step-audio="0" hidden><span aria-hidden="true">🔊</span> <span data-content="dlg-listen">اسمع الخطوة</span></button>
           </div>
-        </div>
-
-        <!-- Plan Selection Grid Container -->
-        <div class="plan-tools"><label data-content="dlg-budget-label">💰 معايا ميزانية كام؟<input id="planBudget" type="number" min="0" step="0.01" placeholder="الميزانية بالجنيه"></label><button type="button" id="allPlans" class="button button-outline small" data-content="dlg-all-plans">كل العروض</button><span id="picksOnlyLabel" hidden data-content="dlg-picks-only">العروض المختارة</span></div><p id="planFilterStatus" role="status"></p><p id="budgetSelectionNotice" role="status"></p><div id="planGroups" class="service-plans-container"></div>
-
-        <!-- Quote Fields for On-Demand Services -->
-        <div id="quoteFields" class="quote-fields-card" hidden>
-          <label data-content="dlg-quote-label">
-            تفاصيل ومواصفات طلبك
+          <div id="planTabs" class="mx-plan-tabs" role="group" aria-label="أنواع العروض" hidden></div>
+          <div id="planGroups" class="mx-plan-groups"></div>
+          <button type="button" id="allPlans" class="mx-more-plans" hidden></button>
+          <p id="planSavingNote" class="mx-saving-note" hidden data-content="mx-saving-note">نسبة التوفير محسوبة على سعر أصغر كمية في نفس القسم.</p>
+          <div class="mx-plan-tools" id="planTools" hidden>
+            <label for="planBudget" data-content="dlg-budget-label">معاك ميزانية محددة؟</label>
+            <span class="mx-budget"><input id="planBudget" type="number" inputmode="numeric" min="0" step="1" placeholder="مثلًا 300"><span aria-hidden="true">ج.م</span></span>
+          </div>
+          <p id="planFilterStatus" class="mx-plan-status" aria-live="polite"></p>
+          <div id="quoteFields" class="mx-quote" hidden>
+            <label for="quoteDetails" data-content="dlg-quote-label">تفاصيل ومواصفات طلبك</label>
             <textarea id="quoteDetails" rows="3" maxlength="800" placeholder="اكتب اسم اللعبة أو التطبيق، الرابط، المدة أو الكمية المطلوبة بدقة..."></textarea>
-          </label>
-        </div>
-      </section>
-
-      <!-- Step 2: Customer / Account Info Section (Clean Dynamic Fields) -->
-      <section class="checkout-step-section" id="accountInfoSection">
-        <div class="checkout-step-header">
-          <span class="step-number-badge">2</span>
-          <div>
-            <div class="step-title-flex">
-              <h3 class="step-title" id="accountStepTitle" data-content="dlg-s2-title">بيانات الحساب / الشحن</h3>
-              <span class="account-badge-pill" id="accountFieldBadge" data-content="dlg-s2-badge">مطلوب للتنفيذ</span>
-            </div>
-            <p class="step-desc" id="accountFieldDesc" data-content="dlg-s2-desc">أدخل البيانات المطلوبة لتنفيذ طلبك بدقة وفورية.</p>
           </div>
-        </div>
+        </section>
 
-        <div class="customer-dynamic-card"><div id="fulfillmentFields"></div><input type="hidden" id="customerAccount">
-          <!-- Subtle Order Note (Optional) -->
-          <div class="order-notes-accordion-wrap">
-            <details class="order-note-details">
-              <summary class="order-note-summary">
-                <i data-icon="file-text"></i>
-                <span data-content="dlg-note-label">ملاحظة للطلب (اختياري)</span>
-                <i data-icon="chevron-down" class="chevron-icon"></i>
-              </summary>
-              <div class="order-note-content">
-                <textarea id="orderNote" rows="2" maxlength="500" placeholder="اكتب أي تعليمات ترغب في توضيحها لفريق MOX..."></textarea>
-              </div>
-            </details>
+        <section class="mx-order-section" id="accountInfoSection" aria-labelledby="accountStepTitle">
+          <div class="mx-order-heading">
+            <span class="mx-order-num" aria-hidden="true">2</span>
+            <h3 id="accountStepTitle">بيانات الحساب / الشحن</h3>
+            <button type="button" class="mx-listen" data-step-audio="1" hidden><span aria-hidden="true">🔊</span> اسمع الخطوة</button>
           </div>
+          <div id="fulfillmentFields" class="mx-fields"></div><input type="hidden" id="customerAccount">
+          <details class="mx-note">
+            <summary><i data-icon="receipt"></i><span data-content="dlg-note-label">ملاحظة للطلب (اختياري)</span></summary>
+            <textarea id="orderNote" rows="2" maxlength="500" aria-label="ملاحظة للطلب" placeholder="اكتب أي تعليمات ترغب في توضيحها لفريق MOX..."></textarea>
+          </details>
+        </section>
 
-        </div>
-      </section>
-
-      <!-- Step 3: Payment Methods Section -->
-      <section class="checkout-step-section" id="paymentSelectionSection">
-        <div class="checkout-step-header">
-          <span class="step-number-badge">3</span>
-          <div>
-            <h3 class="step-title" data-content="dlg-s3-title">طريقة الدفع المفضلة</h3>
-            <p class="step-desc" data-content="dlg-s3-desc">اختر وسيلة الدفع؛ يتم تأكيد التحويل بأمان مع خدمة عملاء MOX.</p>
+        <section class="mx-order-section" id="paymentSelectionSection" aria-labelledby="paymentStepTitle">
+          <div class="mx-order-heading">
+            <span class="mx-order-num" aria-hidden="true">3</span>
+            <h3 id="paymentStepTitle" data-content="dlg-s3-title">طريقة الدفع</h3>
+            <button type="button" class="mx-listen" data-step-audio="2" hidden><span aria-hidden="true">🔊</span> اسمع الخطوة</button>
           </div>
-        </div>
+          <div id="dialogPaymentMethods" class="mx-pay"></div>
+          <p class="mx-pay-note"><i data-icon="message-circle"></i><span data-content="dlg-wa-desc">هيتفتح واتساب ومعاه تفاصيل طلبك جاهزة. ابعت صورة إيصال التحويل في الشات ونبدأ التنفيذ.</span></p>
+        </section>
 
-        <!-- Dynamic Payment Methods Selection Block -->
-        <div class="payment-methods-section">
-          <div id="dialogPaymentMethods" class="payment-methods-selector"></div>
-        </div>
+        <div id="serviceNotes" class="mx-order-notes" hidden></div>
+      </div>
 
-        <!-- Compact WhatsApp Confirmation Notice -->
-        <div class="order-whatsapp-notice">
-          <div class="notice-icon"><i data-icon="message-circle"></i></div>
-          <div class="notice-text">
-            <strong data-content="dlg-wa-title">تأكيد الطلب الفوري عبر واتساب</strong>
-            <span data-content="dlg-wa-desc">سيتم فتح المحادثة مباشرة مع تفاصيل طلبك. يمكنك إرسال صورة إيصال التحويل في الشات لمراجعة التحويل وتأكيد موعد تنفيذ طلبك.</span>
+      <aside class="mx-order-side" aria-label="ملخص الطلب">
+        <section class="mx-summary">
+          <h3 data-content="dlg-summary-title">ملخص الطلب</h3>
+          <div class="mx-summary-item">
+            <div id="reviewServiceArt" class="mx-summary-art" aria-hidden="true"></div>
+            <div><strong id="summaryServiceName">-</strong><span id="summaryPlanLabel">-</span></div>
           </div>
-        </div>
-      </section>
-
-      <!-- Step 4: Order Summary Card -->
-      <section class="checkout-summary-section">
-        <div class="review-account-card"><button type="button" class="review-edit-button" data-service-edit-step="2" data-content="review-edit-account">تعديل البيانات ✎</button><h3 data-content="dlg-rev-title">راجع بياناتك قبل الإرسال</h3><pre id="serviceReview" dir="auto"></pre><p data-content="dlg-rev-desc">راجع الرقم أو البريد بنفسك؛ لم نتحقق من ملكية الحساب أو صحة رقمه.</p><label data-content="dlg-rev-confirm"><input type="checkbox" id="reviewConfirmed"> راجعت البيانات والعرض والسعر</label></div><div class="order-summary-card" id="orderSummaryCard">
-          <div class="summary-card-header"><button type="button" class="review-edit-button" data-service-edit-step="1" data-content="review-edit-plan">تعديل العرض ✎</button>
-            <div class="summary-title-wrap">
-              <i data-icon="receipt"></i>
-              <h4 data-content="dlg-summary-title">ملخص الطلب</h4>
-            </div>
-            <span class="summary-trust-badge">
-              <i data-icon="shield-check"></i>
-              <span data-content="dlg-trust-badge">تنفيذ فوري وآمن</span>
-            </span>
-          </div>
-
-          <div class="summary-rows-wrap">
-            <div id="reviewServiceArt" class="review-service-art" aria-hidden="true"></div>
-            <div class="summary-row">
-              <span class="summary-row-label" data-content="dlg-lbl-service">الخدمة:</span>
-              <strong class="summary-row-val" id="summaryServiceName">-</strong>
-            </div>
-            <div class="summary-row">
-              <span class="summary-row-label" data-content="dlg-lbl-plan">العرض المختار:</span>
-              <span class="summary-row-val" id="summaryPlanLabel">-</span>
-            </div>
-            <div class="summary-row summary-total-row">
-              <span class="summary-row-label" data-content="dlg-lbl-total">الإجمالي المطلوب:</span>
-              <div class="summary-price-box">
-                <strong class="summary-price-amount" id="selectedPrice">0 جنيه</strong>
-                <del id="selectedOriginalPrice" class="summary-price-original" hidden></del>
-                <span id="summarySavingsBadge" class="summary-savings-tag" hidden></span>
-              </div>
-            </div>
-            <div class="summary-row promo-total-row" id="servicePromoRow" hidden>
-              <span class="summary-row-label">بعد الخصم:</span>
-              <strong class="summary-price-amount" id="servicePromoTotal"></strong>
-            </div>
+          <div class="mx-summary-account" id="serviceReviewWrap" hidden>
+            <span data-content="mx-review-label">هننفّذ الطلب على:</span>
+            <pre id="serviceReview" dir="auto"></pre>
+            <small data-content="dlg-rev-desc">راجع البيانات كويس قبل ما تبعت الطلب.</small>
           </div>
           <div class="promo-box" id="servicePromoBox" hidden>
             <label for="servicePromoInput" class="promo-label">عندك كود خصم؟</label>
             <div class="promo-row"><input id="servicePromoInput" data-promo-input dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="MOX10"><button type="button" class="button button-outline small" data-promo-apply>تطبيق</button></div>
             <p class="promo-status" data-promo-status aria-live="polite"></p>
           </div>
-        </div>
-      </section>
-    </div>
+          <div class="mx-summary-total">
+            <span data-content="dlg-lbl-total">الإجمالي</span>
+            <span class="mx-summary-price"><del id="selectedOriginalPrice" hidden></del><strong id="selectedPrice">0 جنيه</strong></span>
+          </div>
+          <span id="summarySavingsBadge" class="mx-summary-saving" hidden></span>
+          <div class="mx-summary-total mx-summary-promo" id="servicePromoRow" hidden><span>بعد الخصم</span><strong id="servicePromoTotal"></strong></div>
+        </section>
 
-    <!-- 3. Conversion-Focused Order Confirmation Footer -->
-    <div class="dialog-order-footer modern-checkout-footer" id="dialogOrderFooter">
-      <div class="journey-navigation"><button id="servicePrev" type="button" class="button button-outline" data-content="dlg-prev-btn">رجوع</button><button id="serviceNext" type="button" class="button button-red" data-content="dlg-next-btn">التالي ←</button></div><div class="checkout-footer-single-action">
-        <!-- One Clear Primary Confirmation Button -->
-        <button type="button" class="mox-confirm-whatsapp-btn" id="orderButton">
-          <div class="btn-icon-bubble">
+        <div class="mx-order-bar" id="dialogOrderFooter" data-ready="false">
+          <button type="button" class="mx-bar-plan" data-checkout-jump="planSelectionSection" aria-label="تغيير العرض المختار">
+            <span id="selectedPlanLabel"></span><strong id="footerDisplayPrice">0 جنيه</strong>
+          </button>
+          <button type="button" class="mx-cta" id="orderButton">
             <i data-icon="message-circle"></i>
-          </div>
-          <div class="btn-caption-group">
-            <span class="btn-main-label" data-content="dlg-wa-btn">تأكيد الطلب عبر واتساب</span>
-            <span class="btn-sub-label" data-content="dlg-wa-sub">تواصل مباشر لتنفيذ طلبك فوراً</span>
-          </div>
-          <div class="btn-price-display">
-            <span id="footerDisplayPrice" class="footer-btn-price">0 جنيه</span>
-          </div>
-        </button>
-
-        <!-- Secondary Actions (Add to cart & copy details) -->
-        <div class="checkout-footer-secondary-row">
-          <button type="button" class="secondary-cart-link" id="addToCartBtn">
-            <i data-icon="shopping-cart"></i>
-            <span data-content="dlg-add-cart">أو أضف العرض لسلة الطلبات</span>
+            <span class="mx-cta-ready" data-content="dlg-wa-btn">اطلب على واتساب</span>
+            <span class="mx-cta-next" data-content="mx-cta-next">كمّل بياناتك</span>
           </button>
-          <button type="button" class="secondary-copy-link" id="copyOrderButton">
-            <i data-icon="copy"></i>
-            <span data-content="dlg-copy-details">نسخ التفاصيل</span>
-          </button>
+          <button type="button" class="mx-cart-add" id="addToCartBtn" aria-label="أضف العرض للسلة"><i data-icon="shopping-cart"></i><span data-content="mx-add-cart">أضف للسلة</span></button>
         </div>
-        <button type="button" class="button button-outline small contact-trigger journey-voice-help" data-content="dlg-voice-btn">🎙 ابعتلنا فويس بطلبك</button>
-      </div>
+        <div class="mx-order-links">
+          <button type="button" id="copyOrderButton"><i data-icon="copy"></i><span data-content="dlg-copy-details">نسخ التفاصيل</span></button>
+          <button type="button" class="contact-trigger"><i data-icon="message-circle"></i><span data-content="dlg-voice-btn">محتاج مساعدة؟ ابعتلنا فويس</span></button>
+        </div>
+      </aside>
     </div>
   </dialog>
 

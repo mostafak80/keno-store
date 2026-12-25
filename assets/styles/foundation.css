@@ -1,5 +1,5 @@
 /* foundation — owned component styles; loaded in explicit cascade order. */
-@font-face { font-family: Cairo; src: url("../cairo.woff2") format("woff2"), url("../cairo.woff") format("woff"); font-style: normal; font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: Cairo; src: url("../cairo-v2.woff2") format("woff2"), url("../cairo.woff") format("woff"); font-style: normal; font-weight: 200 1000; font-display: swap; }
 
 :root {
   --bg: #111010;
@@ -111,11 +111,11 @@ h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, select, span, label {
   letter-spacing: 0px;
 }
 
-[dir="ltr"], .feature-index, .card-mark, .order-code, .mono-code, code, kbd, samp {
+[dir="ltr"], .feature-index, .order-code, .mono-code, code, kbd, samp {
   letter-spacing: 0.05em;
 }
 
-.price-display, .card-price strong, .footer-big-price, .feature-offer strong, .summary-price-amount, .cart-total-price, .plan-price, .plan-col-price, .order-ref, .stat-val, .pill, .plans-count-tag, .quote-price {
+.price-display, .card-price strong, .footer-big-price, .feature-offer strong, .cart-total-price, .plan-col-price, .order-ref, .stat-val, .pill, .plans-count-tag {
   font-variant-numeric: tabular-nums;
 }
 
@@ -1570,12 +1570,6 @@ svg.icon {
   min-height: 44px;
 }
 
-.category-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .results-meta {
   display: flex;
   justify-content: space-between;
@@ -1617,148 +1611,6 @@ svg.icon {
   outline-offset: 3px;
 }
 
-.card-visual {
-  margin-top: 12px;
-  margin-right: 12px;
-  margin-bottom: 0px;
-  margin-left: 12px;
-  min-height: 100px;
-  padding-top: 16px;
-  padding-right: 16px;
-  padding-bottom: 16px;
-  padding-left: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  row-gap: 12px;
-  column-gap: 12px;
-  position: relative;
-  overflow-x: hidden;
-  overflow-y: hidden;
-}
-
-.card-visual .icon {
-  width: 40px;
-  height: 40px;
-  stroke-width: 1.6;
-}
-
-.card-visual.has-image {
-  margin-top: 0px;
-  margin-right: 0px;
-  margin-bottom: 0px;
-  margin-left: 0px;
-  padding-top: 0px;
-  padding-right: 0px;
-  padding-bottom: 0px;
-  padding-left: 0px;
-  min-height: unset;
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  position: relative;
-  overflow-x: hidden;
-  overflow-y: hidden;
-  display: block;
-}
-
-.card-visual.has-image .service-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  display: block;
-  border-top-left-radius: 0px;
-  border-top-right-radius: 0px;
-  border-bottom-right-radius: 0px;
-  border-bottom-left-radius: 0px;
-  background-image: initial;
-  background-position-x: initial;
-  background-position-y: initial;
-  background-size: initial;
-  background-repeat: initial;
-  background-attachment: initial;
-  background-origin: initial;
-  background-clip: initial;
-  background-color: transparent;
-  padding-top: 0px;
-  padding-right: 0px;
-  padding-bottom: 0px;
-  padding-left: 0px;
-  box-shadow: none;
-  transition-behavior: normal;
-  transition-duration: 0.35s;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: 0s;
-  transition-property: transform;
-}
-
-.service-card:hover .card-visual.has-image .service-image {
-  transform: scale(1.05);
-}
-
-.card-visual.has-image .card-mark {
-  display: none;
-}
-
-.card-visual.has-image .fallback-icon {
-  position: absolute;
-  top: 0px;
-  right: 0px;
-  bottom: 0px;
-  left: 0px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted);
-}
-
-.service-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  display: block;
-}
-
-.card-mark {
-  font-family: var(--font);
-  font-weight: var(--weight-black);
-  font-size: clamp(0.95rem, 1.6vw, 1.3rem);
-  letter-spacing: 0.05em;
-  text-align: left;
-  line-height: 1.2;
-}
-
-.card-body {
-  padding-top: 16px;
-  padding-right: 18px;
-  padding-bottom: 0px;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  flex-shrink: 1;
-  flex-basis: 0%;
-}
-
-.card-category {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--muted);
-  row-gap: 8px;
-  column-gap: 8px;
-}
-
-.card-category .featured-tag {
-  color: var(--red);
-  font-size: 0.6875rem;
-  padding-top: 2px;
-  padding-right: 8px;
-  padding-bottom: 2px;
-  padding-left: 8px;
-  font-weight: 800;
-}
-
 .card-description {
   font-size: 0.875rem;
   line-height: 1.7;
@@ -1768,24 +1620,12 @@ svg.icon {
   min-height: 48px;
 }
 
-.card-footer {
-  row-gap: 8px;
-  column-gap: 8px;
-  padding-block-start: 14px;
-  padding-block-end: 16px;
-}
-
 .card-price > span {
   line-height: 1.3;
 }
 
 .card-price strong {
   line-height: 1.4;
-}
-
-.card-price .quote-price {
-  font-size: 0.9375rem;
-  color: var(--muted);
 }
 
 .card-open {
@@ -2282,14 +2122,6 @@ dialog {
   max-height: 90dvh;
   max-width: calc(100% - 32px);
   font-family: var(--font);
-}
-
-.service-dialog {
-  width: 700px;
-  max-width: calc(100% - 24px);
-  color: var(--ink);
-  overflow-x: hidden;
-  overflow-y: hidden;
 }
 
 .editor-dialog {

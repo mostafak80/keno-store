@@ -52,15 +52,14 @@ MoxFirebase.saveDesignSettings=async()=>false;
  await scan('home');
  await page.locator('.hero').screenshot({path:path.join(root,'qa/light-home-'+width+'.png')});
  await page.evaluate(()=>{const t=document.getElementById('reviewFormToggle');if(t)t.open=true;});await page.locator('#reviewForm').screenshot({path:path.join(root,'qa/light-review-form-'+width+'.png')});
- const action=page.locator('.hero .button-red').first();await action.hover();await scan('home-hover');
+ const action=page.locator(width<=780?'#categoryTabs button':'.hero .button-red').first();await action.hover();await scan('home-hover');
  await action.focus();assert.notEqual(await action.evaluate(e=>getComputedStyle(e).outlineStyle),'none');
  const submit=page.locator('#reviewForm button[type=submit]');await submit.evaluate(e=>e.disabled=true);await page.waitForFunction(()=>getComputedStyle(document.querySelector('#reviewForm button[type=submit]')).color==='rgb(82, 96, 116)');await submit.evaluate(e=>e.disabled=false);
  await page.locator('#picksGrid [data-open-service="pubg"]').click();await scan('plans');
- await page.locator('#serviceNext').click();await scan('account');
- await page.locator('#fulfill-player-id').fill('5123456789');await page.locator('#serviceNext').click();await scan('review');
+ await page.locator('#fulfill-player-id').fill('5123456789');await scan('ready to order');
  for(const card of await page.locator('#dialogPaymentMethods .payment-card').all()){await card.locator('.payment-card-header').click();await scan('payment-selected');}
  await page.locator('#serviceDialog').screenshot({path:path.join(root,'qa/light-checkout-'+width+'.png')});
- await page.locator('#reviewConfirmed').check();await page.locator('#addToCartBtn').click();await scan('cart-1');
+ await page.locator('#addToCartBtn').click();await scan('cart-1');
  await page.locator('#cartNextStepBtn').click();await scan('cart-2');
  await page.locator('#cartNextStepBtn').click();await scan('cart-3');await page.locator('#cartDrawer').screenshot({path:path.join(root,'qa/light-cart-'+width+'.png')});await page.locator('#closeCartBtn').click();
  await page.evaluate(async()=>{window.__user={email:'editor@example.test'};await __auth(__user);location.hash='#admin';});await page.locator('#adminWorkspace').waitFor({state:'visible'});

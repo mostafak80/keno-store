@@ -20,29 +20,24 @@ const mock=';MoxFirebase.init=async()=>null;MoxFirebase.fetchLiveCatalog=async()
     await ctx.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort());
     const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
     const resultsVisible=async()=>{try{await page.waitForFunction(()=>{
-     const heading=document.querySelector('.results-meta').getBoundingClientRect(),header=document.querySelector('.site-header').getBoundingClientRect();
-     const gap=heading.top-header.bottom;
-     return gap>=12&&gap<=20&&document.querySelector('#serviceGrid .service-card').getBoundingClientRect().top<innerHeight;
+     const grid=document.querySelector('#serviceGrid'),heading=(grid.classList.contains('mx-shelves')?grid:document.querySelector('.results-meta')).getBoundingClientRect(),chips=document.querySelector('#categoryTabs').getBoundingClientRect();
+     const gap=heading.top-chips.bottom;
+     return gap>=4&&gap<=20&&Math.abs(chips.top-document.querySelector('.site-header').getBoundingClientRect().bottom)<=2&&document.querySelector('#serviceGrid .service-card').getBoundingClientRect().top<innerHeight;
     });}catch(error){console.log('Scroll diagnostic:',await page.evaluate(()=>({category:document.querySelector('#categoryTabs [aria-pressed=true]')?.dataset.category,heading:document.querySelector('.results-meta').getBoundingClientRect().toJSON(),header:document.querySelector('.site-header').getBoundingClientRect().toJSON(),scrollY,scrollHeight:document.documentElement.scrollHeight,innerHeight,zoom:getComputedStyle(document.body).zoom})));throw error;}};
     await page.goto(url);await page.locator('#serviceGrid .service-card').first().waitFor();
     await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
-    if(width>780){
+    {
      for(const tab of await page.locator('#categoryTabs button').all()){
-      const before=await tab.locator('.category-count').textContent();await tab.click();
-      await resultsVisible();
-      assert.equal(await tab.locator('.category-count').textContent(),before);
-      const contrast=await tab.locator('.category-count').evaluate(el=>{
+      await tab.click();await resultsVisible();
+      const category=await tab.getAttribute('data-category');
+      assert.equal(await page.locator('#serviceGrid .service-card').count(),await page.evaluate(c=>getStoreCatalog().services.filter(s=>s.visible&&(c==='all'||s.category===c)).length,category));
+      const contrast=await tab.evaluate(el=>{
        const s=getComputedStyle(el),lum=color=>{const c=color.match(/[\d.]+/g).slice(0,3).map(x=>Number(x)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];},a=lum(s.color),b=lum(s.backgroundColor);
        return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-      });assert(contrast>=4.5,'count contrast '+contrast);
+      });assert(contrast>=4.5,'chip contrast '+contrast);
      }
      await page.locator('#categoryTabs [data-category="ai"]').focus();
      await page.locator('#categoryTabs [data-category="entertainment"]').press('Enter');await resultsVisible();
-    }else{
-     for(const category of ['games','entertainment','ai','apps','payments','marketing','social','all']){
-      await page.locator('#mobileCategoryFilter').selectOption(category);await resultsVisible();
-     }
-     await page.locator('#mobileCategoryFilter').selectOption('entertainment');await resultsVisible();
     }
     await page.locator('#discoverService').click();
     const first=await page.locator('.discovery-result [data-open-service]').getAttribute('data-open-service');
@@ -59,7 +54,7 @@ const mock=';MoxFirebase.init=async()=>null;MoxFirebase.fetchLiveCatalog=async()
     await page.locator('#searchInput').evaluate(e=>{e.value='zzzzzz_no_match';e.dispatchEvent(new Event('input',{bubbles:true}));});
     assert(await page.locator('#discoverService').isDisabled());
     await page.locator('#searchInput').evaluate(e=>{e.value='';e.dispatchEvent(new Event('input',{bubbles:true}));});
-    if(width>780)await page.locator('#categoryTabs [data-category="all"]').click();else await page.locator('#mobileCategoryFilter').selectOption('all');
+    await page.locator('#categoryTabs [data-category="all"]').click();
     await page.locator('#discoverService').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
     await page.locator('#discoveryPlay').screenshot({path:path.join(root,'qa/discovery-'+width+'-'+theme+'.png')});

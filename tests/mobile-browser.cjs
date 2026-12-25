@@ -29,9 +29,9 @@ MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxCo
   await page.locator('#discoverySearch').fill('نتفليكس');
   assert.equal(await page.locator('#serviceGrid .service-card').count(),1,'phone search updates results as you type');
   await page.locator('#discoverySearch').fill('');
-  await page.locator('#mobileCategoryFilter').selectOption('ai');
-  assert.ok(await page.locator('#serviceGrid .service-card').count()<48,'phone category selector works');
-  await page.locator('#mobileCategoryFilter').selectOption('all');
+  await page.locator('#categoryTabs [data-category="ai"]').click();
+  assert.ok(await page.locator('#serviceGrid .service-card').count()<48,'phone category chips work');
+  await page.locator('#categoryTabs [data-category="all"]').click();
   assert.equal(await page.locator('#serviceGrid .service-card').count(),48);
   const overflow=async label=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,label);
   const dialogOverflow=async()=>assert.equal(await page.locator('#serviceDialog').evaluate(e=>e.scrollWidth>e.clientWidth+1),false,'dialog horizontal overflow');
@@ -40,28 +40,22 @@ MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxCo
    await page.setViewportSize({width,height});await overflow('storefront '+width);
    if(width<=780){
     assert.ok((await page.locator('.site-header').boundingBox()).height<=146,'compact phone header');
-    const cols=await page.locator('#serviceGrid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
-    assert.equal(cols,width<360?2:3,'reference card columns');
+    // Every shelf scrolls sideways inside itself, never the page.
+    assert.ok(await page.locator('.mx-rail').first().evaluate(e=>e.scrollWidth>e.clientWidth),'games shelf swipes');
     assert.ok(await page.locator('#serviceGrid h3').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=13),'readable service name');
    }
-   if(width===390){await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>[...document.querySelectorAll('#serviceGrid .service-card:nth-child(-n+3) img')].every(i=>i.complete&&i.naturalWidth>0));await page.screenshot({path:path.join(root,'qa','reference-home.png')});}
+   if(width===390){await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>[...document.querySelectorAll('#picksGrid .pick-card:nth-child(-n+2) img')].every(i=>i.complete&&i.naturalWidth>0));await page.screenshot({path:path.join(root,'qa','reference-home.png')});}
    await page.locator('#picksGrid [data-open-service="pubg"]').click();await dialogOverflow();
    if(width===390)await page.screenshot({path:path.join(root,'qa','reference-plans.png')});
-   await page.locator('#serviceNext').click();await page.locator('#fulfill-player-id').fill('5123456789');
+   await page.locator('#fulfill-player-id').fill('5123456789');
    if(width===390){
-    await page.setViewportSize({width,height:360});
-    await page.locator('#fulfill-player-id').click();await page.locator('#serviceNext').click();
-    await page.locator('#servicePrev').click();assert.equal(await page.locator('#fulfill-player-id').inputValue(),'5123456789');
+    // With the keyboard open the field and the order button still fit.
+    await page.setViewportSize({width,height:360});await page.locator('#fulfill-player-id').click();
+    assert.ok(await page.locator('#orderButton').isVisible());assert.equal(await page.locator('#fulfill-player-id').inputValue(),'5123456789');
     await page.setViewportSize({width,height});
    }
-   await page.locator('#serviceNext').click();await dialogOverflow();
-   if(width===390){
-    await page.locator('[data-service-edit-step="2"]').click();assert.equal(await page.locator('#fulfill-player-id').inputValue(),'5123456789');await page.locator('#serviceNext').click();
-    await page.locator('[data-service-edit-step="1"]').click();await page.locator('#serviceNext').click();await page.locator('#serviceNext').click();
-    await page.screenshot({path:path.join(root,'qa','reference-review-top.png')});
-   }
+   await dialogOverflow();
    for(const header of await page.locator('#dialogPaymentMethods .payment-card-header').all())await header.click();
-   await page.locator('#reviewConfirmed').check();
    await page.locator('#orderButton').scrollIntoViewIfNeeded();
    const bounds=await page.locator('#orderButton').boundingBox();assert.ok(bounds.width>100&&bounds.height>=44);
    if(width===390)await page.screenshot({path:path.join(root,'qa','mobile-checkout-final.png')});
@@ -80,10 +74,8 @@ MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxCo
   for(const style of ['default','list','wide','magazine','compact']){
    await page.evaluate(style=>MoxDesign.apply({...MoxDesign.current(),cardStyle:style,mobileColumns:10,mobileCardScale:1,mobileFontScale:80}),style);
    await overflow(style);assert.ok(await page.locator('#serviceGrid h3').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=13));
-   assert.equal(await page.locator('#serviceGrid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),3);
   }
   await page.evaluate(()=>MoxDesign.apply({...MoxDesign.DEFAULTS,mobileLayout:'vertical'}));
-  assert.equal(await page.locator('#serviceGrid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
   await page.evaluate(()=>MoxDesign.apply(MoxDesign.DEFAULTS));
   await page.locator('#mobileAccountBtn').click();assert.equal(await page.locator('#mobileLoginAction').isVisible(),true);await page.locator('[data-close-dialog="mobileMoreDialog"]').click();
   await page.locator('#mobileMoreBtn').click();await page.locator('#mobileThemeAction').click();await page.locator('[data-close-dialog="mobileMoreDialog"]').click();

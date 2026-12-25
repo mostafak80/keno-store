@@ -98,7 +98,7 @@ function layout({ title, description, url, image, body, ld, extraScripts = '' })
   <meta property="og:image" content="${SITE}${image}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/assets/icons/favicon.png">
-  <link rel="preload" href="/assets/cairo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/cairo-v2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/service-page.css">
   <script type="application/ld+json">${ld}</script>
 </head>
