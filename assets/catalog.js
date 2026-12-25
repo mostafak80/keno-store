@@ -1,6 +1,6 @@
 window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T16:07:57.988Z",
+  "updatedAt": "2026-12-25T00:29:57.487Z",
   "settings": {
     "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
@@ -1890,7 +1890,7 @@ window.MOX_CATALOG = {
           "label": "اشتراك شهري",
           "price": 310,
           "group": "Fortnite Crew",
-          "note": "يشمل 800 V-Bucks وBattle Pass وMusic Pass وLEGO Pass وRocket Pass Premium وسكنات ومكافآت حصرية.",
+          "note": "يشمل 800 V-Bucks و Battle Pass و Music Pass و LEGO Pass و Rocket Pass Premium وسكنات ومكافآت حصرية.",
           "available": true
         }
       ],
@@ -2130,11 +2130,87 @@ window.MOX_CATALOG = {
       "id": "coin-master",
       "name": "كوين ماستر — Coin Master",
       "category": "games",
-      "description": "طلبات شحن كوين ماستر حسب المتاح.",
+      "description": "شحن كوين ماستر للآيفون والأندرويد، اختار الشحنة بسعرها الرسمي في اللعبة.",
       "mark": "CM",
       "icon": "coins",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "coin-master-1",
+          "label": "شحنة 43.99 ج.م",
+          "price": 70,
+          "group": "شحن Coin Master",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "coin-master-2",
+          "label": "شحنة 87.99 ج.م",
+          "price": 140,
+          "group": "شحن Coin Master",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "coin-master-3",
+          "label": "شحنة 129.99 ج.م",
+          "price": 210,
+          "group": "شحن Coin Master",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "coin-master-4",
+          "label": "شحنة 175 ج.م",
+          "price": 280,
+          "group": "شحن Coin Master",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "coin-master-5",
+          "label": "شحنة 219.99 ج.م",
+          "price": 345,
+          "group": "شحن Coin Master",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "coin-master-6",
+          "label": "شحنة 350 ج.م",
+          "price": 560,
+          "group": "شحن Coin Master",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "coin-master-7",
+          "label": "شحنة 439.99 ج.م",
+          "price": 690,
+          "group": "شحن Coin Master",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "coin-master-8",
+          "label": "شحنة 659.99 ج.م",
+          "price": 1035,
+          "group": "شحن Coin Master",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "coin-master-9",
+          "label": "شحنة 889 ج.م",
+          "price": 1380,
+          "group": "شحن Coin Master",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "اختار الشحنة اللي سعرها في اللعبة نفس السعر المكتوب.",
+        "نفس الأسعار للآيفون والأندرويد."
+      ],
       "featured": false,
       "visible": true,
       "color": "gold",
@@ -2159,7 +2235,12 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "coin-master-1",
+          "coin-master-3",
+          "coin-master-5",
+          "coin-master-7"
+        ]
       },
       "aliases": "Coin Master CM"
     },
@@ -2203,11 +2284,63 @@ window.MOX_CATALOG = {
       "id": "osn",
       "name": "أو إس إن بلس — OSN+",
       "category": "entertainment",
-      "description": "اشتراكات مشاهدة حسب المدة والخطة المتاحة.",
+      "description": "اشتراك OSN+ رسمي على إيميلك، شهري أو سنوي.",
       "mark": "OSN+",
       "icon": "tv",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "osn-1",
+          "label": "بإعلانات",
+          "price": 140,
+          "group": "OSN+ — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "osn-2",
+          "label": "موبايل",
+          "price": 130,
+          "group": "OSN+ — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "osn-3",
+          "label": "Standard",
+          "price": 240,
+          "group": "OSN+ — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "osn-4",
+          "label": "Premium",
+          "price": 335,
+          "group": "OSN+ — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "osn-5",
+          "label": "Standard",
+          "price": 2365,
+          "group": "OSN+ — سنة",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "osn-6",
+          "label": "Premium",
+          "price": 3335,
+          "group": "OSN+ — سنة",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "اشتراك رسمي بيتفعّل على إيميلك.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "red",
@@ -2217,12 +2350,22 @@ window.MOX_CATALOG = {
         "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
         "fields": [
           {
+            "id": "account-email",
+            "type": "email",
+            "label": "الإيميل اللي هيتفعل عليه الاشتراك",
+            "required": true,
+            "placeholder": "name@example.com",
+            "hint": "الاشتراك الرسمي بيتفعّل على الإيميل ده.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
             "id": "details",
             "type": "textarea",
-            "label": "تفاصيل تنفيذ الخدمة",
+            "label": "ملاحظات (اختياري)",
             "required": false,
-            "placeholder": "وضّح المطلوب بدون كلمات مرور",
-            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "placeholder": "",
+            "hint": "",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2232,7 +2375,12 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "osn-1",
+          "osn-2",
+          "osn-3",
+          "osn-4"
+        ]
       },
       "aliases": "OSN+ OSN+"
     },
@@ -2240,11 +2388,39 @@ window.MOX_CATALOG = {
       "id": "yango",
       "name": "يانجو بلاي — Yango Play",
       "category": "entertainment",
-      "description": "اشتراكات يانجو بلاي؛ اسأل عن المدد المتاحة.",
+      "description": "اشتراك Yango Play رسمي على إيميلك، ومنه خطة معاها Crunchyroll.",
       "mark": "YANGO",
       "icon": "play",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "yango-1",
+          "label": "Basic",
+          "price": 195,
+          "group": "Yango Play — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "yango-2",
+          "label": "Premium",
+          "price": 280,
+          "group": "Yango Play — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "yango-3",
+          "label": "Yango Play + Crunchyroll",
+          "price": 320,
+          "group": "Yango Play — شهر",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "اشتراك رسمي بيتفعّل على إيميلك.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "orange",
@@ -2254,12 +2430,22 @@ window.MOX_CATALOG = {
         "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
         "fields": [
           {
+            "id": "account-email",
+            "type": "text",
+            "label": "الإيميل أو رقم الحساب اللي هيتفعل عليه الاشتراك",
+            "required": true,
+            "placeholder": "",
+            "hint": "الاشتراك الرسمي بيتفعّل على الإيميل ده.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
             "id": "details",
             "type": "textarea",
-            "label": "تفاصيل تنفيذ الخدمة",
+            "label": "ملاحظات (اختياري)",
             "required": false,
-            "placeholder": "وضّح المطلوب بدون كلمات مرور",
-            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "placeholder": "",
+            "hint": "",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2269,7 +2455,11 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "yango-1",
+          "yango-2",
+          "yango-3"
+        ]
       },
       "aliases": "Yango Play YANGO"
     },
@@ -2280,8 +2470,28 @@ window.MOX_CATALOG = {
       "description": "اشتراك Disney+ للأفلام والمسلسلات والكرتون.",
       "mark": "DISNEY+",
       "icon": "tv",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "disney-1",
+          "label": "شهر واحد",
+          "price": 240,
+          "group": "Disney+ Premium",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "disney-2",
+          "label": "سنة كاملة",
+          "price": 2365,
+          "group": "Disney+ Premium",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "اشتراك رسمي بيتفعّل على إيميلك.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "blue",
@@ -2291,12 +2501,22 @@ window.MOX_CATALOG = {
         "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
         "fields": [
           {
+            "id": "account-email",
+            "type": "email",
+            "label": "الإيميل اللي هيتفعل عليه الاشتراك",
+            "required": true,
+            "placeholder": "name@example.com",
+            "hint": "الاشتراك الرسمي بيتفعّل على الإيميل ده.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
             "id": "details",
             "type": "textarea",
-            "label": "المدة المطلوبة وأي تفاصيل",
+            "label": "ملاحظات (اختياري)",
             "required": false,
             "placeholder": "",
-            "hint": "هنأكد معاك السعر والمدة المتاحة على واتساب قبل الدفع.",
+            "hint": "",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2306,7 +2526,10 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "disney-1",
+          "disney-2"
+        ]
       },
       "aliases": "Disney Plus ديزني بلس ديزني"
     },
@@ -2314,11 +2537,47 @@ window.MOX_CATALOG = {
       "id": "youtube-premium",
       "name": "يوتيوب بريميوم — YouTube Premium",
       "category": "entertainment",
-      "description": "يوتيوب من غير إعلانات، تشغيل في الخلفية، وYouTube Music.",
+      "description": "يوتيوب من غير إعلانات، تشغيل في الخلفية، و YouTube Music.",
       "mark": "YOUTUBE",
       "icon": "play",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "ytp-1",
+          "label": "فردي",
+          "price": 130,
+          "group": "YouTube Premium — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "ytp-2",
+          "label": "عائلي",
+          "price": 225,
+          "group": "YouTube Premium — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "ytp-3",
+          "label": "طالب",
+          "price": 80,
+          "group": "YouTube Premium — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "ytp-4",
+          "label": "Lite",
+          "price": 80,
+          "group": "YouTube Premium — شهر",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "اشتراك رسمي بيتفعّل على إيميلك.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "red",
@@ -2328,12 +2587,22 @@ window.MOX_CATALOG = {
         "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
         "fields": [
           {
+            "id": "account-email",
+            "type": "email",
+            "label": "إيميل جوجل اللي هيتفعل عليه الاشتراك",
+            "required": true,
+            "placeholder": "name@example.com",
+            "hint": "الاشتراك الرسمي بيتفعّل على الإيميل ده.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
             "id": "details",
             "type": "textarea",
-            "label": "المدة المطلوبة وإيميل الحساب لو متاح",
+            "label": "ملاحظات (اختياري)",
             "required": false,
             "placeholder": "",
-            "hint": "هنأكد معاك السعر والمدة المتاحة على واتساب قبل الدفع.",
+            "hint": "",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2343,7 +2612,12 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "ytp-1",
+          "ytp-2",
+          "ytp-3",
+          "ytp-4"
+        ]
       },
       "aliases": "YouTube Premium يوتيوب بريميوم يوتيوب ميوزك"
     },
@@ -2354,8 +2628,44 @@ window.MOX_CATALOG = {
       "description": "اشتراك WATCH IT للمسلسلات والأفلام المصرية والعربية.",
       "mark": "WATCH IT",
       "icon": "tv",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "watchit-1",
+          "label": "شهر واحد",
+          "price": 30,
+          "group": "WATCH IT Standard",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "watchit-2",
+          "label": "سنة كاملة",
+          "price": 280,
+          "group": "WATCH IT Standard",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "watchit-3",
+          "label": "شهر واحد",
+          "price": 140,
+          "group": "WATCH IT Premium",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "watchit-4",
+          "label": "سنة كاملة",
+          "price": 1390,
+          "group": "WATCH IT Premium",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "اشتراك رسمي بيتفعّل على إيميلك.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "orange",
@@ -2365,12 +2675,22 @@ window.MOX_CATALOG = {
         "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
         "fields": [
           {
+            "id": "account-email",
+            "type": "email",
+            "label": "الإيميل اللي هيتفعل عليه الاشتراك",
+            "required": true,
+            "placeholder": "name@example.com",
+            "hint": "الاشتراك الرسمي بيتفعّل على الإيميل ده.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
             "id": "details",
             "type": "textarea",
-            "label": "المدة المطلوبة وأي تفاصيل",
+            "label": "ملاحظات (اختياري)",
             "required": false,
             "placeholder": "",
-            "hint": "هنأكد معاك السعر والمدة المتاحة على واتساب قبل الدفع.",
+            "hint": "",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2380,7 +2700,12 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "watchit-1",
+          "watchit-2",
+          "watchit-3",
+          "watchit-4"
+        ]
       },
       "aliases": "Watch It واتش ات واتش إت"
     },
@@ -2391,8 +2716,60 @@ window.MOX_CATALOG = {
       "description": "اشتراك TOD لمشاهدة المباريات والبطولات والقنوات الرياضية.",
       "mark": "TOD",
       "icon": "tv",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "tod-1",
+          "label": "Mobile",
+          "price": 185,
+          "group": "TOD — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "tod-2",
+          "label": "HD",
+          "price": 515,
+          "group": "TOD — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "tod-3",
+          "label": "4K",
+          "price": 880,
+          "group": "TOD — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "tod-4",
+          "label": "Mobile",
+          "price": 2085,
+          "group": "TOD — سنة",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "tod-5",
+          "label": "HD",
+          "price": 2780,
+          "group": "TOD — سنة",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "tod-6",
+          "label": "4K",
+          "price": 3475,
+          "group": "TOD — سنة",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "اشتراك رسمي بيتفعّل على إيميلك.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "blue",
@@ -2402,12 +2779,22 @@ window.MOX_CATALOG = {
         "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
         "fields": [
           {
+            "id": "account-email",
+            "type": "email",
+            "label": "الإيميل اللي هيتفعل عليه الاشتراك",
+            "required": true,
+            "placeholder": "name@example.com",
+            "hint": "الاشتراك الرسمي بيتفعّل على الإيميل ده.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
             "id": "details",
             "type": "textarea",
-            "label": "البطولة أو المدة المطلوبة",
+            "label": "ملاحظات (اختياري)",
             "required": false,
             "placeholder": "",
-            "hint": "هنأكد معاك السعر والمدة المتاحة على واتساب قبل الدفع.",
+            "hint": "",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2417,7 +2804,12 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "tod-1",
+          "tod-2",
+          "tod-3",
+          "tod-4"
+        ]
       },
       "aliases": "TOD تود beIN بي ان سبورت مباريات"
     },
@@ -2425,11 +2817,39 @@ window.MOX_CATALOG = {
       "id": "crunchyroll",
       "name": "كرانشي رول — Crunchyroll",
       "category": "entertainment",
-      "description": "اشتراكات الأنمي حسب الخطة المتاحة.",
+      "description": "اشتراك Crunchyroll رسمي على إيميلك لعشاق الأنمي.",
       "mark": "CRUNCHY",
       "icon": "clapperboard",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "crunchy-1",
+          "label": "Fan",
+          "price": 350,
+          "group": "Crunchyroll — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "crunchy-2",
+          "label": "Mega Fan",
+          "price": 445,
+          "group": "Crunchyroll — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "crunchy-3",
+          "label": "Mega Fan",
+          "price": 4450,
+          "group": "Crunchyroll — سنة",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "اشتراك رسمي بيتفعّل على إيميلك.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "orange",
@@ -2439,12 +2859,22 @@ window.MOX_CATALOG = {
         "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
         "fields": [
           {
+            "id": "account-email",
+            "type": "email",
+            "label": "الإيميل اللي هيتفعل عليه الاشتراك",
+            "required": true,
+            "placeholder": "name@example.com",
+            "hint": "الاشتراك الرسمي بيتفعّل على الإيميل ده.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
             "id": "details",
             "type": "textarea",
-            "label": "تفاصيل تنفيذ الخدمة",
+            "label": "ملاحظات (اختياري)",
             "required": false,
-            "placeholder": "وضّح المطلوب بدون كلمات مرور",
-            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "placeholder": "",
+            "hint": "",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2454,7 +2884,11 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "crunchy-1",
+          "crunchy-2",
+          "crunchy-3"
+        ]
       },
       "aliases": "Crunchyroll CRUNCHY"
     },
@@ -2532,11 +2966,71 @@ window.MOX_CATALOG = {
       "id": "music",
       "name": "اشتراكات الموسيقى — Music Subscriptions",
       "category": "entertainment",
-      "description": "اشتراكات منصات الموسيقى والترفيه حسب المتاح.",
+      "description": "اشتراكات Spotify و Apple Music و أنغامي رسمي على حسابك.",
       "mark": "MUSIC",
       "icon": "headphones",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "music-1",
+          "label": "فردي",
+          "price": 115,
+          "group": "Spotify — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "music-2",
+          "label": "Duo",
+          "price": 155,
+          "group": "Spotify — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "music-3",
+          "label": "Family",
+          "price": 195,
+          "group": "Spotify — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "music-4",
+          "label": "طالب",
+          "price": 60,
+          "group": "Spotify — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "music-5",
+          "label": "فردي",
+          "price": 115,
+          "group": "Apple Music — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "music-6",
+          "label": "Plus",
+          "price": 100,
+          "group": "أنغامي (Anghami) — شهر",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "music-7",
+          "label": "عائلي",
+          "price": 150,
+          "group": "أنغامي (Anghami) — شهر",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "اشتراك رسمي بيتفعّل على إيميلك.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "green",
@@ -2546,12 +3040,22 @@ window.MOX_CATALOG = {
         "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
         "fields": [
           {
+            "id": "account-email",
+            "type": "email",
+            "label": "الإيميل اللي هيتفعل عليه الاشتراك",
+            "required": true,
+            "placeholder": "name@example.com",
+            "hint": "الاشتراك الرسمي بيتفعّل على الإيميل ده.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
             "id": "details",
             "type": "textarea",
-            "label": "تفاصيل تنفيذ الخدمة",
+            "label": "ملاحظات (اختياري)",
             "required": false,
-            "placeholder": "وضّح المطلوب بدون كلمات مرور",
-            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "placeholder": "",
+            "hint": "",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2561,18 +3065,52 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "music-1",
+          "music-3",
+          "music-5",
+          "music-6"
+        ]
       }
     },
     {
       "id": "gemini",
       "name": "جيميني — Google Gemini",
       "category": "ai",
-      "description": "اشتراكات Google Gemini وGoogle Antigravity حسب الخطة اللي تحتاجها.",
+      "description": "اشتراكات Google AI Pro و Google AI Plus و Google One رسمي على إيميلك، ومعاها Google Antigravity.",
       "mark": "GEMINI",
       "icon": "sparkles",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "gemini-1",
+          "label": "شهر واحد",
+          "price": 1310,
+          "group": "Google AI Pro — 5TB",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "gemini-2",
+          "label": "شهر واحد",
+          "price": 630,
+          "group": "Google AI Plus — 2TB",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "gemini-3",
+          "label": "شهر واحد",
+          "price": 135,
+          "group": "Google One — 100GB",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "Google Antigravity خطته المجانية ببلاش، والحدود الأعلى بتيجي مع Google AI Pro.",
+        "اشتراك رسمي بيتفعّل على إيميلك.",
+        "بنأكد معاك تفاصيل التفعيل على واتساب قبل الدفع."
+      ],
       "featured": false,
       "visible": true,
       "color": "blue",
@@ -2582,12 +3120,22 @@ window.MOX_CATALOG = {
         "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
         "fields": [
           {
+            "id": "account-email",
+            "type": "email",
+            "label": "إيميل جوجل اللي هيتفعل عليه الاشتراك",
+            "required": true,
+            "placeholder": "name@example.com",
+            "hint": "الاشتراك الرسمي بيتفعّل على الإيميل ده.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
             "id": "details",
             "type": "textarea",
-            "label": "تفاصيل تنفيذ الخدمة",
+            "label": "ملاحظات (اختياري)",
             "required": false,
-            "placeholder": "وضّح المطلوب بدون كلمات مرور",
-            "hint": "يحدد المتجر البيانات اللازمة حسب طريقة التنفيذ المتفق عليها.",
+            "placeholder": "",
+            "hint": "",
             "helpImage": "",
             "helpAlt": ""
           }
@@ -2597,7 +3145,11 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "gemini-1",
+          "gemini-2",
+          "gemini-3"
+        ]
       },
       "aliases": "Gemini Pro GEMINI Antigravity انتجرافتي جيمناي"
     },
@@ -2951,10 +3503,243 @@ window.MOX_CATALOG = {
           "group": "رصيد App Store مصري",
           "note": "",
           "available": true
+        },
+        {
+          "id": "appstore-usd-2",
+          "label": "2$ رصيد",
+          "price": 140,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-3",
+          "label": "3$ رصيد",
+          "price": 210,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-4",
+          "label": "4$ رصيد",
+          "price": 280,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-5",
+          "label": "5$ رصيد",
+          "price": 345,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-6",
+          "label": "6$ رصيد",
+          "price": 415,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-7",
+          "label": "7$ رصيد",
+          "price": 485,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-8",
+          "label": "8$ رصيد",
+          "price": 555,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-9",
+          "label": "9$ رصيد",
+          "price": 625,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-10",
+          "label": "10$ رصيد",
+          "price": 690,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-15",
+          "label": "15$ رصيد",
+          "price": 1035,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-20",
+          "label": "20$ رصيد",
+          "price": 1380,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-25",
+          "label": "25$ رصيد",
+          "price": 1725,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-30",
+          "label": "30$ رصيد",
+          "price": 2070,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-40",
+          "label": "40$ رصيد",
+          "price": 2760,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-50",
+          "label": "50$ رصيد",
+          "price": 3450,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-60",
+          "label": "60$ رصيد",
+          "price": 4140,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-70",
+          "label": "70$ رصيد",
+          "price": 4830,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-75",
+          "label": "75$ رصيد",
+          "price": 5175,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-80",
+          "label": "80$ رصيد",
+          "price": 5520,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-90",
+          "label": "90$ رصيد",
+          "price": 6210,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-100",
+          "label": "100$ رصيد",
+          "price": 6900,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-150",
+          "label": "150$ رصيد",
+          "price": 10350,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-200",
+          "label": "200$ رصيد",
+          "price": 13800,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-250",
+          "label": "250$ رصيد",
+          "price": 17250,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-300",
+          "label": "300$ رصيد",
+          "price": 20700,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-350",
+          "label": "350$ رصيد",
+          "price": 24150,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-400",
+          "label": "400$ رصيد",
+          "price": 27600,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-450",
+          "label": "450$ رصيد",
+          "price": 31050,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "appstore-usd-500",
+          "label": "500$ رصيد",
+          "price": 34500,
+          "group": "رصيد App Store أمريكي (دولار)",
+          "note": "",
+          "available": true
         }
       ],
       "notes": [
-        "رصيد الدولار (أمريكي) وشراء التطبيقات والاشتراكات سعرهم بيتأكد على واتساب."
+        "أي مبلغ دولار تاني بين 2$ و500$ سعره بيتأكد على واتساب.",
+        "شراء التطبيقات والاشتراكات سعره بيتأكد على واتساب."
       ],
       "featured": false,
       "visible": true,
@@ -2967,7 +3752,7 @@ window.MOX_CATALOG = {
           {
             "id": "details",
             "type": "textarea",
-            "label": "ملاحظات (لو عايز رصيد دولار اكتب القيمة)",
+            "label": "ملاحظات (لو عايز مبلغ مختلف اكتبه)",
             "required": false,
             "placeholder": "مثال: رصيد مصري 200 جنيه، أو رصيد أمريكي 10$",
             "hint": "هنأكد معاك السعر على واتساب قبل الدفع.",
@@ -2983,8 +3768,8 @@ window.MOX_CATALOG = {
         "featuredPlanIds": [
           "appstore-egp-100",
           "appstore-egp-500",
-          "appstore-egp-1000",
-          "appstore-egp-2000"
+          "appstore-usd-10",
+          "appstore-usd-25"
         ]
       },
       "aliases": "تطبيقات App Store APP ابل ستور آبل ايتونز iTunes رصيد ابل"
@@ -3157,11 +3942,94 @@ window.MOX_CATALOG = {
       "id": "paypal",
       "name": "تحويلات باي بال — PayPal Transfers",
       "category": "payments",
-      "description": "اسأل عن قيمة التحويل والرسوم قبل التنفيذ.",
+      "description": "تحويل رصيد PayPal بالدولار، من 1$ لحد 500$.",
       "mark": "PayPal",
       "icon": "wallet-cards",
-      "plans": [],
-      "notes": [],
+      "plans": [
+        {
+          "id": "paypal-1",
+          "label": "1$",
+          "price": 70,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "paypal-2",
+          "label": "2$",
+          "price": 140,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "paypal-3",
+          "label": "3$",
+          "price": 210,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "paypal-4",
+          "label": "4$",
+          "price": 280,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "paypal-5",
+          "label": "5$",
+          "price": 345,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "paypal-10",
+          "label": "10$",
+          "price": 690,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "paypal-20",
+          "label": "20$",
+          "price": 1380,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "paypal-50",
+          "label": "50$",
+          "price": 3450,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "paypal-100",
+          "label": "100$",
+          "price": 6900,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        },
+        {
+          "id": "paypal-500",
+          "label": "500$",
+          "price": 34500,
+          "group": "تحويل PayPal",
+          "note": "",
+          "available": true
+        }
+      ],
+      "notes": [
+        "أي مبلغ تاني بين 1$ و500$ سعره بيتأكد على واتساب."
+      ],
       "featured": false,
       "visible": true,
       "color": "blue",
@@ -3183,8 +4051,8 @@ window.MOX_CATALOG = {
           {
             "id": "amount",
             "type": "text",
-            "label": "المبلغ والعملة المطلوبان",
-            "required": true,
+            "label": "مبلغ مختلف (اختياري)",
+            "required": false,
             "placeholder": "",
             "hint": "يتم الاتفاق على الرسوم قبل الدفع.",
             "helpImage": "",
@@ -3196,7 +4064,12 @@ window.MOX_CATALOG = {
           "",
           ""
         ],
-        "featuredPlanIds": []
+        "featuredPlanIds": [
+          "paypal-5",
+          "paypal-10",
+          "paypal-50",
+          "paypal-100"
+        ]
       },
       "aliases": "تحويلات PayPal PayPal"
     },
