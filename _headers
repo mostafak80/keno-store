@@ -10,6 +10,11 @@
   X-Permitted-Cross-Domain-Policies: none
   Cache-Control: public, max-age=0, must-revalidate
 
+# The Google sign-in tab must keep its link to the store page while it moves to Google
+/auth-window.html
+  ! Cross-Origin-Opener-Policy
+  Cross-Origin-Opener-Policy: unsafe-none
+
 # Long-term cache for static binary assets (fonts, icons, images)
 /assets/*.woff
   Cache-Control: public, max-age=2592000, immutable
