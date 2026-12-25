@@ -17,6 +17,35 @@
   // Anyone can send an order, so nothing read back from the cloud is trusted to have the right shape.
   const cleanOrder = order => root.MoxOrder?.normalizeOrder ? root.MoxOrder.normalizeOrder(order) : order;
 
+  // Some browsers refuse window.open for the Google window but still open ordinary links, so fall back to one.
+  // auth-window.html hands its window back to this page, which then sends it to Google and can close it later.
+  function openAuthTab(url, name) {
+    const started = Date.now();
+    const tab = {
+      win: null,
+      get closed() { return tab.win ? tab.win.closed : Date.now() - started > 8000; },
+      focus() {},
+      close() { tab.win?.close(); }
+    };
+    root.moxAuthWindow = win => { tab.win = win; win.location.replace(url); };
+    const link = Object.assign(document.createElement('a'), { href: '/auth-window.html', target: name, rel: 'opener', hidden: true });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    return tab;
+  }
+  let authTab = null;
+  function allowAuthTab() {
+    const nativeOpen = root.open;
+    if (nativeOpen.moxAuth) return;
+    root.open = function (url, name, features) {
+      const popup = nativeOpen.call(root, url, name, features);
+      if (popup || !String(url).includes('/__/auth/handler')) return popup;
+      return (authTab = openAuthTab(url, name));
+    };
+    root.open.moxAuth = true;
+  }
+
   let firebaseApp = null;
   let firebaseAuth = null;
   let firestoreDb = null;
@@ -115,6 +144,8 @@
       const provider = new authModules.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
 
+      authTab = null;
+      allowAuthTab();
       try {
         const result = await authModules.signInWithPopup(fb.auth, provider);
         const user = result.user;
@@ -126,14 +157,17 @@
           idToken: await user.getIdToken()
         };
       } catch (err) {
-        if (err.code === 'auth/popup-closed-by-user') {
+        const closed = err.code === 'auth/popup-closed-by-user';
+        if (closed && (!authTab || authTab.win)) {
           throw new Error('تم إلغاء تسجيل الدخول من قبل المستخدم.');
-        } else if (err.code === 'auth/popup-blocked') {
+        } else if (closed || err.code === 'auth/popup-blocked') {
           throw new Error('المتصفح منع نافذة Google. من الأيقونة اللي جنب عنوان الموقع افتح إعدادات الموقع، واسمح بـ Pop-ups and redirects (النوافذ المنبثقة)، وبعدها جرّب تاني.');
         } else if (err.code === 'auth/unauthorized-domain') {
           throw new Error('هذا النطاق غير مصرح به في Firebase Console. أضف النطاق في Authorized Domains.');
         }
         throw new Error(`تعذّر تسجيل الدخول باستخدام Google: ${err.message}`);
+      } finally {
+        authTab?.close();
       }
     },
 

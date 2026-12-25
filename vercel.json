@@ -41,6 +41,15 @@
       ]
     },
     {
+      "source": "/auth-window.html",
+      "headers": [
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "unsafe-none"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)\\.woff",
       "headers": [
         {

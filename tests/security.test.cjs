@@ -53,6 +53,9 @@ test('production headers stay strict and internal files are not deployed',()=>{
   assert.doesNotMatch(script,/unsafe-inline|unsafe-eval|\*|https:(?:\s|$)/);
   for(const part of ["default-src 'self'","script-src-attr 'none'","object-src 'none'","base-uri 'self'","frame-ancestors 'none'"])assert.ok(csp.includes(part),part);
   assert.equal(headers['Cross-Origin-Opener-Policy'],'same-origin-allow-popups');assert.match(headers['Strict-Transport-Security'],/max-age=\d{8}/);
+  // Only the sign-in helper page relaxes the opener policy, and nothing else.
+  const relaxed=JSON.parse(read('vercel.json')).headers.filter(r=>r.headers.some(h=>h.key==='Cross-Origin-Opener-Policy'&&h.value==='unsafe-none'));
+  assert.deepEqual(relaxed.map(r=>[r.source,r.headers.length]),[['/auth-window.html',1]]);
   for(const [key,value] of Object.entries(headers))assert.ok(read('_headers').includes(`  ${key}: ${value}`),'_headers differs: '+key);
   const ignored=read('.vercelignore').split('\n');
   for(const entry of ['/tests','/tools','/qa','/*.zip','/*.md','/firestore.rules'])assert.ok(ignored.includes(entry),entry);
