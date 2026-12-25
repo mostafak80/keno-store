@@ -10,7 +10,6 @@
   const Config = window.MoxConfig || {};
   const ImageUtils = window.MoxImage || {};
   const OrderUtils = window.MoxOrder || {};
-  const GitHubClientFactory = window.MoxGitHub || {};
   const CatalogParser = window.MoxCatalogParser || {};
   const SearchEngine = window.MoxSearch || {};
 
@@ -70,10 +69,7 @@
   let draft = null;
   let baseData = null;
   let adminOpen = false;
-  let client = null;
   let sha = null;
-  let activeRepo = '';
-  let activeBranch = '';
 
   let category = 'all';
   let query = '';
@@ -98,6 +94,8 @@
   let masterPlanCatFilter = 'all';
   let masterPlanSrvFilter = 'all';
   let masterPlanStatusFilter = 'all';
+  let ordersCache = null; // Filled once, then kept current by the live listener: searching must not re-read the cloud.
+  let repoUpdatedAt = window.MOX_CATALOG?.updatedAt || null; // Version of assets/catalog.js this page was served with.
 
   const viewData = () => (preview && draft ? draft : live);
 
@@ -109,7 +107,7 @@
     try { localStorage.setItem(key, value); return true; } catch (_) { return false; }
   }
   function draftKey() {
-    return 'mox.admin.draft.v2:' + (activeRepo || location.host + location.pathname) + ':' + (activeBranch || 'local');
+    return 'mox.admin.draft.v2:' + location.host + location.pathname + ':local';
   }
   function isDirty() {
     return Boolean(draft && baseData && JSON.stringify(draft) !== JSON.stringify(baseData));
@@ -120,8 +118,6 @@
       data: draft,
       base: baseData,
       sha,
-      repo: activeRepo,
-      branch: activeBranch,
       timestamp: Date.now()
     }));
     if (!saved) {
@@ -154,6 +150,11 @@
     if (el && typeof el.close === 'function') el.close();
   }
 
+  /** Western digits everywhere in the admin; order times come from the timestamp, not the saved text. */
+  const adminDate = ms => new Date(ms).toLocaleString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+  const orderDate = order => Number(order.timestamp) ? adminDate(Number(order.timestamp)) : (order.dateStr || '—');
+  const canAdmin = action => !window.MoxAdminAuth || window.MoxAdminAuth.hasPermission(action);
+
   let confirmResolver = null;
   function confirmAction(title, message, label = 'تأكيد') {
     if (confirmResolver) return Promise.resolve(false);
@@ -163,6 +164,8 @@
     $('confirmDialog').showModal();
     return new Promise(resolve => { confirmResolver = resolve; });
   }
+
+  window.confirmAdminAction = confirmAction;
 
   function resolveConfirm(value) {
     $('confirmDialog').close();
@@ -1057,22 +1060,13 @@
     }
   }
 
-  async function updateOrdersBadgeCount() {
-    if (!adminOpen) return;
-    try {
-      let orders = [];
-      if (window.MoxFirebase && typeof window.MoxFirebase.getOrders === 'function') {
-        orders = await window.MoxFirebase.getOrders();
-      } else {
-        orders = await MoxOrderStore.getOrders();
-      }
-      const count = orders.length;
-      const badge = $('adminOrdersBadge');
-      if (badge) {
-        badge.textContent = count;
-        badge.hidden = count === 0;
-      }
-    } catch (_) {}
+  function updateOrdersBadgeCount() {
+    const badge = $('adminOrdersBadge');
+    if (!badge || !ordersCache) return;
+    const count = ordersCache.filter(o => (o.status || 'pending') === 'pending').length;
+    badge.textContent = count;
+    badge.hidden = count === 0;
+    badge.setAttribute('aria-label', `${count} طلب مستني رد`);
   }
 
   function getOrderOptionsFromDialog() {
@@ -1816,23 +1810,6 @@
   }
 
   // --- Routing & Admin View Switching ---
-  function inferRepo() {
-    const host = location.hostname;
-    if (host.endsWith('.github.io')) {
-      const owner = host.slice(0, -10);
-      const repo = location.pathname.split('/').filter(Boolean)[0];
-      return owner + '/' + (repo || owner + '.github.io');
-    }
-    return '';
-  }
-
-  const lastConnection = (() => {
-    try { return JSON.parse(storageGet('mox.admin.connection.v2') || 'null'); } catch (_) { return null; }
-  })();
-
-  if ($('repoInput')) $('repoInput').value = inferRepo() || lastConnection?.repo || '';
-  if ($('branchInput')) $('branchInput').value = lastConnection?.branch || 'main';
-
   let adminScriptPromise = null;
   /** Visitors get a smaller stylesheet; the admin swaps in the complete one, in the same rule order. */
   function loadAdminStyles() {
@@ -1848,7 +1825,7 @@
   }
   async function loadAdminAssets() {
     await loadAdminStyles();
-    for (const src of ['./js/design-admin.js', './js/texts-admin.js']) {
+    for (const src of ['./js/draft.js', './js/design-admin.js', './js/texts-admin.js']) {
       if (document.querySelector('script[data-admin-src="'+src+'"]')) continue;
       await new Promise((resolve,reject) => {
         const script = document.createElement('script'); script.dataset.adminSrc=src; script.src=src;
@@ -1918,6 +1895,7 @@
     // STRICT ACCESS GUARD:
     // If not authenticated as admin, NEVER open admin view or workspace
     if (requestedAdmin && !isAuthorizedAdmin()) {
+      document.body.classList.remove('admin-mode');
       if ($('storefront')) {
         $('storefront').hidden = false;
         $('storefront').style.removeProperty('display');
@@ -1962,6 +1940,7 @@
       }
     }
     document.querySelectorAll('.floating-contact').forEach(el => { el.hidden = isAdmin; });
+    document.body.classList.toggle('admin-mode', isAdmin);
 
     if (isAdmin && preview) {
       preview = false;
@@ -1971,23 +1950,9 @@
     }
 
     if (isAdmin) {
-      if ($('adminHeading')) $('adminHeading').hidden = false;
+      // The admin's own styles and scripts load first; the workspace opens when they are ready.
       if ($('adminLogin')) $('adminLogin').hidden = true;
-      if ($('adminWorkspace')) $('adminWorkspace').hidden = false;
-
-      ensureAdminWorkspace().then(() => {
-        loadAdminScript().then(admin => {
-          if (admin && typeof admin.init === 'function') {
-            admin.init();
-          }
-        }).catch(() => { /* loadAdminScript already reports a recoverable error. */ });
-      }).catch(() => {
-        loadAdminScript().then(admin => {
-          if (admin && typeof admin.init === 'function') {
-            admin.init();
-          }
-        }).catch(() => {});
-      });
+      loadAdminScript().then(admin => admin?.init?.()).catch(() => { /* loadAdminScript already reports a recoverable error. */ });
       window.scrollTo({ top: 0, behavior: 'instant' });
     } else if (hash.startsWith('#service/')) {
       // Direct deep link handler (e.g. #service/pubg or #service/pubg/pubg-3)
@@ -2011,12 +1976,28 @@
     if ($('adminMessage')) $('adminMessage').hidden = true;
 
     const saved = storageGet(draftKey());
+    let note = '';
     if (restore && saved) {
       try {
         const record = JSON.parse(saved);
         const previous = CatalogParser.validate(record.data);
-        if (previous && Array.isArray(previous.services) && previous.services.length > 0) {
+        const base = record.base ? CatalogParser.validate(record.base) : null;
+        if (!previous.services.length) throw new Error('empty draft');
+        if (base && JSON.stringify(base) === JSON.stringify(baseData)) {
           draft = previous;
+        } else if (base && window.MoxDraft) {
+          // The store was updated after this draft was saved: keep the edits, never bring back the older prices.
+          const edited = window.MoxDraft.changes(base, previous).length > 0;
+          const merged = window.MoxDraft.merge(base, previous, baseData);
+          draft = CatalogParser.validate(merged.data);
+          if (merged.conflicts.length) {
+            storageSet(draftKey() + ':before-merge', saved);
+            note = `المتجر اتحدّث بعد آخر مرة فتحت فيها اللوحة. سيبنا القيمة المنشورة في: ${merged.conflicts.slice(0, 5).join('، ')}. راجعها لو كنت عدّلتها.`;
+          } else if (edited) {
+            note = 'المتجر اتحدّث بعد آخر مرة فتحت فيها اللوحة. تعديلاتك اللي ما اتنشرتش لسه موجودة فوق النسخة الجديدة.';
+          }
+        } else {
+          storageSet(draftKey() + ':before-merge', saved);
         }
       } catch (_) {
         draft = JSON.parse(JSON.stringify(data));
@@ -2028,51 +2009,44 @@
     if ($('adminWorkspace')) $('adminWorkspace').hidden = false;
     renderAdmin();
     saveDraft();
+    if (note) showAdminMessage(note);
   }
 
   // --- Admin Bridge Interface for js/admin.js ---
   window.getAdminDraft = () => draft || live;
+  window.getAdminPublished = () => baseData || live;
   window.saveAdminDraft = () => {
     saveDraft();
     renderStore();
     renderAdmin();
   };
-  window.renderAdminStore = () => {
-    if (!draft) {
-      startWorkspace(live, null).then(() => renderAdmin());
-    } else {
-      if ($('adminHeading')) $('adminHeading').hidden = false;
-      if ($('adminLogin')) $('adminLogin').hidden = true;
-      if ($('adminWorkspace')) $('adminWorkspace').hidden = false;
-      renderAdmin();
-    }
+  window.renderAdminStore = async () => {
+    if (!draft) await startWorkspace(live, null);
+    if ($('adminHeading')) $('adminHeading').hidden = false;
+    if ($('adminLogin')) $('adminLogin').hidden = true;
+    if ($('adminWorkspace')) $('adminWorkspace').hidden = false;
+    renderAdmin();
+    await renderAdminOrders(true);
   };
-  window.ensureAdminWorkspace = async (creds = null) => {
-    if (draft && !creds?.token) {
+  /** Live order updates: refresh the orders only, so an edit in progress elsewhere is never re-rendered. */
+  window.setAdminOrders = orders => {
+    const known = ordersCache && new Set(ordersCache.map(o => o.id));
+    ordersCache = orders;
+    if (!adminOpen) return;
+    renderAdminOrders();
+    const fresh = known ? orders.filter(o => !known.has(o.id) && (o.status || 'pending') === 'pending') : [];
+    if (fresh.length) toast(fresh.length === 1 ? `طلب جديد: ${fresh[0].id}` : `${fresh.length} طلبات جديدة وصلت.`);
+  };
+  window.ensureAdminWorkspace = async () => {
+    if (draft) {
       if ($('adminHeading')) $('adminHeading').hidden = false;
       if ($('adminLogin')) $('adminLogin').hidden = true;
       if ($('adminWorkspace')) $('adminWorkspace').hidden = false;
       renderAdmin();
       return draft;
     }
-    if (creds?.token && creds?.repo) {
-      try {
-        const candidate = GitHubClientFactory.createGitHubClient(window.fetch.bind(window), creds.repo, creds.branch || 'main', creds.token);
-        const remote = await candidate.load();
-        client?.clear();
-        client = candidate;
-        activeRepo = creds.repo;
-        activeBranch = creds.branch || 'main';
-        storageSet('mox.admin.connection.v2', JSON.stringify({ repo: creds.repo, branch: creds.branch || 'main' }));
-        await startWorkspace(remote.data, remote.sha);
-        showAdminMessage('تم الاتصال بـ GitHub وتحميل أحدث نسخة بنجاح. عدّل كما تشاء، ثم اضغط «نشر التعديلات».');
-        return draft;
-      } catch (err) {
-        console.warn('Could not connect to GitHub:', err);
-        throw err;
-      }
-    }
-    await startWorkspace(live, null);
+    await Promise.race([liveCatalogReady, new Promise(resolve => setTimeout(resolve, 5000))]);
+    if (!draft) await startWorkspace(live, null);
     return draft;
   };
   window.showToast = msg => toast(msg);
@@ -2093,37 +2067,46 @@
     return true;
   };
 
-  function updateAdminStatus() {
-    if ($('connectionStatus')) {
-      $('connectionStatus').textContent = client
-        ? `متصل بـ GitHub: ${activeRepo} (${activeBranch})`
-        : 'تحرير مسودة محلية — غير متصل بـ GitHub';
-    }
-    if ($('draftStatus')) {
-      $('draftStatus').textContent = isDirty()
-        ? 'توجد تعديلات محفوظة في المسودة ولم تُنشر بعد.'
-        : 'المسودة متطابقة مع النسخة المحملة.';
-    }
-    if ($('publishButton')) $('publishButton').disabled = publishing || !isDirty();
-    if ($('logoutButton')) $('logoutButton').disabled = publishing;
-    if ($('connectFromDraft')) $('connectFromDraft').hidden = Boolean(client);
-    if ($('reloadRemote')) $('reloadRemote').hidden = !client;
+  function draftChanges() {
+    return isDirty() ? (window.MoxDraft?.changes(baseData, draft) || ['تعديلات']) : [];
   }
-
-  function renderAdmin() {
+  function updateAdminStatus() {
+    const count = draftChanges().length, dirty = isDirty();
+    if ($('draftStatus')) {
+      $('draftStatus').textContent = !dirty ? 'كل التعديلات منشورة'
+        : count === 1 ? 'تعديل واحد لسه ما اتنشرش' : count === 2 ? 'تعديلين لسه ما اتنشروش' : `${count} ${count > 10 ? 'تعديل' : 'تعديلات'} لسه ما اتنشرتش`;
+      $('draftStatus').classList.toggle('is-dirty', dirty);
+    }
+    const mayPublish = canAdmin('publish_github');
+    if ($('publishButton')) {
+      $('publishButton').disabled = publishing || !dirty || !mayPublish;
+      $('publishButton').title = mayPublish ? '' : 'النشر متاح لمالك المتجر فقط';
+    }
+    if ($('logoutButton')) $('logoutButton').disabled = publishing;
+    if ($('lastPublished') && baseData?.updatedAt) $('lastPublished').textContent = `آخر نشر: ${adminDate(baseData.updatedAt)}`;
+    updateAdminCounts();
+  }
+  function updateAdminCounts() {
     if (!draft) return;
-
     if ($('adminServiceCount')) $('adminServiceCount').textContent = draft.services.length;
     if ($('adminPlanCount')) $('adminPlanCount').textContent = draft.services.reduce((acc, s) => acc + s.plans.length, 0);
     if ($('adminVisibleCount')) $('adminVisibleCount').textContent = draft.services.filter(s => s.visible).length;
     if ($('adminQuoteCount')) $('adminQuoteCount').textContent = draft.services.filter(s => !s.plans.length).length;
+  }
+  /** On phones each table row becomes a card, so every cell carries its column name. */
+  function labelCells(tbody) {
+    const heads = [...(tbody.closest('table')?.querySelectorAll('thead th') || [])].map(th => th.textContent.trim());
+    tbody.querySelectorAll('tr').forEach(row => [...row.cells].forEach((cell, i) => { if (cell.colSpan === 1) cell.dataset.label = heads[i] || ''; }));
+  }
+
+  function renderAdmin() {
+    if (!draft) return;
 
     updateAdminStatus();
     renderAdminTable();
     renderAdminCategories();
     renderAdminPayments();
     renderAdminOrders();
-    updateOrdersBadgeCount();
     if (activeServicesView === 'master-plans') {
       renderMasterPlansTable();
     }
@@ -2189,69 +2172,50 @@
       return;
     }
 
-    tbody.innerHTML = services.map((s, idx) => {
+    tbody.innerHTML = services.map(s => {
       const minPrice = SearchEngine.minPrice(s);
       const cat = draft.categories.find(c => c.id === s.category);
       const realIdx = draft.services.findIndex(serv => serv.id === s.id);
       const isFirst = realIdx === 0;
       const isLast = realIdx === draft.services.length - 1;
-      const badgeHtml = s.badge ? `<span class="status-pill featured-status" style="font-size:0.68rem;padding:2px 7px;">${esc(s.badge)}</span>` : '';
-
       const isHidden = !s.visible || s.status === 'hidden';
       const isUnavailable = !isHidden && (s.available === false || s.status === 'unavailable');
 
-      let statusBadge = '';
-      if (isHidden) {
-        statusBadge = `<button type="button" class="status-pill clickable hidden-status" data-toggle-status="${esc(s.id)}" title="انقر للتبديل: مخفية -> نشطة">مخفية</button>`;
-      } else if (isUnavailable) {
-        statusBadge = `<button type="button" class="status-pill clickable warning-status" data-toggle-status="${esc(s.id)}" title="انقر للتبديل: غير متاحة -> مخفية">غير متاحة</button>`;
-      } else {
-        statusBadge = `<button type="button" class="status-pill clickable active-pill" data-toggle-status="${esc(s.id)}" title="انقر للتبديل: نشطة -> غير متاحة">نشطة ومتاحة</button>`;
-      }
+      const [state, stateLabel, nextLabel] = isHidden ? ['hidden', 'مخفية', 'إظهارها'] : isUnavailable ? ['off', 'غير متاحة', 'إخفائها'] : ['on', 'ظاهرة ومتاحة', 'جعلها غير متاحة'];
+      const image = s.image ? `<img class="admin-thumb" src="${esc(s.image)}" alt="" loading="lazy" decoding="async">` : `<span class="admin-thumb">${icon(cat?.icon || 'layers')}</span>`;
 
       return `
         <tr>
           <td>
-            <strong>${esc(s.name)}</strong>
-            <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
-              <small class="field-hint" style="margin:0;">${esc(s.mark || '')}</small>
-              ${badgeHtml}
-            </div>
+            <div class="admin-service-cell">${image}<div><strong>${serviceNameHtml(s.name)}</strong>${s.badge ? `<small>${esc(s.badge)}</small>` : ''}</div></div>
           </td>
           <td>${esc(cat?.name || s.category)}</td>
-          <td>${s.plans.length} عرض</td>
-          <td>${minPrice !== null ? `${money(minPrice)} ج.م` : (s.plans.length ? 'غير متاحة' : 'حسب الطلب')}</td>
+          <td>${s.plans.length || '—'}</td>
+          <td><b class="admin-money">${minPrice !== null ? `${money(minPrice)} ج.م` : (s.plans.length ? 'غير متاحة' : 'حسب الطلب')}</b></td>
           <td>
-            <div class="button-row" style="gap:4px;flex-wrap:wrap;">
-              ${statusBadge}
-              <button type="button" class="status-pill clickable ${s.featured ? 'featured-status' : 'dimmed-status'}" data-toggle-featured="${esc(s.id)}" title="انقر لتمييز الخدمة في المختارات">
-                ${s.featured ? 'مميزة ★' : 'عادية'}
-              </button>
+            <div class="admin-cell-row">
+              <button type="button" class="admin-state is-${state}" data-toggle-status="${esc(s.id)}" title="اضغط لـ${nextLabel}">${stateLabel}</button>
+              <button type="button" class="admin-star${s.featured ? ' is-on' : ''}" data-toggle-featured="${esc(s.id)}" aria-pressed="${s.featured}" aria-label="تظهر في مختارات MOX" title="${s.featured ? 'شيلها من مختارات MOX' : 'ضيفها لمختارات MOX'}">${icon('star')}</button>
             </div>
           </td>
           <td>
-            <div class="reorder-btn-group">
-              <button type="button" class="icon-btn tiny" data-move-service="${esc(s.id)}" data-dir="top" title="نقل لأول المتجر (القمة)" ${isFirst ? 'disabled' : ''}>
-                🔝
-              </button>
-              <button type="button" class="icon-btn tiny" data-move-service="${esc(s.id)}" data-dir="up" title="تقديم للأعلى خطوة" ${isFirst ? 'disabled' : ''}>
-                ▲
-              </button>
-              <input type="number" class="service-pos-input" min="1" max="${draft.services.length}" value="${realIdx + 1}" data-service-pos="${esc(s.id)}" title="أدخل رقم الترتيب المباشر واضغط Enter">
-              <button type="button" class="icon-btn tiny" data-move-service="${esc(s.id)}" data-dir="down" title="تأخير للأسفل خطوة" ${isLast ? 'disabled' : ''}>
-                ▼
-              </button>
+            <div class="admin-order-controls">
+              <input type="number" class="service-pos-input" min="1" max="${draft.services.length}" value="${realIdx + 1}" data-service-pos="${esc(s.id)}" aria-label="ترتيب ${esc(s.name)}" title="اكتب رقم الترتيب واضغط Enter">
+              <button type="button" class="admin-icon-btn" data-move-service="${esc(s.id)}" data-dir="up" aria-label="قدّم خطوة" title="قدّم خطوة" ${isFirst ? 'disabled' : ''}>${icon('arrow-up')}</button>
+              <button type="button" class="admin-icon-btn" data-move-service="${esc(s.id)}" data-dir="down" aria-label="أخّر خطوة" title="أخّر خطوة" ${isLast ? 'disabled' : ''}>${icon('arrow-down')}</button>
+              <button type="button" class="admin-icon-btn" data-move-service="${esc(s.id)}" data-dir="top" aria-label="انقلها لأول المتجر" title="انقلها لأول المتجر" ${isFirst ? 'disabled' : ''}>${icon('arrow-up-to-line')}</button>
             </div>
           </td>
           <td>
-            <div class="button-row">
-              <button type="button" class="button button-outline small" data-edit-service="${esc(s.id)}">تعديل</button>
-              <button type="button" class="button button-outline small danger-text" data-delete-service="${esc(s.id)}">حذف</button>
+            <div class="admin-cell-row">
+              <button type="button" class="admin-btn" data-edit-service="${esc(s.id)}">${icon('pencil')}<span>تعديل</span></button>
+              <button type="button" class="admin-icon-btn is-danger" data-delete-service="${esc(s.id)}" aria-label="حذف ${esc(s.name)}" title="حذف">${icon('trash-2')}</button>
             </div>
           </td>
         </tr>
       `;
     }).join('');
+    labelCells(tbody);
   }
 
   $('adminSearch')?.addEventListener('input', renderAdminTable);
@@ -2363,7 +2327,7 @@
 
   // --- Admin Tab Switching ---
   const tabButtons = [...document.querySelectorAll('[data-admin-tab]')];
-  function switchTab(button) {
+  function switchTab(button, remember = true) {
     if (settingsDirty && typeof saveSettingsDraft === 'function') {
       saveSettingsDraft(true);
     }
@@ -2374,27 +2338,51 @@
       const panel = $(b.dataset.adminTab);
       if (panel) panel.hidden = !active;
     });
-    if (button.dataset.adminTab === 'adminOrders') {
-      renderAdminOrders();
+    const tab = button.dataset.adminTab;
+    if ($('adminTitle')) $('adminTitle').textContent = button.querySelector('span').textContent;
+    if ($('adminSubtitle')) $('adminSubtitle').textContent = button.dataset.desc || '';
+    setAdminMenu(false);
+    if (remember) {
+      // A refresh, or coming back from the preview, reopens the same section.
+      if (location.hash.startsWith('#admin')) history.replaceState(null, '', '#admin/' + tab);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    if (button.dataset.adminTab === 'adminCare') window.MoxCare?.renderAdmin();
-    if (button.dataset.adminTab === 'adminTexts' && typeof window.initTextsAdminPanel === 'function') {
-      window.initTextsAdminPanel();
-    }
-    if (button.dataset.adminTab === 'adminServiceImages') {
-      renderServiceImagesPanel();
-    }
+    if (tab === 'adminOrders') renderAdminOrders();
+    if (tab === 'adminReviews') window.MoxReviews?.admin();
+    if (tab === 'adminCare') window.MoxCare?.renderAdmin();
+    if (tab === 'adminTexts' && typeof window.initTextsAdminPanel === 'function') window.initTextsAdminPanel();
+    if (tab === 'adminServiceImages') renderServiceImagesPanel();
   }
+  window.openAdminTab = id => {
+    const button = tabButtons.find(b => b.dataset.adminTab === id && !b.hidden);
+    if (button) switchTab(button);
+  };
+
+  /** Phones and tablets: the sections open as a side menu. */
+  function setAdminMenu(open) {
+    const side = $('adminSide');
+    if (!side || side.classList.contains('is-open') === open) return;
+    side.classList.toggle('is-open', open);
+    $('adminScrim').hidden = !open;
+    $('adminMenuBtn').setAttribute('aria-expanded', String(open));
+    if (open) side.querySelector('[aria-selected="true"]')?.focus();
+    else if (side.contains(document.activeElement)) $('adminMenuBtn').focus();
+  }
+  $('adminMenuBtn')?.addEventListener('click', () => setAdminMenu(true));
+  $('adminMenuClose')?.addEventListener('click', () => setAdminMenu(false));
+  $('adminScrim')?.addEventListener('click', () => setAdminMenu(false));
+  $('adminSide')?.addEventListener('keydown', event => { if (event.key === 'Escape') setAdminMenu(false); });
+  $('adminThemeBtn')?.addEventListener('click', () => $('themeToggle')?.click());
 
   tabButtons.forEach(b => {
     b.addEventListener('click', () => switchTab(b));
     b.addEventListener('keydown', event => {
-      if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+      if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) {
         event.preventDefault();
-        let i = tabButtons.indexOf(b);
-        i = event.key === 'Home' ? 0 : event.key === 'End' ? tabButtons.length - 1 : (i + (event.key === 'ArrowLeft' ? 1 : -1) + tabButtons.length) % tabButtons.length;
-        switchTab(tabButtons[i]);
-        tabButtons[i].focus();
+        const shown = tabButtons.filter(t => !t.hidden);
+        let i = shown.indexOf(b);
+        i = event.key === 'Home' ? 0 : event.key === 'End' ? shown.length - 1 : (i + (event.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length;
+        shown[i].focus();
       }
     });
   });
@@ -2470,7 +2458,7 @@
 
     let statusClass = 'has-none';
     let statusText = 'لا توجد صور مخصصة';
-    if (hasDesktop && hasMobile) { statusClass = 'has-both'; statusText = 'صورة كمبيوتر وموبايل ✓'; }
+    if (hasDesktop && hasMobile) { statusClass = 'has-both'; statusText = 'صورة كمبيوتر وموبايل'; }
     else if (hasDesktop) { statusClass = 'has-desktop'; statusText = 'صورة كمبيوتر فقط'; }
     else if (hasMobile) { statusClass = 'has-mobile'; statusText = 'صورة موبايل فقط'; }
 
@@ -2482,8 +2470,8 @@
       ? '1200 × 600 بكسل — نسبة 2:1'
       : '800 × 800 بكسل — نسبة 1:1';
     const uploadLabel = isDesktopActive
-      ? `رفع صورة كمبيوتر${hasDesktop ? ' (تغيير)' : ''}`
-      : `رفع صورة موبايل${hasMobile ? ' (تغيير)' : ''}`;
+      ? (hasDesktop ? 'تغيير الصورة' : 'رفع صورة')
+      : (hasMobile ? 'تغيير الصورة' : 'رفع صورة');
 
     const previewContent = hasCurrentImg
       ? `<img class="simg-preview-img" src="${esc(currentImg)}" alt="${esc(s.name)}" loading="lazy">`
@@ -2527,14 +2515,14 @@
             ${specLabel}
           </div>
           <div class="simg-upload-actions">
-            ${window.MoxServiceArt?.desktop(s.id) ? `<button type="button" class="button button-outline small" data-simg-default="${esc(s.id)}" data-simg-device="${activeDevice}">استعادة الصورة الأصلية</button>` : ''}
-            <label class="simg-upload-btn ${hasCurrentImg ? 'has-image' : ''}" title="${specLabel}" style="cursor:pointer;">
+            ${window.MoxServiceArt?.desktop(s.id) ? `<button type="button" class="button button-outline small" data-simg-default="${esc(s.id)}" data-simg-device="${activeDevice}">الصورة الأصلية</button>` : ''}
+            <label class="simg-upload-btn ${hasCurrentImg ? 'has-image' : ''}" title="${specLabel}">
               <i data-icon="${hasCurrentImg ? 'refresh-cw' : 'upload'}"></i>
               <span>${uploadLabel}</span>
               <input type="file" accept="image/*" class="simg-file-input" data-simg-upload="${esc(s.id)}" data-simg-device="${isDesktopActive ? 'desktop' : 'mobile'}">
             </label>
             ${hasCurrentImg ? `
-            <button type="button" class="simg-remove-btn" data-simg-remove="${esc(s.id)}" data-simg-device="${isDesktopActive ? 'desktop' : 'mobile'}" title="حذف هذه الصورة">
+            <button type="button" class="simg-remove-btn" data-simg-remove="${esc(s.id)}" data-simg-device="${isDesktopActive ? 'desktop' : 'mobile'}" title="حذف هذه الصورة" aria-label="حذف الصورة">
               <i data-icon="trash-2"></i>
             </button>` : ''}
           </div>
@@ -2544,8 +2532,8 @@
         <div class="simg-status-row">
           <div class="simg-status-dot ${statusClass}"></div>
           <span>${statusText}</span>
-          <button type="button" class="button button-outline small" style="margin-inline-start:auto;padding:3px 10px;font-size:0.72rem;" data-simg-open-editor="${esc(s.id)}" title="فتح محرر الخدمة الكامل">
-            <i data-icon="settings-2"></i> تفاصيل
+          <button type="button" class="button button-outline small" data-simg-open-editor="${esc(s.id)}" title="فتح محرر الخدمة الكامل">
+            <i data-icon="pencil"></i> تعديل الخدمة
           </button>
         </div>
 
@@ -2676,16 +2664,17 @@
           <td>${icon(cat.icon)}</td>
           <td><strong>${esc(cat.name)}</strong></td>
           <td><code>${esc(cat.id)}</code></td>
-          <td>${count} خدمة</td>
+          <td>${count}</td>
           <td>
-            <div class="button-row">
-              <button type="button" class="button button-outline small" data-edit-cat="${esc(cat.id)}">تعديل</button>
-              <button type="button" class="button button-outline small danger-text" data-delete-cat="${esc(cat.id)}">حذف</button>
+            <div class="admin-cell-row">
+              <button type="button" class="admin-btn" data-edit-cat="${esc(cat.id)}">${icon('pencil')}<span>تعديل</span></button>
+              <button type="button" class="admin-icon-btn is-danger" data-delete-cat="${esc(cat.id)}" aria-label="حذف ${esc(cat.name)}" title="حذف">${icon('trash-2')}</button>
             </div>
           </td>
         </tr>
       `;
     }).join('');
+    labelCells(tbody);
   }
 
   function openCategoryDialog(catId = null) {
@@ -2802,19 +2791,17 @@
     if (!tbody) return;
 
     if (!Array.isArray(draft.paymentMethods) || draft.paymentMethods.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" class="centered">لا توجد وسائل دفع مضافة حاليًا. انقر على «إضافة وسيلة دفع» للبدء.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="centered">لا توجد وسائل دفع مضافة حاليًا. انقر على «إضافة وسيلة دفع» للبدء.</td></tr>';
       return;
     }
 
     tbody.innerHTML = draft.paymentMethods.map((pm, idx) => {
       const isFirst = idx === 0;
       const isLast = idx === draft.paymentMethods.length - 1;
-      const statusHtml = pm.enabled
-        ? `<button type="button" class="status-pill visible-status status-btn" data-toggle-pm-status="${esc(pm.id)}" title="انقر للتعطيل">مفعّلة ✓</button>`
-        : `<button type="button" class="status-pill hidden-status status-btn" data-toggle-pm-status="${esc(pm.id)}" title="انقر للتفعيل">معطّلة ✕</button>`;
+      const statusHtml = `<button type="button" class="admin-state is-${pm.enabled ? 'on' : 'hidden'}" data-toggle-pm-status="${esc(pm.id)}" title="اضغط ${pm.enabled ? 'للإيقاف' : 'للتشغيل'}">${pm.enabled ? 'شغالة' : 'متوقفة'}</button>`;
 
       const linkHtml = pm.link
-        ? `<a href="${esc(pm.link)}" target="_blank" rel="noopener noreferrer" class="link-action-btn small" style="padding: 2px 8px; font-size: 0.72rem;">${icon('external-link')} فتح الرابط</a>`
+        ? `<a href="${esc(pm.link)}" target="_blank" rel="noopener noreferrer" class="admin-link">${icon('external-link')} جرّب الرابط</a>`
         : '<span class="field-hint">—</span>';
 
       return `
@@ -2822,27 +2809,26 @@
           <td><span class="payment-icon-badge">${icon(pm.icon || 'wallet-cards')}</span></td>
           <td>
             <strong>${esc(pm.name)}</strong>
-            <div class="field-hint" style="font-size:0.75rem;"><code>${esc(pm.id)}</code></div>
           </td>
-          <td><strong dir="ltr" style="font-family: monospace;">${esc(pm.number)}</strong></td>
-          <td>${esc(pm.accountName || '—')}</td>
+          <td><strong dir="ltr">${esc(pm.number)}</strong>${pm.accountName ? `<small class="admin-pay-method">باسم <bdi>${esc(pm.accountName)}</bdi></small>` : ''}</td>
           <td>${linkHtml}</td>
           <td>${statusHtml}</td>
           <td>
-            <div class="reorder-controls">
-              <button type="button" class="reorder-btn" data-move-pm-up="${esc(pm.id)}" ${isFirst ? 'disabled' : ''} title="تقديم للأعلى">▲</button>
-              <button type="button" class="reorder-btn" data-move-pm-down="${esc(pm.id)}" ${isLast ? 'disabled' : ''} title="تأخير للأسفل">▼</button>
+            <div class="admin-order-controls">
+              <button type="button" class="admin-icon-btn" data-move-pm-up="${esc(pm.id)}" ${isFirst ? 'disabled' : ''} aria-label="قدّم" title="قدّم">${icon('arrow-up')}</button>
+              <button type="button" class="admin-icon-btn" data-move-pm-down="${esc(pm.id)}" ${isLast ? 'disabled' : ''} aria-label="أخّر" title="أخّر">${icon('arrow-down')}</button>
             </div>
           </td>
           <td>
-            <div class="button-row">
-              <button type="button" class="button button-outline small" data-edit-pm="${esc(pm.id)}">تعديل</button>
-              <button type="button" class="button button-outline small danger-text" data-delete-pm="${esc(pm.id)}">حذف</button>
+            <div class="admin-cell-row">
+              <button type="button" class="admin-btn" data-edit-pm="${esc(pm.id)}">${icon('pencil')}<span>تعديل</span></button>
+              <button type="button" class="admin-icon-btn is-danger" data-delete-pm="${esc(pm.id)}" aria-label="حذف ${esc(pm.name)}" title="حذف">${icon('trash-2')}</button>
             </div>
           </td>
         </tr>
       `;
     }).join('');
+    labelCells(tbody);
   }
 
   function openPaymentDialog(pmId = null) {
@@ -2854,7 +2840,7 @@
     const presetSelect = $('paymentTemplateSelect');
     if (presetSelect) {
       const templates = Config.PAYMENT_TEMPLATES || [];
-      presetSelect.innerHTML = '<option value="">-- اختيار وسيلة شائعة لتعبئة تلقائية --</option>' +
+      presetSelect.innerHTML = '<option value="">اختار وسيلة جاهزة</option>' +
         templates.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
       presetSelect.value = '';
     }
@@ -3073,149 +3059,109 @@
   /** The price in an order comes from the customer's browser, so compare it with the catalog. */
   function priceWarning(order) {
     const check = OrderUtils.priceCheck(order, live);
-    if (check) return `<span class="order-price-alert" role="note">⚠️ أقل من سعر الموقع الحالي (${esc(money(check.expected))} ج.م). راجع قبل التنفيذ.</span>`;
-    return order.malformed ? '<span class="order-price-alert" role="note">⚠️ الطلب فيه بيانات غير سليمة. راجعه مع العميل.</span>' : '';
+    if (check) return `<span class="order-price-alert" role="note">أقل من سعر الموقع الحالي (${esc(money(check.expected))} ج.م). راجع قبل التنفيذ.</span>`;
+    return order.malformed ? '<span class="order-price-alert" role="note">الطلب فيه بيانات غير سليمة. راجعه مع العميل.</span>' : '';
   }
 
-  async function renderAdminOrders() {
-    MoxReviews.admin();
+  /** Draws the orders already in memory; `refresh` reads them again from the cloud. */
+  async function renderAdminOrders(refresh = false) {
     const tbody = $('adminOrdersTableBody');
     const emptyState = $('adminOrdersEmptyState');
     if (!tbody) return;
+    const showEmpty = (title, text) => {
+      tbody.innerHTML = '';
+      tbody.closest('.table-container').hidden = true;
+      $('adminOrdersEmptyTitle').textContent = title;
+      $('adminOrdersEmptyText').textContent = text;
+      emptyState.hidden = false;
+    };
 
     try {
-      let orders = [];
-      if (window.MoxFirebase && typeof window.MoxFirebase.getOrders === 'function') {
-        orders = await window.MoxFirebase.getOrders();
-      } else {
-        orders = await MoxOrderStore.getOrders();
+      if (refresh || !ordersCache) {
+        ordersCache = typeof window.MoxFirebase?.getOrders === 'function' ? await window.MoxFirebase.getOrders() : await MoxOrderStore.getOrders();
       }
-      updateOrdersBadgeCount();
-
-      // Update KPI Cards
-      if (window.MoxFirebase && typeof window.MoxFirebase.computeKPIs === 'function') {
-        const kpi = window.MoxFirebase.computeKPIs(orders);
-        if ($('kpiTotalOrders')) $('kpiTotalOrders').textContent = kpi.totalOrders;
-        if ($('kpiPendingOrders')) $('kpiPendingOrders').textContent = kpi.pendingOrders;
-        if ($('kpiDeliveredOrders')) $('kpiDeliveredOrders').textContent = kpi.deliveredOrders;
-        if ($('kpiRevenue')) $('kpiRevenue').textContent = Number(kpi.totalRevenue || 0).toLocaleString('en-US') + ' ج.م';
-        if ($('kpiPopularService')) $('kpiPopularService').textContent = kpi.popularService || '—';
-      }
-
-      const searchVal = ($('ordersSearch')?.value || '').trim().toLowerCase();
-      const statusFilterVal = $('ordersStatusFilter')?.value || 'all';
-
-      const filtered = orders.filter(o => {
-        const orderStatus = o.status || 'pending';
-        if (statusFilterVal !== 'all' && orderStatus !== statusFilterVal) {
-          return false;
-        }
-        if (!searchVal) return true;
-        const textToSearch = [
-          o.id,
-          o.customerName,
-          o.customerAccount,
-          o.customerPhone,
-          o.transferNumber,
-          o.paymentMethod,
-          o.notes,
-          (o.items || []).map(it => it.serviceName + ' ' + it.planLabel).join(' '),
-          o.serviceName,
-          o.planLabel
-        ].filter(Boolean).join(' ').toLowerCase();
-        return textToSearch.includes(searchVal);
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = '';
-        if (emptyState) emptyState.hidden = false;
+    } catch (err) {
+      console.error('Failed to load orders:', err);
+      if (!ordersCache) {
+        showEmpty('الطلبات ما اتحمّلتش', 'راجع الإنترنت وحدّث الصفحة. الطلبات نفسها محفوظة على السحابة.');
+        showAdminMessage('تعذر تحميل الطلبات من السحابة. راجع الاتصال، ولو المشكلة فضلت سجّل خروج وادخل تاني.');
         return;
       }
-
-      if (emptyState) emptyState.hidden = true;
-
-      tbody.innerHTML = filtered.map(o => {
-        const dateStr = o.dateStr || (o.timestamp ? new Date(o.timestamp).toLocaleString('ar-EG') : '—');
-
-        let itemsHtml = '';
-        if (Array.isArray(o.items) && o.items.length > 0) {
-          itemsHtml = o.items.map(it => `
-            <div class="order-item-chip">
-              <strong>${esc(it.serviceName)}</strong>: ${esc(it.planLabel || 'الخدمة')}<pre dir="auto">${esc((Array.isArray(it.fulfillment) ? it.fulfillment : []).map(f=>f.label+": "+f.value).join("\n"))}</pre> ${it.quantity > 1 ? `<span class="quantity-badge">×${esc(it.quantity)}</span>` : ''}
-            </div>
-          `).join('');
-        } else if (o.serviceName) {
-          itemsHtml = `<div class="order-item-chip"><strong>${esc(o.serviceName)}</strong>: ${esc(o.planLabel || 'الخدمة')}</div>`;
-        } else {
-          itemsHtml = '<span style="color:var(--muted);">طلب مخصص</span>';
-        }
-
-        const accInfo = [];
-        if (o.customerName) accInfo.push(`<div><strong>${esc(o.customerName)}</strong></div>`);
-        if (o.customerPhone) accInfo.push(`<div><small style="color:var(--muted);">الهاتف:</small> <span dir="ltr">${esc(o.customerPhone)}</span></div>`);
-        if (o.customerAccount) accInfo.push(`<div><small style="color:var(--muted);">الحساب:</small> <strong>${esc(o.customerAccount)}</strong></div>`);
-        if (o.transferNumber) accInfo.push(`<div><small style="color:var(--muted);">التحويل:</small> <span dir="ltr">${esc(o.transferNumber)}</span></div>`);
-        if (o.notes) accInfo.push(`<div><small style="color:var(--muted);">ملاحظة:</small> <em>${esc(o.notes)}</em></div>`);
-        const accHtml = accInfo.length > 0 ? accInfo.join('') : '<span style="color:var(--muted);">—</span>';
-
-        const currentStatus = o.status || 'pending';
-
-        let receiptHtml = '';
-        if (o.hasReceipt && OrderUtils.safeReceiptUrl(o.receipt?.dataUrl)) {
-          receiptHtml = `
-            <button type="button" class="receipt-table-preview-btn" data-order-action="view-receipt" data-order-id="${esc(o.id)}" title="فحص الإيصال بالحجم الكامل">
-              <img src="${esc(OrderUtils.safeReceiptUrl(o.receipt.dataUrl))}" alt="إيصال" class="receipt-table-thumb" loading="lazy">
-              <span>عرض</span>
-            </button>
-          `;
-        } else {
-          receiptHtml = `<span class="status-pill draft-pill" style="font-size:0.75rem;">بدون إيصال</span>`;
-        }
-
-        return `
-          <tr data-order-row="${esc(o.id)}">
-            <td>
-              <strong class="order-id-badge" dir="ltr">${esc(o.id)}</strong>
-              <div style="font-size:0.75rem;color:var(--muted);margin-top:3px;">${esc(dateStr)}</div>
-            </td>
-            <td><div class="order-acc-cell">${accHtml}</div></td>
-            <td><div class="order-items-cell">${itemsHtml}</div></td>
-            <td><strong class="order-price">${esc(o.total || 0)} ج.م</strong>${priceWarning(o)}</td>
-            <td><span class="status-pill active-pill" style="font-size:0.75rem;">${esc(o.paymentMethod || 'فودافون كاش')}</span></td>
-            <td>
-              <select class="order-status-select" data-order-action="change-status" data-order-id="${esc(o.id)}" aria-label="تغيير حالة الطلب">
-                <option value="pending" ${currentStatus === 'pending' ? 'selected' : ''}>قيد الانتظار</option>
-                <option value="paid" ${currentStatus === 'paid' ? 'selected' : ''}>تم التحويل</option>
-                <option value="processing" ${currentStatus === 'processing' ? 'selected' : ''}>جاري التنفيذ</option>
-                <option value="delivered" ${currentStatus === 'delivered' ? 'selected' : ''}>تم التسليم</option>
-                <option value="cancelled" ${currentStatus === 'cancelled' ? 'selected' : ''}>ملغي</option>
-              </select>
-            </td>
-            <td>${receiptHtml}</td>
-            <td>
-              <div class="button-row" style="gap:4px;">
-                <button type="button" class="icon-btn" data-order-action="view-details" data-order-id="${esc(o.id)}" title="عرض تفاصيل الطلب والحالة">
-                  <i data-icon="eye"></i>
-                </button>
-                ${o.hasReceipt && o.receipt?.dataUrl ? `
-                  <button type="button" class="icon-btn" data-order-action="download-receipt" data-order-id="${esc(o.id)}" title="تحميل صورة الإيصال">
-                    <i data-icon="download"></i>
-                  </button>
-                ` : ''}
-                <button type="button" class="icon-btn danger-text" data-order-action="delete-order" data-order-id="${esc(o.id)}" title="حذف الطلب">
-                  <i data-icon="trash-2"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      hydrateIcons();
-    } catch (err) {
-      console.error('Failed to render orders:', err);
-      showAdminMessage('تعذر تحميل الطلبات من السحابة. تحقق من الاتصال وتسجيل الدخول وصلاحيات Firebase؛ لم يتم تأكيد بيانات الطلبات.');
     }
+    const orders = ordersCache;
+    updateOrdersBadgeCount();
+
+    if (typeof window.MoxFirebase?.computeKPIs === 'function') {
+      const kpi = window.MoxFirebase.computeKPIs(orders);
+      if ($('kpiTotalOrders')) $('kpiTotalOrders').textContent = kpi.totalOrders;
+      if ($('kpiPendingOrders')) $('kpiPendingOrders').textContent = kpi.pendingOrders;
+      if ($('kpiDeliveredOrders')) $('kpiDeliveredOrders').textContent = kpi.deliveredOrders;
+      if ($('kpiRevenue')) $('kpiRevenue').textContent = money(kpi.totalRevenue || 0) + ' ج.م';
+      if ($('kpiPopularService')) $('kpiPopularService').textContent = (kpi.popularService || '—').split(' — ')[0];
+    }
+
+    const searchVal = ($('ordersSearch')?.value || '').trim().toLowerCase();
+    const statusFilterVal = $('ordersStatusFilter')?.value || 'all';
+    const filtered = orders.filter(o => {
+      if (statusFilterVal !== 'all' && (o.status || 'pending') !== statusFilterVal) return false;
+      if (!searchVal) return true;
+      return [
+        o.id, o.customerName, o.customerAccount, o.customerPhone, o.transferNumber, o.paymentMethod, o.notes, o.serviceName, o.planLabel,
+        ...(o.items || []).flatMap(it => [it.serviceName, it.planLabel, ...(Array.isArray(it.fulfillment) ? it.fulfillment.map(f => f.value) : [])])
+      ].filter(Boolean).join(' ').toLowerCase().includes(searchVal);
+    });
+
+    if (!filtered.length) {
+      if (orders.length) showEmpty('مفيش طلبات بالبحث ده', 'غيّر كلمة البحث أو اختار «كل الحالات».');
+      else showEmpty('مفيش طلبات لسه', 'أول ما عميل يبعت طلب هيظهر هنا على طول ببياناته وإيصاله.');
+      return;
+    }
+    emptyState.hidden = true;
+    tbody.closest('.table-container').hidden = false;
+
+    const statuses = Object.values(Config.ORDER_STATUSES || {});
+    const line = (label, value, dir = 'auto') => value ? `<div><small>${label}</small> <bdi dir="${dir}">${esc(value)}</bdi></div>` : '';
+    tbody.innerHTML = filtered.map(o => {
+      const items = Array.isArray(o.items) && o.items.length ? o.items : [{ serviceName: o.serviceName || 'طلب مخصص', planLabel: o.planLabel }];
+      const itemsHtml = items.map(it => {
+        const fields = (Array.isArray(it.fulfillment) ? it.fulfillment : []).map(f => line(esc(f.label) + ':', f.value)).join('');
+        return `<div class="admin-order-item"><strong>${esc(it.serviceName)}</strong><span><span class="admin-plan-label" dir="auto">${esc(it.planLabel || "")}</span>${it.quantity > 1 ? ` <b class="admin-qty">× ${esc(it.quantity)}</b>` : ''}</span>${fields}</div>`;
+      }).join('');
+      const customer = (o.customerName ? `<strong>${esc(o.customerName)}</strong>` : '')
+        + line('الموبايل:', o.customerPhone, 'ltr') + line('الحساب:', o.customerAccount) + line('محوّل من:', o.transferNumber, 'ltr') + line('ملاحظة:', o.notes);
+      const status = o.status || 'pending';
+      const receiptUrl = o.hasReceipt ? OrderUtils.safeReceiptUrl(o.receipt?.dataUrl) : '';
+      const phone = o.customerPhone ? OrderUtils.cleanWhatsAppNumber(o.customerPhone) : '';
+      const id = esc(o.id);
+      return `
+        <tr data-order-row="${id}" data-status="${esc(status)}">
+          <td><strong class="admin-order-id" dir="ltr">${id}</strong><small>${esc(orderDate(o))}</small></td>
+          <td><div class="admin-order-customer">${customer || '—'}</div></td>
+          <td>${itemsHtml}</td>
+          <td><strong class="admin-money">${esc(money(o.total || 0))} ج.م</strong><small class="admin-pay-method">${esc(o.paymentMethod || '')}</small>${priceWarning(o)}</td>
+          <td>${receiptUrl
+            ? `<button type="button" class="admin-receipt" data-order-action="view-receipt" data-order-id="${id}" aria-label="كبّر إيصال ${id}" title="كبّر الإيصال"><img src="${esc(receiptUrl)}" alt="" loading="lazy"></button>`
+            : '<span class="admin-muted">مفيش</span>'}</td>
+          <td>
+            <select class="admin-status-select" data-status="${esc(status)}" data-order-action="change-status" data-order-id="${id}" aria-label="حالة الطلب ${id}">
+              ${statuses.map(st => `<option value="${st.id}"${st.id === status ? ' selected' : ''}>${esc(st.label)}</option>`).join('')}
+            </select>
+            <div class="admin-cell-row">
+              <button type="button" class="admin-btn" data-order-action="view-details" data-order-id="${id}">${icon('eye')}<span>التفاصيل</span></button>
+              ${OrderUtils.isValidWhatsAppNumber(phone) ? `<a class="admin-icon-btn" href="https://wa.me/${phone}?text=${encodeURIComponent(`أهلًا بيك من MOX STORE\nبخصوص طلبك رقم ${o.id}:`)}" target="_blank" rel="noopener noreferrer" aria-label="كلّم العميل على واتساب" title="كلّم العميل على واتساب">${icon('message-circle')}</a>` : ''}
+              <button type="button" class="admin-icon-btn is-danger" data-order-action="delete-order" data-order-id="${id}" aria-label="حذف الطلب ${id}" title="حذف">${icon('trash-2')}</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+    labelCells(tbody);
+  }
+
+  /** The listener confirms the change later; until then show it in the list straight away. */
+  function patchCachedOrder(id, status) {
+    if (ordersCache) ordersCache = status ? ordersCache.map(o => o.id === id ? { ...o, status } : o) : ordersCache.filter(o => o.id !== id);
+    return renderAdminOrders();
   }
 
   // Admin Orders Table Interactions (Click & Change)
@@ -3231,9 +3177,10 @@
           await MoxOrderStore.updateOrderStatus(orderId, newStatus);
         }
         toast(`تم تحديث حالة الطلب ${orderId} إلى: ${statusSelect.options[statusSelect.selectedIndex]?.text}`);
-        await renderAdminOrders();
+        await patchCachedOrder(orderId, newStatus);
       } catch (e) {
         toast(`فشل تحديث الحالة: ${e.message}`);
+        await renderAdminOrders(); // Put the real status back in the list.
       }
     }
   });
@@ -3276,7 +3223,7 @@
         if (order.notes) $('orderModalCustomerNotes').textContent = order.notes;
       }
 
-      const dateStr = order.dateStr || (order.timestamp ? new Date(order.timestamp).toLocaleString('ar-EG') : '—');
+      const dateStr = orderDate(order);
       if ($('orderModalDate')) $('orderModalDate').textContent = dateStr;
       if ($('orderModalPaymentMethod')) $('orderModalPaymentMethod').textContent = order.paymentMethod || '—';
       if ($('orderModalTotalAmount')) $('orderModalTotalAmount').innerHTML = `${esc(order.total || 0)} ج.م${priceWarning(order)}`;
@@ -3284,9 +3231,9 @@
       const statusBadge = $('orderModalStatusBadge');
       if (statusBadge) {
         const statuses = window.MoxConfig?.ORDER_STATUSES || {};
-        const stInfo = statuses[order.status || 'pending'] || { label: order.status || 'قيد الانتظار', class: 'status-pending' };
+        const stInfo = statuses[order.status || 'pending'] || { label: order.status || 'قيد الانتظار', badgeClass: 'status-pending' };
         statusBadge.textContent = stInfo.label;
-        statusBadge.className = `status-pill ${stInfo.class || 'status-pending'}`;
+        statusBadge.className = `status-pill ${stInfo.badgeClass || 'status-pending'}`;
       }
 
       const statusSelect = $('orderModalStatusSelect');
@@ -3302,14 +3249,15 @@
             }
             order.status = newSt;
             const statuses = window.MoxConfig?.ORDER_STATUSES || {};
-            const stInfo = statuses[newSt] || { label: newSt, class: 'status-pending' };
+            const stInfo = statuses[newSt] || { label: newSt, badgeClass: 'status-pending' };
             if (statusBadge) {
               statusBadge.textContent = stInfo.label;
-              statusBadge.className = `status-pill ${stInfo.class || 'status-pending'}`;
+              statusBadge.className = `status-pill ${stInfo.badgeClass || 'status-pending'}`;
             }
             toast(`تم تحديث حالة الطلب إلى: ${stInfo.label}`);
-            await renderAdminOrders();
+            await patchCachedOrder(order.id, newSt);
           } catch (e) {
+            statusSelect.value = order.status || 'pending';
             toast(`فشل تحديث الحالة: ${e.message}`);
           }
         };
@@ -3391,15 +3339,8 @@
       const modalDelBtn = $('orderModalDeleteBtn');
       if (modalDelBtn) {
         modalDelBtn.onclick = async () => {
-          if (await confirmAction('حذف الطلب؟', `هل أنت متأكد من حذف الطلب ${order.id}؟`, 'حذف الطلب')) {
-            if (window.MoxFirebase && typeof window.MoxFirebase.deleteOrder === 'function') {
-              await window.MoxFirebase.deleteOrder(order.id);
-            } else {
-              await MoxOrderStore.deleteOrder(order.id);
-            }
-            closeDialog('orderDetailsDialog');
-            await renderAdminOrders();
-            toast(`تم حذف الطلب ${order.id} بنجاح.`);
+          if (await confirmAction('حذف الطلب؟', `الطلب ${order.id} والإيصال بتاعه هيتحذفوا نهائيًا ومش هينفع يرجعوا.`, 'حذف الطلب')) {
+            if (await deleteOrder(order.id)) closeDialog('orderDetailsDialog');
           }
         };
       }
@@ -3435,7 +3376,7 @@
       if (metaContainer) {
         metaContainer.innerHTML = `
           <div class="receipt-meta-grid">
-            <div><span class="meta-label">تاريخ الطلب:</span> <strong>${esc(order.dateStr || (order.timestamp ? new Date(order.timestamp).toLocaleString('ar-EG') : '—'))}</strong></div>
+            <div><span class="meta-label">تاريخ الطلب:</span> <strong>${esc(orderDate(order))}</strong></div>
             <div><span class="meta-label">إجمالي المبلغ:</span> <strong>${esc(order.total || 0)} ج.م</strong></div>
             <div><span class="meta-label">وسيلة الدفع:</span> <strong>${esc(order.paymentMethod || '—')}</strong></div>
             ${order.customerAccount ? `<div><span class="meta-label">الحساب المستلم:</span> <strong>${esc(order.customerAccount)}</strong></div>` : ''}
@@ -3472,18 +3413,23 @@
     const delBtn = event.target.closest('[data-order-action="delete-order"]');
     if (delBtn) {
       const orderId = delBtn.dataset.orderId;
-      if (await confirmAction('حذف الطلب؟', `هل أنت متأكد من حذف الطلب ${orderId} والإيصال المرفق به؟`, 'حذف الطلب')) {
-        if (window.MoxFirebase && typeof window.MoxFirebase.deleteOrder === 'function') {
-          await window.MoxFirebase.deleteOrder(orderId);
-        } else {
-          await MoxOrderStore.deleteOrder(orderId);
-        }
-        await renderAdminOrders();
-        toast(`تم حذف الطلب ${orderId} بنجاح.`);
-      }
+      if (await confirmAction('حذف الطلب؟', `الطلب ${orderId} والإيصال بتاعه هيتحذفوا نهائيًا ومش هينفع يرجعوا.`, 'حذف الطلب')) await deleteOrder(orderId);
       return;
     }
   });
+
+  async function deleteOrder(id) {
+    try {
+      if (typeof window.MoxFirebase?.deleteOrder === 'function') await window.MoxFirebase.deleteOrder(id);
+      else await MoxOrderStore.deleteOrder(id);
+      await patchCachedOrder(id, null);
+      toast(`تم حذف الطلب ${id}.`);
+      return true;
+    } catch (error) {
+      toast(error.message || 'الطلب ما اتحذفش. راجع الاتصال وحاول تاني.');
+      return false;
+    }
+  }
 
   // Status Filter Change Listener
   $('ordersStatusFilter')?.addEventListener('change', () => {
@@ -3504,10 +3450,9 @@
 
   // Clear All Orders
   $('clearOrdersHistoryBtn')?.addEventListener('click', async () => {
-    if (await confirmAction('مسح سجل الطلبات بالكامل؟', 'هل أنت متأكد من مسح كافة الطلبات والإيصالات المحفوظة محليًا؟ لن يمكن استرجاعها.', 'مسح السجل بالكامل')) {
+    if (await confirmAction('مسح نسخ الطلبات من الجهاز ده؟', 'الطلبات على السحابة هتفضل زي ما هي في صفحة الطلبات.', 'مسح من الجهاز')) {
       await MoxOrderStore.clearOrders();
-      await renderAdminOrders();
-      toast('تم مسح سجل الطلبات بالكامل.');
+      toast('اتمسحت نسخ الطلبات من الجهاز ده.');
     }
   });
 
@@ -3607,7 +3552,6 @@
       if ((form?.elements.name?.value || '') !== (initObj.name || '')) unsavedCount++;
       if ((form?.elements.category?.value || '') !== (initObj.category || '')) unsavedCount++;
       if ((form?.elements.image?.value || '') !== (initObj.image || '')) unsavedCount++;
-      if (Boolean(form?.elements.visible?.checked) !== Boolean(initObj.visible)) unsavedCount++;
       if (Boolean(form?.elements.featured?.checked) !== Boolean(initObj.featured)) unsavedCount++;
 
       const initPlans = initObj.plans || [];
@@ -3831,9 +3775,7 @@
             <span class="group-tag-pill">${esc(p.group || 'العروض')}</span>
           </td>
           <td data-label="الحالة">
-            <span class="plan-status-badge ${p.available ? 'active' : 'inactive'}" data-toggle-plan="${esc(p.id)}" title="اضغط لتبديل حالة التوفر">
-              ${p.available ? '✓ متاحة' : '✗ غير متاحة'}
-            </span>
+            <button type="button" class="admin-state is-${p.available ? 'on' : 'off'}" data-toggle-plan="${esc(p.id)}" title="اضغط لتغيير التوفر">${p.available ? 'متاح' : 'غير متاح'}</button>
           </td>
           <td class="actions-cell">
             <div class="plan-actions-group">
@@ -3950,6 +3892,7 @@
       form.elements.featured.checked = Boolean(service.featured);
     }
     form.elements.notes.value = (service.notes || []).join('\n');
+    form.querySelectorAll('.editor-section').forEach(section => { section.open = false; });
 
     // Initialize plans state
     currentEditorPlans = (service.plans || []).map(p => ({ ...p }));
@@ -4319,6 +4262,11 @@
   });
 
   // Service Form Submission (Save All Changes)
+  // A required field inside a folded section cannot show its message, so open the section first.
+  $('serviceForm')?.addEventListener('invalid', event => {
+    const section = event.target.closest('details');
+    if (section) section.open = true;
+  }, true);
   $('serviceForm')?.addEventListener('submit', event => {
     event.preventDefault();
     if (!adminOpen || !draft || publishing) return;
@@ -4508,8 +4456,7 @@
             <span class="group-tag-pill">${esc(item.categoryName)}</span>
           </td>
           <td data-label="السعر الحالي">
-            <span class="plan-price-num">${money(p.price)}</span>
-            <span class="plan-currency">ج.م</span>
+            <label class="admin-price-edit"><input type="number" inputmode="decimal" min="1" step="any" value="${esc(p.price)}" data-master-price="${esc(s.id)}:${esc(p.id)}" aria-label="سعر ${esc(p.label)} في ${esc(s.name)}"><span>ج.م</span></label>
           </td>
           <td data-label="قبل الخصم">
             ${hasDiscount ? `
@@ -4521,19 +4468,17 @@
             <span class="group-tag-pill">${esc(p.group || 'العروض')}</span>
           </td>
           <td data-label="الحالة">
-            <span class="plan-status-badge ${p.available ? 'active' : 'inactive'}" data-master-toggle="${esc(s.id)}:${esc(p.id)}" title="اضغط لتبديل التوفر">
-              ${p.available ? '✓ متاحة' : '✗ غير متاحة'}
-            </span>
+            <button type="button" class="admin-state is-${p.available ? 'on' : 'off'}" data-master-toggle="${esc(s.id)}:${esc(p.id)}" title="اضغط لتغيير التوفر">${p.available ? 'متاح' : 'غير متاح'}</button>
           </td>
           <td class="actions-cell">
             <div class="plan-actions-group">
-              <button type="button" class="table-action-btn edit-btn" data-master-edit="${esc(s.id)}:${esc(p.id)}" title="تعديل العرض">
+              <button type="button" class="table-action-btn edit-btn" data-master-edit="${esc(s.id)}:${esc(p.id)}" title="تعديل العرض" aria-label="تعديل العرض">
                 ${icon('edit-3')}
               </button>
-              <button type="button" class="table-action-btn duplicate-btn" data-master-dup="${esc(s.id)}:${esc(p.id)}" title="تكرار العرض">
+              <button type="button" class="table-action-btn duplicate-btn" data-master-dup="${esc(s.id)}:${esc(p.id)}" title="تكرار العرض" aria-label="تكرار العرض">
                 ${icon('copy')}
               </button>
-              <button type="button" class="table-action-btn delete-btn" data-master-del="${esc(s.id)}:${esc(p.id)}" title="حذف العرض">
+              <button type="button" class="table-action-btn delete-btn" data-master-del="${esc(s.id)}:${esc(p.id)}" title="حذف العرض" aria-label="حذف العرض">
                 ${icon('trash-2')}
               </button>
             </div>
@@ -4579,6 +4524,27 @@
   $('masterPlanStatusFilter')?.addEventListener('change', event => {
     masterPlanStatusFilter = event.target.value;
     renderMasterPlansTable();
+  });
+
+  // Prices are edited in the table itself; Enter or leaving the field saves to the draft.
+  $('masterPlansTableBody')?.addEventListener('change', event => {
+    const input = event.target.closest('[data-master-price]');
+    if (!input || !draft || publishing) return;
+    const [srvId, planId] = input.dataset.masterPrice.split(':');
+    const service = draft.services.find(s => s.id === srvId), plan = service?.plans.find(p => p.id === planId);
+    if (!plan) return;
+    const price = Number(input.value), before = plan.price;
+    if (!Number.isFinite(price) || price <= 0 || price > 1000000) {
+      input.value = before;
+      toast('اكتب سعر صحيح أكبر من صفر.');
+      return;
+    }
+    if (price === before) return;
+    plan.price = price;
+    if (plan.originalPrice && plan.originalPrice <= price) plan.originalPrice = null;
+    saveDraft();
+    renderAdminTable();
+    toast(`${service.name} (${plan.label}): من ${money(before)} إلى ${money(price)} ج.م. انشر التعديلات عشان يظهر للعملاء.`);
   });
 
   // Master Pricing Table Action Delegation
@@ -4694,12 +4660,6 @@
     }
   });
 
-  $('exportCatalog')?.addEventListener('click', () => {
-    if (draft) {
-      downloadFile('catalog.js', CatalogParser.serialize(draft), 'text/javascript');
-    }
-  });
-
   $('importJson')?.addEventListener('change', async event => {
     const file = event.target.files?.[0];
     event.target.value = '';
@@ -4751,49 +4711,13 @@
     }
   });
 
-  $('connectFromDraft')?.addEventListener('click', async () => {
-    if (publishing) return;
-    if (isDirty()) {
-      if (!await confirmAction('ربط المسودة بـ GitHub', 'سنقوم بتنزيل نسخة JSON احتياطية من مسودتك الحالية أولاً.', 'تنزيل ومتابعة')) {
-        return;
-      }
-      downloadFile('mox-local-draft.json', JSON.stringify(draft, null, 2), 'application/json');
-    }
-    adminOpen = false;
-    if ($('adminWorkspace')) $('adminWorkspace').hidden = true;
-    if ($('adminLogin')) $('adminLogin').hidden = false;
-    $('repoInput')?.focus();
-  });
-
-  $('reloadRemote')?.addEventListener('click', async () => {
-    if (!client || publishing) return;
-    if (!await confirmAction('تحميل آخر نسخة من GitHub؟', 'سيتم تنزيل مسودتك الحالية كنسخة احتياطية ثم جلب أحدث بيانات محفوظة في المستودع.', 'تحميل آخر نسخة')) {
-      return;
-    }
-    const button = $('reloadRemote');
-    button.disabled = true;
-    try {
-      if (isDirty()) {
-        downloadFile('mox-before-reload.json', JSON.stringify(draft, null, 2), 'application/json');
-      }
-      const remote = await client.load();
-      settingsDirty = false;
-      await startWorkspace(remote.data, remote.sha, false);
-      showAdminMessage('تم تحميل أحدث نسخة من GitHub بنجاح.');
-    } catch (error) {
-      showAdminMessage(error.message);
-    } finally {
-      button.disabled = false;
-    }
-  });
-
   $('publishButton')?.addEventListener('click', async () => {
     if (!draft || publishing) return;
 
     // Check for unsaved settings first
     if (settingsDirty) {
-      showAdminMessage('يُرجى حفظ تعديلات إعدادات المتجر أولاً قبل النشر.');
-      return;
+      saveSettingsDraft(false); // Shows what is wrong when a value is not valid.
+      if (settingsDirty) return;
     }
 
     // Check if there are actual changes
@@ -4803,9 +4727,15 @@
       return;
     }
 
+    if (!canAdmin('publish_github')) {
+      showAdminMessage('النشر متاح لمالك المتجر فقط.');
+      return;
+    }
+
+    const lines = draftChanges();
     if (!await confirmAction(
-      'نشر تغييرات المتجر للجميع؟',
-      'سيتم تحديث الخدمات والأسعار وستظهر لجميع الزوار فوراً.',
+      'نشر التعديلات للعملاء؟',
+      `${lines.slice(0, 8).map(l => '• ' + l).join('\n')}${lines.length > 8 ? `\nو${lines.length - 8} تعديلات تانية` : ''}\n\nهتظهر لكل زوار المتجر.`,
       'نشر الآن'
     )) {
       return;
@@ -4822,7 +4752,8 @@
       hydrateIcons(pubBtn);
     }
     updateAdminStatus();
-    document.querySelectorAll('#adminWorkspace input, #adminWorkspace textarea, #adminWorkspace select, #adminWorkspace button').forEach(el => { el.disabled = true; });
+    const locked = [...document.querySelectorAll('#adminWorkspace :is(input,textarea,select,button)')].filter(el => !el.disabled);
+    locked.forEach(el => { el.disabled = true; });
 
     try {
       // Stamp update timestamp
@@ -4909,18 +4840,9 @@
 
       updated = serializer2.validate(updated);
 
-      // --- TIER 1: Publish to Firestore (instant for visitors) ---
-      let firestoreOK = false;
-      if (window.MoxFirebase && typeof window.MoxFirebase.publishCatalog === 'function') {
-        try {
-          await window.MoxFirebase.publishCatalog(updated);
-          firestoreOK = true;
-        } catch (fsErr) {
-          console.warn('Firestore publish skipped:', fsErr);
-        }
-      }
-
-      // --- TIER 2: Commit to GitHub via Vercel Serverless API (permanent) ---
+      // --- 1: the permanent copy. It goes first because the server refuses it when the
+      // store was updated after this page was opened, and then nothing may be published. ---
+      let firestoreOK = false, conflict = false, githubError = '';
       let githubOK = false;
       try {
         const idToken = window.MoxFirebase
@@ -4934,7 +4856,7 @@
             : '// MOX STORE Catalog\nwindow.MOX_CATALOG = ' + JSON.stringify(updated, null, 2) + ';';
 
           if (pubBtn) {
-            pubBtn.innerHTML = '<i data-icon="loader" class="spin"></i> <span>جاري النشر على GitHub...</span>';
+            pubBtn.innerHTML = '<i data-icon="loader" class="spin"></i> <span>جاري النشر...</span>';
             hydrateIcons(pubBtn);
           }
 
@@ -4947,7 +4869,7 @@
             body: JSON.stringify({
               catalogSource,
               expectedSha: sha || null,
-              baseUpdatedAt: baseData?.updatedAt || null,
+              baseUpdatedAt: repoUpdatedAt,
               commitMessage: 'Update MOX STORE catalog — ' + new Date().toISOString()
             })
           });
@@ -4958,6 +4880,8 @@
             githubOK = true;
           } else {
             const errData = await publishRes.json().catch(() => ({}));
+            conflict = publishRes.status === 409;
+            githubError = errData.error || '';
             console.warn('GitHub publish error:', errData.error || publishRes.status);
           }
         }
@@ -4965,14 +4889,15 @@
         console.warn('GitHub publish skipped:', ghErr);
       }
 
-      // --- Fallback: Use existing MoxGitHub client if available ---
-      if (!githubOK && client && sha) {
+      if (conflict) throw new Error('المتجر اتحدّث من مكان تاني بعد ما فتحت الصفحة. حدّث الصفحة: تعديلاتك محفوظة وهتلاقيها، وبعدين انشر.');
+
+      // --- 2: the live copy that visitors read straight away ---
+      if (window.MoxFirebase && typeof window.MoxFirebase.publishCatalog === 'function') {
         try {
-          const result = await client.publish(updated, sha);
-          sha = result.sha;
-          githubOK = true;
-        } catch (legacyErr) {
-          console.warn('Legacy GitHub client publish skipped:', legacyErr);
+          await window.MoxFirebase.publishCatalog(updated);
+          firestoreOK = true;
+        } catch (fsErr) {
+          console.warn('Firestore publish skipped:', fsErr);
         }
       }
 
@@ -4983,6 +4908,7 @@
       draft = JSON.parse(JSON.stringify(updated));
       baseData = JSON.parse(JSON.stringify(updated));
       live = JSON.parse(JSON.stringify(updated));
+      if (githubOK) repoUpdatedAt = updated.updatedAt;
 
       saveDraft();
       renderStore();
@@ -4999,16 +4925,10 @@
         }, 3000);
       }
 
-      const statusParts = [];
-      if (firestoreOK) statusParts.push('Firebase');
-      if (githubOK) statusParts.push('GitHub');
-
-      if (statusParts.length) {
-        showAdminMessage('تم النشر على: ' + statusParts.join(' + ') + '. ' + (firestoreOK ? 'تم تحديث الكتالوج السحابي. ' : 'ظهورها للزوار يعتمد على اكتمال نشر الاستضافة. ') + ((!firestoreOK || !githubOK) ? 'تعذر مسار النشر الآخر؛ صدّر نسخة احتياطية وراجع إعداداته.' : ''));
-        toast('تم نشر التعديلات بنجاح.');
-      } else {
-        showAdminMessage('تم حفظ المسودة محليًا. تعذر النشر على السحابة — تأكد من اتصالك بالإنترنت وإعدادات Firebase.');
-      }
+      showAdminMessage(firestoreOK && githubOK ? 'التعديلات اتنشرت وظهرت للعملاء.'
+        : firestoreOK ? `التعديلات ظهرت للعملاء، لكن النسخة الدائمة ما اتحفظتش${githubError ? ` (${githubError})` : ''}. نزّل نسخة احتياطية وبلّغنا.`
+        : 'التعديلات اتحفظت وهتظهر للعملاء خلال دقايق.');
+      toast('تم نشر التعديلات.');
 
     } catch (error) {
       // --- UX state: error ---
@@ -5025,28 +4945,21 @@
       }
     } finally {
       publishing = false;
-      document.querySelectorAll('#adminWorkspace input, #adminWorkspace textarea, #adminWorkspace select, #adminWorkspace button').forEach(el => { el.disabled = false; });
+      locked.forEach(el => { el.disabled = false; });
       renderAdmin();
     }
   });
 
   $('logoutButton')?.addEventListener('click', async () => {
     if (publishing) return;
-    if ((isDirty() || settingsDirty) && !await confirmAction('تسجيل الخروج؟', 'ستبقى المسودة محفوظة في هذا المتصفح، لكن سيتم مسح مفتاح GitHub من الذاكرة.', 'تسجيل خروج')) {
+    if ((isDirty() || settingsDirty) && !await confirmAction('تسجيل الخروج؟', 'فيه تعديلات لسه ما اتنشرتش. هتفضل محفوظة على الجهاز ده.', 'تسجيل خروج')) {
       return;
     }
+    if (settingsDirty) saveSettingsDraft(true);
     saveDraft();
-    client?.clear();
-    client = null;
-    sha = null;
-    draft = null;
-    baseData = null;
-    adminOpen = false;
     settingsDirty = false;
-    if ($('tokenInput')) $('tokenInput').value = '';
-    if ($('adminWorkspace')) $('adminWorkspace').hidden = true;
-    if ($('adminLogin')) $('adminLogin').hidden = false;
-    toast('تم تسجيل الخروج ومسح مفتاح الدخول بأمان من الذاكرة.');
+    adminOpen = false;
+    window.MoxAdminAuth.logout(false);
   });
 
   // Safe window unloads
@@ -5057,11 +4970,6 @@
     }
   });
 
-  window.addEventListener('pagehide', () => {
-    client?.clear();
-    client = null;
-    if ($('tokenInput')) $('tokenInput').value = '';
-  });
 
   // Keyboard accessibility for interactive service cards
   document.addEventListener('keydown', event => {
@@ -5369,7 +5277,7 @@
   // --- Live Catalog Hydration from Firestore ---
   // After initial render from static bundle, check Firestore for newer published catalog.
   // This ensures visitors see admin changes instantly without waiting for Vercel redeployment.
-  (async () => {
+  const liveCatalogReady = (async () => {
     try {
       if (window.MoxFirebase && typeof window.MoxFirebase.fetchLiveCatalog === 'function') {
         const liveCatalog = await window.MoxFirebase.fetchLiveCatalog();
@@ -5379,6 +5287,7 @@
             try {
               const validated = CatalogParser.validate(liveCatalog);
               live = validated;
+              if (adminOpen && draft && !publishing) await startWorkspace(live, sha);
               renderStore();
               if ($('serviceDialog').open) ensureServiceCurrent();
               if (!$('cartDrawer').hidden) { renderCart(); setCheckoutStep(1); toast('اتحدثت بيانات الكتالوج؛ راجع السلة قبل الإرسال.'); }

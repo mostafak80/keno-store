@@ -32,6 +32,7 @@ MoxFirebase.saveDesignSettings=async()=>false;
  await page.evaluate(()=>document.getElementById('serviceDialog').close());
  await page.evaluate(async()=>{window.__user={email:'editor@example.test'};await __auth(__user);location.hash='#admin';});
  await page.locator('#adminWorkspace').waitFor({state:'visible'});
+ await page.locator('#servicesTab').click();
  const openEditor=async()=>{await page.locator('[data-edit-service="pubg"]').click();};
  await openEditor();
  assert.equal(await page.locator('#serviceForm input:invalid').count(),0);

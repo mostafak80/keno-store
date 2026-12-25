@@ -1,432 +1,65 @@
 /**
- * MOX STORE — Design Admin Panel Controller
- * Wires all design panel inputs to MoxDesign.save() for live preview.
- * Runs only when admin is authenticated.
+ * MOX STORE — design controls for every screen size.
+ * Only settings that change the current store design are offered here; each one shows at once
+ * on this device and reaches customers with «حفظ ونشر». Phone-only controls: js/mobile-design-admin.js.
  */
 (function (root) {
   'use strict';
+  const $ = id => document.getElementById(id);
+  const RANGES = [
+    ['designFontScale', 'designFontScaleVal', 'fontScale'],
+    ['designLineH', 'designLineHVal', 'lineHeight'],
+    ['designContainer', 'designContainerVal', 'containerWidth'],
+    ['designSectionPad', 'designSectionPadVal', 'sectionPaddingV'],
+    ['designBtnH', 'designBtnHVal', 'buttonHeight'],
+    ['designBtnR', 'designBtnRVal', 'buttonRadius'],
+  ];
 
-  // ── Preset definitions ──────────────────────────────────────────────────
-  const PRESETS = {
-    'default': null, // uses MoxDesign.DEFAULTS
-    'dark-pro': {
-      bgColor: '#0a0909', paperColor: '#161313', paperHover: '#211d1d',
-      accentColor: '#fde8e9', accentDark: '#ff3d41', inkColor: '#f8b9bb',
-      mutedColor: '#9090a8', headerBg: '#0a0909f5', footerBg: '#080707',
-      gridColumns: 4, cardStyle: 'default', cardRadius: 18, fontFamily: 'inter',
-      animationsEnabled: true, hoverTransitionMs: 200,
-    },
-    'vibrant': {
-      bgColor: '#1f0505', paperColor: '#2e0909', accentColor: '#f94043',
-      accentDark: '#d90004', redColor: '#ff4060', inkColor: '#fde8e9',
-      toneRed: '#4d1a28', toneGold: '#430a0b', toneBlue: '#292424',
-      gridColumns: 4, fontFamily: 'cairo', hoverTransitionMs: 180,
-    },
-    'minimal': {
-      bgColor: '#f4f4f6', paperColor: '#ffffff', paperHover: '#f0f0f4',
-      accentColor: '#2563eb', accentDark: '#1d4ed8', redColor: '#dc2626',
-      inkColor: '#1e1a1a', mutedColor: '#6b7280', headerBg: '#ffffff',
-      footerBg: '#f4f4f6', toneRed: '#fee2e2', toneBlue: '#dbeafe',
-      toneGold: '#fde8e9', toneGreen: '#d1fae5',
-      gridColumns: 3, cardRadius: 12, fontFamily: 'inter',
-      hoverTransitionMs: 150, cardHoverEffect: 'border',
-    },
-    'compact-list': {
-      cardStyle: 'list', gridColumns: 1, cardVisualHeight: 100,
-      fontFamily: 'cairo', hoverTransitionMs: 200,
-    },
-    'magazine': {
-      cardStyle: 'magazine', gridColumns: 3,
-      fontFamily: 'cairo', hoverTransitionMs: 250,
-    },
-  };
+  const apply = partial => root.MoxDesign.apply({ ...root.MoxDesign.current(), ...partial });
 
-  // ── Helper: get value live from current MoxDesign ─────────────────────
-  function curr() {
-    return root.MoxDesign ? root.MoxDesign.current() : {};
+  function sync() {
+    const settings = root.MoxDesign.current();
+    for (const [input, value, key] of RANGES) {
+      $(input).value = settings[key];
+      $(value).textContent = settings[key];
+    }
+    $('designHeadingWeight').value = String(settings.headingWeight);
+    $('designAnimEnabled').checked = settings.animationsEnabled !== false;
   }
 
-  // ── Helper: apply partial update live (no save) ────────────────────────
-  function liveApply(partial) {
-    if (root.MoxDesign) root.MoxDesign.apply({ ...curr(), ...partial });
+  function status(text, failed = false) {
+    const el = $('designSaveMsg');
+    el.hidden = false; el.textContent = text; el.classList.toggle('is-error', failed);
   }
 
-  // ── Helper: scale label for mobile sizes 1 to 10 ──────────────────────
-  function getScaleLabel(scale) {
-    const s = parseInt(scale, 10) || 5;
-    const labels = {
-      1: '1 من 10 (فائق الصغر)',
-      2: '2 من 10 (صغير جداً)',
-      3: '3 من 10 (صغير)',
-      4: '4 من 10 (أصغر من المتوسط)',
-      5: '5 من 10 (افتراضي متناسق)',
-      6: '6 من 10 (متوسط)',
-      7: '7 من 10 (متوسط كبير)',
-      8: '8 من 10 (كبير)',
-      9: '9 من 10 (كبير جداً)',
-      10: '10 من 10 (أكبر حجم واسع)',
-    };
-    return labels[s] || (s + ' من 10');
+  async function publish(settings) {
+    const button = $('designSaveBtn');
+    button.disabled = true; status('جاري الحفظ…');
+    try {
+      const ok = await root.MoxDesign.save(settings);
+      status(ok ? 'التصميم اتنشر وظهر للعملاء.' : 'التصميم اتحفظ على جهازك بس. راجع الإنترنت وحاول تاني.', !ok);
+    } catch (_) {
+      status('التصميم ما اتحفظش. راجع الإنترنت وحاول تاني.', true);
+    } finally { button.disabled = false; }
   }
 
-  // ── Sync form fields to current settings ──────────────────────────────
-  function syncFormToCurrent() {
-    const s = curr();
-    const $ = id => document.getElementById(id);
-
-    // ── Mobile Settings Sync ──
-    const mLayout = s.mobileLayout || 'grid';
-    document.querySelectorAll('.design-layout-opt').forEach(el => {
-      const active = el.dataset.layout === mLayout;
-      el.classList.toggle('active', active);
-      const radio = el.querySelector('input[type=radio]');
-      if (radio) radio.checked = active;
-    });
-    if ($('designMobileColsContainer')) {
-      $('designMobileColsContainer').style.display = mLayout === 'vertical' ? 'none' : 'block';
-    }
-
-    const mCols = parseInt(s.mobileColumns, 10) || 3;
-    document.querySelectorAll('.design-mcol-btn').forEach(btn => {
-      btn.classList.toggle('active', parseInt(btn.dataset.mcols, 10) === mCols);
-    });
-    if ($('designMobileColsVal')) {
-      $('designMobileColsVal').textContent = mCols + ' كروت في الصف';
-    }
-
-    const mScale = parseInt(s.mobileCardScale, 10) || 5;
-    if ($('designMobileCardScale')) $('designMobileCardScale').value = mScale;
-    if ($('designMobileScaleVal')) $('designMobileScaleVal').textContent = getScaleLabel(mScale);
-
-    const mGap = typeof s.mobileGap === 'number' ? s.mobileGap : 12;
-    if ($('designMobileGap')) $('designMobileGap').value = mGap;
-    if ($('designMobileGapVal')) $('designMobileGapVal').textContent = mGap;
-
-    if ($('designMobileShowDesc')) $('designMobileShowDesc').checked = !!s.mobileShowDescription;
-    if ($('designMobileShowCategory')) $('designMobileShowCategory').checked = s.mobileShowCategory !== false;
-
-    const mFontScale = s.mobileFontScale || 100;
-    if ($('designMobileFontScale')) $('designMobileFontScale').value = mFontScale;
-    if ($('designMobileFontScaleVal')) $('designMobileFontScaleVal').textContent = mFontScale;
-
-    // ── Desktop Grid cols ──
-    document.querySelectorAll('.design-col-btn').forEach(btn => {
-      btn.classList.toggle('active', parseInt(btn.dataset.cols, 10) === s.gridColumns);
-    });
-
-    // Ranges
-    const ranges = [
-      ['designGridGap',   'designGapVal',        s.gridGap],
-      ['designCardVisualH','designVisualHVal',    s.cardVisualHeight],
-      ['designCardRadius','designRadiusVal',      s.cardRadius],
-      ['designFontScale', 'designFontScaleVal',   s.fontScale],
-      ['designLineH',     'designLineHVal',       s.lineHeight],
-      ['designLetterS',   'designLetterSVal',     s.letterSpacing],
-      ['designTransition','designTransitionVal',  s.hoverTransitionMs],
-      ['designContainer', 'designContainerVal',   s.containerWidth],
-      ['designSectionPad','designSectionPadVal',  s.sectionPaddingV],
-      ['designRadiusBase','designRadiusBaseVal',  s.borderRadiusBase],
-      ['designBtnH',      'designBtnHVal',        s.buttonHeight],
-      ['designBtnR',      'designBtnRVal',        s.buttonRadius],
-    ];
-    ranges.forEach(([inputId, spanId, val]) => {
-      if ($(inputId)) $(inputId).value = val;
-      if ($(spanId)) $(spanId).textContent = val;
-    });
-
-    // Card style
-    document.querySelectorAll('.design-card-style-opt').forEach(el => {
-      const active = el.dataset.style === s.cardStyle;
-      el.classList.toggle('active', active);
-      const radio = el.querySelector('input[type=radio]');
-      if (radio) radio.checked = active;
-    });
-
-    // Hover effect radios
-    document.querySelectorAll('input[name="designHoverR"]').forEach(r => {
-      r.checked = r.value === s.cardHoverEffect;
-    });
-
-    // Colors
-    const colorPairs = [
-      ['dcAccent','dcAccentText', s.accentColor],
-      ['dcRed','dcRedText',       s.redColor],
-      ['dcBg','dcBgText',         s.bgColor],
-      ['dcPaper','dcPaperText',   s.paperColor],
-      ['dcInk','dcInkText',       s.inkColor],
-      ['dcMuted','dcMutedText',   s.mutedColor],
-      ['dcHeader','dcHeaderText', s.headerBg?.slice(0,7) || '#131111'],
-      ['dcFooter','dcFooterText', s.footerBg],
-      ['dcToneRed','dcToneRedText', s.toneRed],
-      ['dcToneGold','dcToneGoldText', s.toneGold],
-      ['dcToneGreen','dcToneGreenText', s.toneGreen],
-      ['dcToneBlue','dcToneBlueText', s.toneBlue],
-      ['dcToneOrange','dcToneOrangeText', s.toneOrange],
-      ['dcToneDark','dcToneDarkText', s.toneDark],
-      ['dcTabBg','dcTabBgText', s.tabActiveBg],
-      ['dcTabText','dcTabTextText', s.tabActiveText],
-    ];
-    colorPairs.forEach(([colorId, textId, val]) => {
-      if (!val) return;
-      const hex = val.length === 7 ? val : (val.slice(0,7));
-      if ($(colorId)) $(colorId).value = hex;
-      if ($(textId)) $(textId).value = val;
-    });
-
-    // Font
-    document.querySelectorAll('.design-font-opt').forEach(el => {
-      const active = el.dataset.font === s.fontFamily;
-      el.classList.toggle('active', active);
-      const radio = el.querySelector('input[type=radio]');
-      if (radio) radio.checked = active;
-    });
-
-    // Heading weight
-    document.querySelectorAll('input[name="designHWR"]').forEach(r => {
-      r.checked = String(r.value) === String(s.headingWeight);
-    });
-
-    // Toggles
-    if ($('designAnimEnabled'))    $('designAnimEnabled').checked    = s.animationsEnabled;
-    if ($('designDriftEnabled'))   $('designDriftEnabled').checked   = s.cardDriftEnabled;
-    if ($('designShimmerEnabled')) $('designShimmerEnabled').checked = s.shimmerEnabled;
-
-    // Easing
-    if ($('designEasing')) $('designEasing').value = s.motionEase || 'cubic-bezier(.2,.7,.2,1)';
-  }
-
-  // ── Wire all controls ──────────────────────────────────────────────────
-  function wireControls() {
-    const $ = id => document.getElementById(id);
-
-    // ── Mobile Controls Wiring ──
-    document.querySelectorAll('.design-layout-opt').forEach(el => {
-      el.addEventListener('click', () => {
-        document.querySelectorAll('.design-layout-opt').forEach(e => e.classList.remove('active'));
-        el.classList.add('active');
-        const layout = el.dataset.layout;
-        const radio = el.querySelector('input[type=radio]');
-        if (radio) radio.checked = true;
-        if ($('designMobileColsContainer')) {
-          $('designMobileColsContainer').style.display = layout === 'vertical' ? 'none' : 'block';
-        }
-        liveApply({ mobileLayout: layout });
-      });
-    });
-
-    document.querySelectorAll('.design-mcol-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.design-mcol-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const cols = parseInt(btn.dataset.mcols, 10);
-        if ($('designMobileColsVal')) {
-          $('designMobileColsVal').textContent = cols + ' كروت في الصف';
-        }
-        liveApply({ mobileColumns: cols });
-      });
-    });
-
-    const mScaleInput = $('designMobileCardScale');
-    if (mScaleInput) {
-      mScaleInput.addEventListener('input', () => {
-        const val = parseInt(mScaleInput.value, 10);
-        if ($('designMobileScaleVal')) $('designMobileScaleVal').textContent = getScaleLabel(val);
-        liveApply({ mobileCardScale: val });
-      });
-    }
-
-    function makeRange(inputId, spanId, key, parser) {
-      const input = $(inputId);
-      const span  = $(spanId);
-      if (!input) return;
-      input.addEventListener('input', () => {
-        const val = parser(input.value);
-        if (span) span.textContent = val;
-        liveApply({ [key]: val });
-      });
-    }
-
-    makeRange('designMobileGap', 'designMobileGapVal', 'mobileGap', Number);
-    makeRange('designMobileFontScale', 'designMobileFontScaleVal', 'mobileFontScale', Number);
-
-    if ($('designMobileShowDesc')) {
-      $('designMobileShowDesc').addEventListener('change', e => liveApply({ mobileShowDescription: e.target.checked }));
-    }
-    if ($('designMobileShowCategory')) {
-      $('designMobileShowCategory').addEventListener('change', e => liveApply({ mobileShowCategory: e.target.checked }));
-    }
-
-    const previewBtn = $('toggleMobilePreviewBtn');
-    if (previewBtn) {
-      previewBtn.addEventListener('click', () => {
-        const isSimulating = document.body.classList.toggle('kd-preview-mobile');
-        previewBtn.classList.toggle('is-active', isSimulating);
-        previewBtn.innerHTML = isSimulating
-          ? '<i data-icon="x"></i> <span>إلغاء معاينة الفون</span>'
-          : '<i data-icon="smartphone"></i> <span>معاينة عرض الفون</span>';
-        if (root.Icons?.hydrate) root.Icons.hydrate();
-        if (isSimulating) {
-          const sf = document.getElementById('storefront') || document.getElementById('serviceGrid');
-          if (sf) sf.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      });
-    }
-
-    // ── Desktop Grid columns buttons ──
-    document.querySelectorAll('.design-col-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cols = parseInt(btn.dataset.cols, 10);
-        document.querySelectorAll('.design-col-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        liveApply({ gridColumns: cols });
-      });
-    });
-
-    // Card style options
-    document.querySelectorAll('.design-card-style-opt').forEach(el => {
-      el.addEventListener('click', () => {
-        document.querySelectorAll('.design-card-style-opt').forEach(e => e.classList.remove('active'));
-        el.classList.add('active');
-        liveApply({ cardStyle: el.dataset.style });
-      });
-    });
-
-    // Font options
-    document.querySelectorAll('.design-font-opt').forEach(el => {
-      el.addEventListener('click', () => {
-        document.querySelectorAll('.design-font-opt').forEach(e => e.classList.remove('active'));
-        el.classList.add('active');
-        liveApply({ fontFamily: el.dataset.font });
-      });
-    });
-
-    // Desktop Range sliders
-    makeRange('designGridGap',   'designGapVal',       'gridGap',          Number);
-    makeRange('designCardVisualH','designVisualHVal',  'cardVisualHeight',  Number);
-    makeRange('designCardRadius','designRadiusVal',    'cardRadius',        Number);
-    makeRange('designFontScale', 'designFontScaleVal', 'fontScale',         Number);
-    makeRange('designLineH',     'designLineHVal',     'lineHeight',        parseFloat);
-    makeRange('designLetterS',   'designLetterSVal',   'letterSpacing',     parseFloat);
-    makeRange('designTransition','designTransitionVal','hoverTransitionMs', Number);
-    makeRange('designContainer', 'designContainerVal', 'containerWidth',    Number);
-    makeRange('designSectionPad','designSectionPadVal','sectionPaddingV',  Number);
-    makeRange('designRadiusBase','designRadiusBaseVal','borderRadiusBase',  Number);
-    makeRange('designBtnH',      'designBtnHVal',      'buttonHeight',      Number);
-    makeRange('designBtnR',      'designBtnRVal',      'buttonRadius',      Number);
-
-    // Radios: hover effect
-    document.querySelectorAll('input[name="designHoverR"]').forEach(r => {
-      r.addEventListener('change', () => liveApply({ cardHoverEffect: r.value }));
-    });
-
-    // Radios: heading weight
-    document.querySelectorAll('input[name="designHWR"]').forEach(r => {
-      r.addEventListener('change', () => liveApply({ headingWeight: Number(r.value) }));
-    });
-
-    // Toggles
-    if ($('designAnimEnabled'))    $('designAnimEnabled').addEventListener('change', e => liveApply({ animationsEnabled: e.target.checked }));
-    if ($('designDriftEnabled'))   $('designDriftEnabled').addEventListener('change', e => liveApply({ cardDriftEnabled: e.target.checked }));
-    if ($('designShimmerEnabled')) $('designShimmerEnabled').addEventListener('change', e => liveApply({ shimmerEnabled: e.target.checked }));
-
-    // Easing
-    if ($('designEasing')) $('designEasing').addEventListener('change', e => liveApply({ motionEase: e.target.value }));
-
-    // Color inputs — sync text↔picker, apply live
-    function makeColor(colorId, textId, key, transform) {
-      const colorInput = $(colorId);
-      const textInput  = $(textId);
-      if (!colorInput || !textInput) return;
-      colorInput.addEventListener('input', () => {
-        const v = transform ? transform(colorInput.value) : colorInput.value;
-        textInput.value = v;
-        liveApply({ [key]: v });
-      });
-      textInput.addEventListener('input', () => {
-        const v = textInput.value.trim();
-        if (/^#[0-9a-fA-F]{6,8}$/.test(v)) {
-          colorInput.value = v.slice(0, 7);
-          liveApply({ [key]: v });
-        }
-      });
-    }
-    makeColor('dcAccent',     'dcAccentText',     'accentColor');
-    makeColor('dcRed',        'dcRedText',         'redColor');
-    makeColor('dcBg',         'dcBgText',          'bgColor');
-    makeColor('dcPaper',      'dcPaperText',       'paperColor');
-    makeColor('dcInk',        'dcInkText',         'inkColor');
-    makeColor('dcMuted',      'dcMutedText',       'mutedColor');
-    makeColor('dcHeader',     'dcHeaderText',      'headerBg');
-    makeColor('dcFooter',     'dcFooterText',      'footerBg');
-    makeColor('dcToneRed',    'dcToneRedText',     'toneRed');
-    makeColor('dcToneGold',   'dcToneGoldText',    'toneGold');
-    makeColor('dcToneGreen',  'dcToneGreenText',   'toneGreen');
-    makeColor('dcToneBlue',   'dcToneBlueText',    'toneBlue');
-    makeColor('dcToneOrange', 'dcToneOrangeText',  'toneOrange');
-    makeColor('dcToneDark',   'dcToneDarkText',    'toneDark');
-    makeColor('dcTabBg',      'dcTabBgText',       'tabActiveBg');
-    makeColor('dcTabText',    'dcTabTextText',     'tabActiveText');
-
-    // Presets
-    document.querySelectorAll('.design-preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const preset = PRESETS[btn.dataset.preset];
-        if (btn.dataset.preset === 'default') {
-          root.MoxDesign?.apply({ ...root.MoxDesign.DEFAULTS });
-        } else if (preset) {
-          root.MoxDesign?.apply({ ...root.MoxDesign.DEFAULTS, ...preset });
-        }
-        setTimeout(syncFormToCurrent, 100);
-      });
-    });
-
-    // Save button
-    const saveBtn = $('designSaveBtn');
-    if (saveBtn) {
-      saveBtn.addEventListener('click', async () => {
-        const msg = $('designSaveMsg');
-        saveBtn.disabled = true;
-        saveBtn.textContent = 'جارٍ الحفظ والنشر…';
-        try {
-          const ok = await root.MoxDesign?.save(root.MoxDesign.current());
-          if (msg) {
-            msg.hidden = false;
-            msg.className = ok ? 'admin-message success-message' : 'admin-message warning-message';
-            msg.textContent = ok
-              ? '✅ تم حفظ ونشر تصميم الموقع بنجاح! التعديلات مباشرة ومحفوظة بالسحابة لجميع العملاء.'
-              : '⚠️ تم تطبيق التصميم محلياً وحفظه بالمتصفح.';
-            setTimeout(() => { msg.hidden = true; }, 5000);
-          }
-        } catch (err) {
-          if (msg) {
-            msg.hidden = false;
-            msg.className = 'admin-message error-message';
-            msg.textContent = '❌ خطأ في الحفظ: ' + err.message;
-          }
-        }
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = '<i data-icon="save"></i> <span>حفظ ونشر التصميم</span>';
-        if (root.Icons?.hydrate) root.Icons.hydrate();
-      });
-    }
-
-    // Reset button
-    const resetBtn = $('designResetBtn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        if (confirm('هل أنت متأكد؟ سيتم استعادة الإعدادات الافتراضية لتصميم الموقع.')) {
-          root.MoxDesign?.reset();
-          setTimeout(syncFormToCurrent, 100);
-        }
-      });
-    }
-  }
-
-  // ── Public init (called when admin workspace is revealed) ───────────────
   root.initDesignAdminPanel = function () {
-    if (!document.getElementById('adminDesign')) return;
-    syncFormToCurrent();
-    wireControls();
+    const panel = $('adminDesign');
+    if (!panel || !root.MoxDesign) return;
+    sync();
+    if (panel.dataset.ready) return; // Opening the admin again must not double every click.
+    panel.dataset.ready = '1';
+    for (const [input, value, key] of RANGES) {
+      $(input).addEventListener('input', event => { $(value).textContent = event.target.value; apply({ [key]: Number(event.target.value) }); });
+    }
+    $('designHeadingWeight').addEventListener('change', event => apply({ headingWeight: Number(event.target.value) }));
+    $('designAnimEnabled').addEventListener('change', event => apply({ animationsEnabled: event.target.checked }));
+    $('designSaveBtn').addEventListener('click', () => publish(root.MoxDesign.current()));
+    $('designResetBtn').addEventListener('click', async () => {
+      if (!await root.confirmAdminAction('ترجّع التصميم الأصلي؟', 'كل إعدادات التصميم هترجع زي ما كانت، وهتتنشر للعملاء على طول.', 'رجّع الأصلي')) return;
+      root.MoxDesign.apply({ ...root.MoxDesign.DEFAULTS });
+      sync();
+      await publish(root.MoxDesign.current());
+    });
   };
-
 })(typeof window !== 'undefined' ? window : this);

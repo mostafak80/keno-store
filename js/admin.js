@@ -3,7 +3,7 @@
  * Provides Role-Based Access Control (RBAC: Owner, Editor, Viewer),
  * cryptographic session management with 60-minute auto-lock,
  * dynamic Featured Card editor with instant live preview,
- * category & payment managers, orders inspection modal, and GitHub API publisher.
+ * category & payment managers and the orders inspection modal.
  */
 (function (root) {
   'use strict';
@@ -83,7 +83,7 @@
         root.MoxFirebase.signOut().catch(() => {});
       }
       if (isTimeout) {
-        alert('انتهت صلاحية الجلسة بسبب عدم النشاط. تم قفل لوحة الإدارة تلقائيًا لحماية المتجر.');
+        alert('اللوحة اتقفلت لأنها فضلت مفتوحة من غير استخدام. سجّل الدخول تاني؛ تعديلاتك محفوظة على الجهاز ده.');
       }
       location.hash = '#catalog';
       if (typeof window !== 'undefined' && window.__MOX_TEST_ENV__) return;
@@ -109,7 +109,6 @@
       if (!this.initialized) {
         this.initialized = true;
         this.bindLoginGate();
-        this.bindStatusControls();
         this.bindFeaturedEditor();
         this.startSessionTimer();
         let lastTouch = 0;
@@ -245,6 +244,8 @@
 
       // Role-based UI restrictions
       this.applyRoleRestrictions(session.role);
+      const section = location.hash.split('/')[1];
+      if (section && document.querySelector(`#adminSide [data-admin-tab="${CSS.escape(section)}"][aria-selected="false"]`)) root.openAdminTab?.(section);
 
       // Render Admin Tabs safely
       try {
@@ -288,54 +289,32 @@
     },
 
 
+    /** The cloud rules enforce these limits; here the page just does not offer what the account cannot do. */
     applyRoleRestrictions(role) {
-      const currentRole = String(role || 'VIEWER').toUpperCase();
-      const isViewer = currentRole === 'VIEWER';
-      const isEditor = currentRole === 'EDITOR';
-      const isOwner = currentRole === 'OWNER';
-
-      const msgEl = $('adminMessage');
-      if (isViewer) {
-        if (msgEl) {
-          msgEl.innerHTML = `
-            <div style="display:flex;align-items:center;gap:8px;">
-              <i data-icon="eye"></i>
-              <span><strong>وضع المعاينة والقراءة فقط (VIEWER):</strong> أنت مسجّل بصلاحية مراجع. يمكنك فحص المسودة وتصفح الطلبات، ولكن أزرار التعديل والحذف والنشر معطلة.</span>
-            </div>
-          `;
-          msgEl.hidden = false;
-        }
-        if ($('publishButton')) $('publishButton').disabled = true;
-        if ($('saveFeaturedBtn')) $('saveFeaturedBtn').disabled = true;
-        document.querySelectorAll('[data-open-editor], #addCategoryButton, #addPaymentButton, #clearOrdersHistoryBtn').forEach(b => {
-          b.disabled = true;
-          b.style.opacity = '0.5';
-          b.title = 'معطّل في وضع القراءة فقط';
-        });
-      } else if (isEditor) {
-        if (msgEl) {
-          msgEl.innerHTML = `
-            <div style="display:flex;align-items:center;gap:8px;">
-              <i data-icon="layout-grid"></i>
-              <span><strong>صلاحية محرر محتوى (EDITOR):</strong> يمكنك تعديل الخدمات والعروض والأقسام والبطاقة المميزة. إعدادات المتجر وطرق الدفع والنشر مخصصة لمالك المتجر.</span>
-            </div>
-          `;
-          msgEl.hidden = false;
-        }
-        if ($('publishButton')) {
-          $('publishButton').disabled = true;
-          $('publishButton').title = 'النشر على GitHub متاح لمالك المتجر فقط';
-        }
-        if ($('saveFeaturedBtn')) $('saveFeaturedBtn').disabled = false;
-      } else if (isOwner) {
-        if (msgEl) msgEl.hidden = true;
-        if ($('publishButton')) $('publishButton').disabled = false;
-        if ($('saveFeaturedBtn')) $('saveFeaturedBtn').disabled = false;
+      const current = String(role || 'VIEWER').toUpperCase();
+      const view = $('adminView');
+      view.dataset.role = current;
+      const ownerOnly = ['adminPayments', 'adminSettings', 'adminDesign'];
+      document.querySelectorAll('#adminSide [data-admin-tab]').forEach(tab => {
+        tab.hidden = current !== 'OWNER' && ownerOnly.includes(tab.dataset.adminTab);
+      });
+      const message = $('adminMessage');
+      if (message && current !== 'OWNER') {
+        message.textContent = current === 'EDITOR'
+          ? 'حسابك محرر: تقدر تعدّل الخدمات والعروض والأقسام والنصوص. النشر وطرق الدفع والإعدادات عند مالك المتجر.'
+          : 'حسابك للمراجعة بس: تقدر تشوف كل حاجة، من غير تعديل أو حذف أو نشر.';
+        message.hidden = false;
       }
-
-      if (root.Icons && typeof root.Icons.hydrate === 'function') {
-        root.Icons.hydrate();
-      }
+      if (current !== 'VIEWER' || view.dataset.guarded) return;
+      view.dataset.guarded = '1';
+      const reading = '[data-admin-tab],.admin-side,.admin-menu-btn,.admin-scrim,#previewDraft,[data-order-action="view-details"],[data-order-action="view-receipt"],[data-order-action="download-receipt"],[type="search"],select[id*="Filter"],.view-toggle-btn,.texts-pill-btn,.texts-section-header,#refreshCareAdmin,summary';
+      const guard = event => {
+        if (view.dataset.role !== 'VIEWER' || event.target.closest(reading)) return;
+        if (event.type === 'click' && !event.target.closest('button,a,input,select,textarea,label')) return;
+        event.preventDefault(); event.stopImmediatePropagation();
+        if (event.type === 'click') root.showToast?.('حسابك للمراجعة بس، ومش بيقدر يعدّل.');
+      };
+      for (const type of ['click', 'input', 'change', 'submit']) view.addEventListener(type, guard, true);
     },
 
     bindLoginGate() {
@@ -409,26 +388,14 @@
             googleBtn.disabled = false;
             googleBtn.style.opacity = '1';
             const labelSpan = googleBtn.querySelector('.google-btn-text') || googleBtn.querySelector('span:last-child');
-            if (labelSpan) labelSpan.textContent = 'Sign in with Google';
+            if (labelSpan) labelSpan.textContent = 'الدخول بحساب Google';
           }
-        }
-      });
-    },
-
-    bindStatusControls() {
-      $('logoutButton')?.addEventListener('click', () => {
-        if (confirm('هل ترغب في تسجيل الخروج وتأمين لوحة الإدارة؟')) {
-          MoxAdminAuth.logout(false);
         }
       });
     },
 
     // --- Dynamic Featured Card Controller ---
     bindFeaturedEditor() {
-      $('fcVisibilityToggle')?.addEventListener('click', () => {
-        $('fcEnabledInput').checked = !$('fcEnabledInput').checked;
-        this.updateLivePreview();
-      });
       // Theme Chips Click
       document.querySelectorAll('#fcThemeSelector .theme-chip').forEach(chip => {
         chip.addEventListener('click', () => {
@@ -463,7 +430,7 @@
       // Save Featured Card to Draft
       $('saveFeaturedBtn')?.addEventListener('click', () => {
         if (!MoxAdminAuth.hasPermission('edit_content')) {
-          alert('ليس لديك صلاحية لتعديل البطاقة المميزة.');
+          root.showToast('ليس لديك صلاحية لتعديل البطاقة المميزة.');
           return;
         }
 
@@ -510,7 +477,7 @@
             root.showToast('تم حفظ إعدادات البطاقة المميزة في المسودة بنجاح.');
           }
         } catch (err) {
-          alert(`تعذر حفظ البطاقة المميزة: ${err.message}`);
+          root.showToast(`البطاقة ما اتحفظتش: ${err.message}`);
         }
       });
     },
@@ -657,11 +624,7 @@
       const enabled = $('fcEnabledInput')?.checked !== false;
       const available = service?.visible && service.available !== false && service.status !== 'unavailable' && plan;
       previewCard.hidden = !enabled || !available;
-      if ($('fcVisibilityToggle')) {
-        $('fcVisibilityToggle').textContent = enabled ? 'إخفاء البطاقة' : 'إظهار البطاقة';
-        $('fcVisibilityToggle').setAttribute('aria-pressed', String(enabled));
-      }
-      if ($('fcPreviewStatus')) $('fcPreviewStatus').textContent = !enabled ? 'البطاقة مخفية. اضغط «إظهار البطاقة» لعرضها مجددًا.' : !available ? 'اختار خدمة ظاهرة وعرضًا متاحًا لعرض المعاينة.' : 'معاينة البطاقة — المقاس يتكيف مع المساحة المتاحة.';
+      if ($('fcPreviewStatus')) $('fcPreviewStatus').textContent = !enabled ? 'البطاقة مخفية. علّم على «إظهار البطاقة» عشان ترجع تظهر.' : !available ? 'اختار خدمة ظاهرة وعرضًا متاحًا لعرض المعاينة.' : 'المقاس بيتظبط لوحده على حسب الشاشة.';
 
       if ($('previewBadge')) $('previewBadge').textContent = badge;
       if ($('previewIcon')) $('previewIcon').innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${root.MOX_ICONS?.[icon] || ''}</svg>`;
@@ -682,17 +645,10 @@
 
     unsubscribeOrders: null,
     async subscribeRealtimeOrders() {
-      if (this.unsubscribeOrders) {
-        try { this.unsubscribeOrders(); } catch (_) {}
-        this.unsubscribeOrders = null;
-      }
+      if (this.unsubscribeOrders) return; // Coming back from the preview keeps the same live listener.
 
       if (root.MoxFirebase && typeof root.MoxFirebase.subscribeOrders === 'function') {
-        this.unsubscribeOrders = await root.MoxFirebase.subscribeOrders(() => {
-          if (typeof root.renderAdminStore === 'function') {
-            root.renderAdminStore();
-          }
-        }, err => {
+        this.unsubscribeOrders = await root.MoxFirebase.subscribeOrders(orders => root.setAdminOrders?.(orders), err => {
           console.warn('Real-time orders listener note:', err.message);
         });
       }

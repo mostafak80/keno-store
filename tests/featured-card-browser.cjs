@@ -35,14 +35,14 @@ MoxFirebase.saveDesignSettings=async()=>false;
  assert((await page.locator('#adminHeroPreview').boundingBox()).height>small.height);
  await page.locator('#saveFeaturedBtn').click();
  assert.deepEqual(await page.evaluate(()=>{const f=MoxCatalogParser.validate(JSON.parse(JSON.stringify(getAdminDraft()))).featuredCard;return [f.size,f.widthPercent];}),['large',60]);
- await page.locator('#fcVisibilityToggle').click();assert(!(await page.locator('#adminHeroPreview').isVisible()));
+ await page.locator('#fcEnabledInput').uncheck();assert(!(await page.locator('#adminHeroPreview').isVisible()));
  await page.locator('#saveFeaturedBtn').click();await page.locator('#previewDraft').click();
  assert(await page.locator('#heroFeature').evaluate(e=>e.hidden));
  // A legacy visibility setting must never resurrect a disabled offer.
  await page.evaluate(()=>{const d=getAdminDraft();d.settings.sectionVisibility.heroFeature=true;saveAdminDraft();});
  assert(await page.locator('#heroFeature').evaluate(e=>e.hidden));
  await page.locator('#returnFromPreview').click();await page.locator('#featuredTab').click();
- await page.locator('#fcVisibilityToggle').click();await page.locator('#saveFeaturedBtn').click();
+ await page.locator('#fcEnabledInput').check();await page.locator('#saveFeaturedBtn').click();
  await page.locator('#previewDraft').click();
  assert(!(await page.locator('#heroFeature').evaluate(e=>e.hidden)));
  assert.equal(await page.locator('#heroFeature').getAttribute('data-size'),'large');

@@ -51,7 +51,6 @@
   <script src="./js/image.js" defer></script>
   <script src="./js/service-art.js?v=glass-v2" defer></script>
   <script src="./js/order.js" defer></script>
-  <script src="./js/github.js" defer></script>
   <script src="./js/promo.js" defer></script>
   <script src="./js/catalog-parser.js" defer></script>
   <script src="./js/offers.js" defer></script>
@@ -410,7 +409,7 @@
         </details>
         <details>
           <summary data-content="copy-103">إيه طرق الدفع المتاحة؟<i data-icon="plus"></i></summary>
-          <p data-content="copy-104">الدفع متاح عبر فودافون كاش على الرقم <bdi id="faqPayment">01064870491</bdi>، وعبر <strong data-content="copy-105">إنستاباي (InstaPay)</strong> و<strong data-content="copy-106">تلدا (Telda)</strong>. بيانات طرق الدفع المتاحة موضحة في قسم طرق الدفع وعند اختيار العرض. أكّد طلبك أولًا في محادثة واتساب ثم حوّل المبلغ وابعت إثبات التحويل.</p>
+          <p data-content="copy-104">الدفع متاح عبر فودافون كاش على الرقم <bdi id="faqPayment">01064870491</bdi>، وعبر <strong data-content="copy-105">إنستاباي (InstaPay)</strong> و<strong data-content="copy-106">تيلدا (Telda)</strong>. بيانات طرق الدفع المتاحة موضحة في قسم طرق الدفع وعند اختيار العرض. أكّد طلبك أولًا في محادثة واتساب ثم حوّل المبلغ وابعت إثبات التحويل.</p>
         </details>
         <details>
           <summary data-content="copy-107">هل ممكن أطلب أكتر من خدمة مع بعض؟<i data-icon="plus"></i></summary>
@@ -632,19 +631,7 @@
   </dialog>
 
   <!-- Admin View (#admin) -->
-  <section id="adminView" class="admin-view container" hidden aria-labelledby="adminTitle">
-    <div class="admin-heading" id="adminHeading">
-      <div>
-        <span class="eyebrow">MOX / CONTROL ROOM</span>
-        <h2 id="adminTitle" class="admin-title">لوحة إدارة المتجر</h2>
-        <p id="adminSubtitle">الخدمات، العروض، الأقسام والإعدادات في مكان واحد.</p>
-      </div>
-      <a class="button button-outline" href="#catalog">
-        <i data-icon="store"></i>
-        <span>عرض المتجر للزوار</span>
-      </a>
-    </div>
-
+  <section id="adminView" class="admin-view" hidden aria-labelledby="adminTitle">
     <!-- Admin login: Google account only -->
     <div id="adminLogin" class="admin-portal-wrapper" hidden>
       <div class="admin-portal-card">
@@ -653,8 +640,8 @@
         </div>
         <div class="admin-portal-header">
           <span class="portal-tag">بوابة التحكم الآمنة</span>
-          <h2 class="portal-title">MOX STORE Control Room</h2>
-          <p class="portal-subtitle">لوحة الإدارة والتحكم الشامل في أسعار وخدمات MOX STORE.</p>
+          <h2 class="portal-title">لوحة تحكم MOX STORE</h2>
+          <p class="portal-subtitle">ادخل بحساب Google بتاع إدارة المتجر.</p>
         </div>
 
         <button type="button" id="googleSignInBtn" class="button button-google-signin full-width">
@@ -666,7 +653,7 @@
               <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
             </svg>
           </span>
-          <span class="google-btn-text">Sign in with Google</span>
+          <span class="google-btn-text">الدخول بحساب Google</span>
         </button>
 
         <div id="loginError" class="admin-portal-error" role="alert" hidden>
@@ -684,155 +671,76 @@
     </div>
 
     <!-- Admin Workspace -->
-    <div id="adminWorkspace" hidden>
-      <div class="admin-status-bar">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <strong id="connectionStatus"></strong>
-          <span id="adminRoleBadge" class="status-pill active-pill">المالك</span>
-          <span id="sessionTimerBadge" class="status-pill" style="opacity:0.85;font-size:0.75rem;"><i data-icon="clock"></i> <span id="sessionTimerText">60:00</span></span>
-          <span id="draftStatus" aria-live="polite"></span>
+    <div id="adminWorkspace" class="admin-shell" hidden>
+      <aside class="admin-side" id="adminSide" aria-label="قائمة لوحة التحكم">
+        <div class="admin-side-brand">
+          <img src="assets/icons/logo-192.png" alt="" width="42" height="42">
+          <div><strong>MOX STORE</strong><span id="adminRoleBadge">المالك</span></div>
+          <button type="button" class="admin-icon-btn admin-side-close" id="adminMenuClose" aria-label="إغلاق القائمة"><i data-icon="x"></i></button>
         </div>
-        <div class="button-row">
-          <button type="button" id="previewDraft" class="button button-outline small">
-            <i data-icon="eye"></i>
-            <span>معاينة المسودة</span>
-          </button>
-          <button type="button" id="publishButton" class="button button-red small">
-            <i data-icon="cloud-upload"></i>
-            <span>نشر التعديلات</span>
-          </button>
-          <button type="button" id="logoutButton" class="icon-btn" aria-label="تسجيل خروج">
-            <i data-icon="log-out"></i>
-          </button>
-        </div>
-      </div>
-
-      <div id="adminMessage" class="notice" role="status" hidden></div>
-
-      <!-- Orders & Revenue KPI Overview -->
-      <div class="kpi-grid" id="adminKpiGrid">
-        <div class="kpi-card">
-          <div class="kpi-icon"><i data-icon="shopping-bag"></i></div>
-          <div class="kpi-info">
-            <span class="kpi-label">إجمالي الطلبات</span>
-            <strong class="kpi-value" id="kpiTotalOrders">0</strong>
+        <div class="admin-nav" role="tablist" aria-label="أقسام لوحة التحكم" aria-orientation="vertical">
+          <div class="admin-nav-group" role="presentation">
+            <p class="admin-nav-title" role="presentation">الشغل اليومي</p>
+            <button type="button" id="ordersTab" role="tab" aria-selected="true" aria-controls="adminOrders" data-admin-tab="adminOrders" data-desc="راجع الطلبات والإيصالات، وغيّر حالة كل طلب."><i data-icon="shopping-bag"></i><span>الطلبات</span><b class="admin-nav-badge" id="adminOrdersBadge" hidden>0</b></button>
+            <button type="button" id="careAdminTab" role="tab" aria-selected="false" aria-controls="adminCare" data-admin-tab="adminCare" data-desc="زيارات الخدمات وتنبيهات التوفر وتذكيرات التجديد في آخر 30 يوم." tabindex="-1"><i data-icon="chart-no-axes-combined"></i><span>العملاء والإحصائيات</span></button>
+            <button type="button" id="reviewsAdminTab" role="tab" aria-selected="false" aria-controls="adminReviews" data-admin-tab="adminReviews" data-desc="ابعت رابط تقييم للعميل، وراجع التعليقات قبل نشرها." tabindex="-1"><i data-icon="star"></i><span>تقييمات العملاء</span></button>
+          </div>
+          <div class="admin-nav-group" role="presentation">
+            <p class="admin-nav-title" role="presentation">المتجر</p>
+            <button type="button" id="servicesTab" role="tab" aria-selected="false" aria-controls="adminServices" data-admin-tab="adminServices" data-desc="عدّل الخدمات والعروض والأسعار وترتيب ظهورها." tabindex="-1"><i data-icon="layout-grid"></i><span>الخدمات والأسعار</span></button>
+            <button type="button" id="categoriesTab" role="tab" aria-selected="false" aria-controls="adminCategories" data-admin-tab="adminCategories" data-desc="الأقسام اللي بتتجمع تحتها الخدمات في المتجر." tabindex="-1"><i data-icon="layers"></i><span>الأقسام</span></button>
+            <button type="button" id="serviceImagesTab" role="tab" aria-selected="false" aria-controls="adminServiceImages" data-admin-tab="adminServiceImages" data-desc="صورة الكمبيوتر وصورة الموبايل لكل خدمة." tabindex="-1"><i data-icon="image"></i><span>صور الخدمات</span></button>
+            <button type="button" id="featuredTab" role="tab" aria-selected="false" aria-controls="adminFeatured" data-admin-tab="adminFeatured" data-desc="العرض الكبير اللي بيظهر أول الصفحة الرئيسية." tabindex="-1"><i data-icon="sparkles"></i><span>البطاقة المميزة</span></button>
+            <button type="button" id="paymentsTab" role="tab" aria-selected="false" aria-controls="adminPayments" data-admin-tab="adminPayments" data-desc="أرقام وروابط التحويل اللي بتظهر للعميل." tabindex="-1"><i data-icon="wallet-cards"></i><span>طرق الدفع</span></button>
+          </div>
+          <div class="admin-nav-group" role="presentation">
+            <p class="admin-nav-title" role="presentation">شكل الموقع</p>
+            <button type="button" id="textsTab" role="tab" aria-selected="false" aria-controls="adminTexts" data-admin-tab="adminTexts" data-desc="كل كلمة بتظهر للعميل في المتجر." tabindex="-1"><i data-icon="file-text"></i><span>نصوص الموقع</span></button>
+            <button type="button" id="designTab" role="tab" aria-selected="false" aria-controls="adminDesign" data-admin-tab="adminDesign" data-desc="حجم الخط والمسافات والعناصر اللي بتظهر." tabindex="-1"><i data-icon="palette"></i><span>التصميم</span></button>
+          </div>
+          <div class="admin-nav-group" role="presentation">
+            <p class="admin-nav-title" role="presentation">النظام</p>
+            <button type="button" id="settingsTab" role="tab" aria-selected="false" aria-controls="adminSettings" data-admin-tab="adminSettings" data-desc="بيانات التواصل والدفع وترتيب أقسام الصفحة الرئيسية." tabindex="-1"><i data-icon="settings-2"></i><span>إعدادات المتجر</span></button>
+            <button type="button" id="backupTab" role="tab" aria-selected="false" aria-controls="adminBackup" data-admin-tab="adminBackup" data-desc="نزّل نسخة من بيانات المتجر أو رجّع نسخة قديمة." tabindex="-1"><i data-icon="archive"></i><span>النسخ الاحتياطية</span></button>
           </div>
         </div>
-        <div class="kpi-card kpi-pending">
-          <div class="kpi-icon"><i data-icon="clock"></i></div>
-          <div class="kpi-info">
-            <span class="kpi-label">قيد الانتظار / جديد</span>
-            <strong class="kpi-value" id="kpiPendingOrders">0</strong>
-          </div>
+        <div class="admin-side-foot">
+          <a class="admin-side-link" href="#catalog"><i data-icon="store"></i><span>افتح المتجر</span></a>
+          <button type="button" class="admin-side-link" id="adminThemeBtn"><i data-icon="sun"></i><span>فاتح / داكن</span></button>
+          <button type="button" class="admin-side-link" id="logoutButton"><i data-icon="log-out"></i><span>تسجيل الخروج</span></button>
+          <p class="admin-session" id="sessionTimerBadge">الجلسة بتتقفل بعد <span id="sessionTimerText" dir="ltr">60:00</span> من غير استخدام</p>
         </div>
-        <div class="kpi-card kpi-delivered">
-          <div class="kpi-icon"><i data-icon="check-circle-2"></i></div>
-          <div class="kpi-info">
-            <span class="kpi-label">تم التسليم بنجاح</span>
-            <strong class="kpi-value" id="kpiDeliveredOrders">0</strong>
-          </div>
-        </div>
-        <div class="kpi-card kpi-revenue">
-          <div class="kpi-icon"><i data-icon="circle-dollar-sign"></i></div>
-          <div class="kpi-info">
-            <span class="kpi-label">إجمالي المبيعات</span>
-            <strong class="kpi-value" id="kpiRevenue">0 ج.م</strong>
-          </div>
-        </div>
-        <div class="kpi-card kpi-popular">
-          <div class="kpi-icon"><i data-icon="sparkles"></i></div>
-          <div class="kpi-info">
-            <span class="kpi-label">الخدمة الأكثر طلبًا</span>
-            <strong class="kpi-value text-ellipsis" id="kpiPopularService">—</strong>
-          </div>
-        </div>
-      </div>
+      </aside>
+      <div class="admin-scrim" id="adminScrim" hidden></div>
 
-      <!-- Metrics -->
-      <div class="admin-stats">
-        <div>
-          <span>الخدمات المتاحة</span>
-          <strong id="adminServiceCount">0</strong>
-        </div>
-        <div>
-          <span>إجمالي العروض والأسعار</span>
-          <strong id="adminPlanCount">0</strong>
-        </div>
-        <div>
-          <span>الخدمات الظاهرة للزوار</span>
-          <strong id="adminVisibleCount">0</strong>
-        </div>
-        <div>
-          <span>خدمات حسب الطلب</span>
-          <strong id="adminQuoteCount">0</strong>
-        </div>
-      </div>
+      <div class="admin-main">
+        <header class="admin-top" id="adminHeading">
+          <button type="button" class="admin-icon-btn admin-menu-btn" id="adminMenuBtn" aria-label="افتح قائمة الأقسام" aria-expanded="false" aria-controls="adminSide"><i data-icon="menu"></i></button>
+          <div class="admin-top-title">
+            <h2 id="adminTitle">الطلبات</h2>
+            <p id="adminSubtitle">راجع الطلبات والإيصالات، وغيّر حالة كل طلب.</p>
+          </div>
+          <div class="admin-publish" id="adminPublishBar">
+            <p class="admin-draft-status" id="draftStatus" aria-live="polite"></p>
+            <button type="button" id="previewDraft" class="admin-btn"><i data-icon="eye"></i><span>معاينة</span></button>
+            <button type="button" id="publishButton" class="admin-btn admin-btn-primary"><i data-icon="cloud-upload"></i><span>نشر التعديلات</span></button>
+          </div>
+        </header>
 
-      <!-- Navigation Tabs -->
-      <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة الإدارة">
-        <button type="button" id="servicesTab" role="tab" aria-selected="true" aria-controls="adminServices" data-admin-tab="adminServices">
-          <i data-icon="layout-grid"></i>
-          <span>الخدمات والأسعار</span>
-        </button>
-        <button type="button" id="featuredTab" role="tab" aria-selected="false" aria-controls="adminFeatured" data-admin-tab="adminFeatured" tabindex="-1">
-          <i data-icon="sparkles"></i>
-          <span>البطاقة المميزة (Hero)</span>
-        </button>
-        <button type="button" id="categoriesTab" role="tab" aria-selected="false" aria-controls="adminCategories" data-admin-tab="adminCategories" tabindex="-1">
-          <i data-icon="layers"></i>
-          <span>إدارة الأقسام</span>
-        </button>
-        <button type="button" id="paymentsTab" role="tab" aria-selected="false" aria-controls="adminPayments" data-admin-tab="adminPayments" tabindex="-1">
-          <i data-icon="wallet-cards"></i>
-          <span>طرق الدفع</span>
-        </button>
-        <button type="button" id="careAdminTab" role="tab" aria-selected="false" aria-controls="adminCare" data-admin-tab="adminCare" tabindex="-1"><i data-icon="chart-no-axes-combined"></i><span>العملاء والتحليلات</span></button>
-        <button type="button" id="ordersTab" role="tab" aria-selected="false" aria-controls="adminOrders" data-admin-tab="adminOrders" tabindex="-1">
-          <i data-icon="shopping-bag"></i>
-          <span>الطلبات والإيصالات</span>
-          <span class="status-pill active-pill" id="adminOrdersBadge" style="margin-inline-start:4px;padding:1px 7px;font-size:0.7rem;">0</span>
-        </button>
-        <button type="button" id="serviceImagesTab" role="tab" aria-selected="false" aria-controls="adminServiceImages" data-admin-tab="adminServiceImages" tabindex="-1" style="position:relative;">
-          <i data-icon="image"></i>
-          <span>صور الخدمات</span>
-          <span class="admin-new-badge" style="position:absolute;top:4px;inset-inline-end:6px;background:linear-gradient(135deg,#ed3a3d,#f64649);color:#fff;font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px;line-height:1.4;">جديد</span>
-        </button>
-        <button type="button" id="textsTab" role="tab" aria-selected="false" aria-controls="adminTexts" data-admin-tab="adminTexts" tabindex="-1" style="position:relative;">
-          <i data-icon="file-text"></i>
-          <span>نصوص وكلمات الموقع</span>
-          <span class="admin-new-badge" style="position:absolute;top:4px;inset-inline-end:6px;background:var(--red,#e52d3f);color:#fff;font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px;line-height:1.4;">جديد</span>
-        </button>
-        <button type="button" id="settingsTab" role="tab" aria-selected="false" aria-controls="adminSettings" data-admin-tab="adminSettings" tabindex="-1">
-          <i data-icon="settings-2"></i>
-          <span>إعدادات المتجر</span>
-        </button>
-        <button type="button" id="backupTab" role="tab" aria-selected="false" aria-controls="adminBackup" data-admin-tab="adminBackup" tabindex="-1">
-          <i data-icon="archive"></i>
-          <span>النسخ والنشر</span>
-        </button>
-        <button type="button" id="designTab" role="tab" aria-selected="false" aria-controls="adminDesign" data-admin-tab="adminDesign" tabindex="-1">
-          <i data-icon="palette"></i>
-          <span>تصميم الموقع</span>
-        </button>
-        <button type="button" id="mobileDesignTab" role="tab" aria-selected="false" aria-controls="adminMobileDesign" data-admin-tab="adminMobileDesign" tabindex="-1" style="position:relative;">
-          <i data-icon="smartphone"></i>
-          <span>شكل الموبايل</span>
-          <span class="admin-new-badge" style="position:absolute;top:4px;inset-inline-end:6px;background:#ff3d41;color:#170304;font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px;line-height:1.4;">جديد</span>
-        </button>
-      </div>
-
+        <div id="adminMessage" class="admin-notice" role="status" hidden></div>
 
       <!-- Tab 1: Services & Pricing Management -->
-      <div id="adminServices" role="tabpanel" aria-labelledby="servicesTab">
+      <div id="adminServices" role="tabpanel" aria-labelledby="servicesTab" hidden>
+        <p class="admin-counts"><span><b id="adminServiceCount">0</b> خدمة</span><span><b id="adminVisibleCount">0</b> ظاهرة للعملاء</span><span><b id="adminPlanCount">0</b> عرض بسعر</span><span><b id="adminQuoteCount">0</b> حسب الطلب</span></p>
         <!-- View Switcher -->
         <div class="admin-view-toggle">
           <button type="button" class="view-toggle-btn active" id="viewServicesBtn">
             <i data-icon="layout-grid"></i>
-            <span>عرض بطاقات الخدمات</span>
+            <span>الخدمات</span>
           </button>
           <button type="button" class="view-toggle-btn" id="viewAllPlansBtn">
             <i data-icon="tags"></i>
-            <span>جدول كل العروض والأسعار</span>
+            <span>كل العروض والأسعار</span>
           </button>
         </div>
 
@@ -925,65 +833,18 @@
       <!-- Tab: Service Images Manager -->
       <div id="adminServiceImages" role="tabpanel" aria-labelledby="serviceImagesTab" hidden>
 
-        <!-- Header -->
-        <div class="simg-panel-header">
-          <div class="simg-panel-title">
-            <i data-icon="image"></i>
-            <div>
-              <h2 style="margin:0;font-size:1.15rem;">إدارة صور الخدمات</h2>
-              <p style="margin:4px 0 0;font-size:0.82rem;color:var(--txt-2);">غيّر صورة أي خدمة بكل سهولة — ويبدأ بعدها التغيير على الموقع فور النشر.</p>
-            </div>
-          </div>
-          <div class="button-row" style="gap:8px;">
-            <select id="simgCategoryFilter" class="button button-outline small" aria-label="تصفية حسب القسم">
+        <div class="admin-toolbar">
+          <label class="search-field">
+            <i data-icon="search"></i>
+            <input type="search" id="simgSearch" placeholder="ابحث عن خدمة..." aria-label="بحث في الخدمات">
+          </label>
+          <div class="button-row">
+            <select id="simgCategoryFilter" class="admin-select" aria-label="تصفية حسب القسم">
               <option value="all">كل الأقسام</option>
             </select>
-            <label class="search-field" style="margin:0;">
-              <i data-icon="search"></i>
-              <input type="search" id="simgSearch" placeholder="ابحث عن خدمة..." aria-label="بحث في الخدمات" style="min-width:160px;">
-            </label>
           </div>
         </div>
-
-        <!-- Image Specs Guide -->
-        <div class="simg-specs-guide">
-          <div class="simg-specs-card">
-            <div class="simg-specs-icon" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);">🖥️</div>
-            <div class="simg-specs-info">
-              <strong>صورة الكمبيوتر (Desktop)</strong>
-              <ul class="simg-specs-list">
-                <li>📐 الأبعاد المثالية: <b>1200 × 600 بكسل</b> (نسبة 2:1)</li>
-                <li>💾 الحجم الأقصى: <b>5 ميغابايت</b> (يُضغط تلقائياً)</li>
-                <li>🎨 الصيغ المدعومة: <b>JPG, PNG, WebP, GIF</b></li>
-                <li>💡 نصيحة: استخدم صورة عريضة أفقية وواضحة</li>
-              </ul>
-            </div>
-          </div>
-          <div class="simg-specs-card">
-            <div class="simg-specs-icon" style="background:linear-gradient(135deg,#ed3a3d,#f64649);">📱</div>
-            <div class="simg-specs-info">
-              <strong>صورة الموبايل (Mobile)</strong>
-              <ul class="simg-specs-list">
-                <li>📐 الأبعاد المثالية: <b>800 × 800 بكسل</b> (نسبة 1:1)</li>
-                <li>💾 الحجم الأقصى: <b>5 ميغابايت</b> (يُضغط تلقائياً)</li>
-                <li>🎨 الصيغ المدعومة: <b>JPG, PNG, WebP, GIF</b></li>
-                <li>💡 نصيحة: صورة مربعة تظهر بشكل ممتاز على الهاتف</li>
-              </ul>
-            </div>
-          </div>
-          <div class="simg-specs-card">
-            <div class="simg-specs-icon" style="background:linear-gradient(135deg,#059669,#10b981);">✅</div>
-            <div class="simg-specs-info">
-              <strong>أفضل النتائج</strong>
-              <ul class="simg-specs-list">
-                <li>🎯 خلفية تعبّر عن طبيعة الخدمة بوضوح</li>
-                <li>🌟 جودة عالية وألوان واضحة وجذابة</li>
-                <li>🚫 تجنّب النصوص الصغيرة داخل الصورة</li>
-                <li>⚡ يتم التحسين والضغط تلقائياً عند الرفع</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <p class="admin-hint"><i data-icon="info"></i><span>صورة الكمبيوتر: عريضة 1200 × 600. صورة الموبايل: مربعة 800 × 800. الصيغ JPG أو PNG أو WebP حتى 5 ميجا، وبتتضغط لوحدها عند الرفع.</span></p>
 
         <!-- Services Grid -->
         <div id="serviceImagesGrid" class="simg-grid">
@@ -999,17 +860,14 @@
       <!-- Tab 2: Category Management -->
       <div id="adminCategories" role="tabpanel" aria-labelledby="categoriesTab" hidden>
         <div class="admin-toolbar">
-          <div>
-            <h3>أقسام المتجر وتصنيف الخدمات</h3>
-            <p class="field-hint">تحكّم في الأقسام المعروضة وأيقوناتها وترتيب ظهورها للزوار.</p>
-          </div>
+          <p class="admin-hint"><span>مش هينفع تحذف قسم فيه خدمات. انقل خدماته لقسم تاني الأول.</span></p>
           <button type="button" id="addCategoryButton" class="button button-red">
             <i data-icon="plus"></i>
             <span>إضافة قسم جديد</span>
           </button>
         </div>
         <div class="table-container">
-          <table class="admin-table">
+          <table class="admin-table admin-icon-table">
             <thead>
               <tr>
                 <th>الأيقونة</th>
@@ -1027,23 +885,19 @@
       <!-- Tab: Payment Methods Management -->
       <div id="adminPayments" role="tabpanel" aria-labelledby="paymentsTab" hidden>
         <div class="admin-toolbar">
-          <div>
-            <h3>طرق ووسائل الدفع الإلكتروني</h3>
-            <p class="field-hint">تحكّم في وسائل الدفع المعروضة للعملاء (فودافون كاش، إنستاباي، تيلدا (Telda))، وأرقام وروابط التحويل وحالة التفعيل والترتيب.</p>
-          </div>
+          <p class="admin-hint"><span>راجع الرقم كويس قبل النشر، لأن العميل بيحوّل عليه مباشرة.</span></p>
           <button type="button" id="addPaymentButton" class="button button-red">
             <i data-icon="plus"></i>
             <span>إضافة وسيلة دفع</span>
           </button>
         </div>
         <div class="table-container">
-          <table class="admin-table">
+          <table class="admin-table admin-icon-table">
             <thead>
               <tr>
                 <th>الأيقونة</th>
                 <th>وسيلة الدفع</th>
                 <th>رقم أو معرّف الدفع</th>
-                <th>اسم صاحب الحساب</th>
                 <th>الرابط</th>
                 <th>الحالة</th>
                 <th>الترتيب</th>
@@ -1058,7 +912,7 @@
       <!-- Tab 3: Store Settings -->
       <div id="adminSettings" role="tabpanel" aria-labelledby="settingsTab" hidden>
         <form id="settingsForm" class="panel settings-panel">
-          <h3>معلومات المتجر وبيانات التواصل والدفع</h3><div id="contentSettingsEditor"></div>
+          <h3>بيانات المتجر والتواصل والدفع</h3>
           <div class="form-grid">
             <label>
               اسم المتجر
@@ -1093,7 +947,7 @@
                 </label>
                 <label class="checkbox-label social-toggle">
                   <input type="checkbox" name="instagramEnabled" id="settingInstagramEnabled" checked>
-                  <span>تفعيل زر إنستغرام في الموقع</span>
+                  <span>يظهر في الموقع</span>
                 </label>
               </div>
               <div class="social-input-row">
@@ -1103,7 +957,7 @@
                 </label>
                 <label class="checkbox-label social-toggle">
                   <input type="checkbox" name="facebookEnabled" id="settingFacebookEnabled" checked>
-                  <span>تفعيل زر فيسبوك في الموقع</span>
+                  <span>يظهر في الموقع</span>
                 </label>
               </div>
               <div class="social-input-row">
@@ -1113,7 +967,7 @@
                 </label>
                 <label class="checkbox-label social-toggle">
                   <input type="checkbox" name="tiktokEnabled" id="settingTiktokEnabled" checked>
-                  <span>تفعيل زر تيك توك في الموقع</span>
+                  <span>يظهر في الموقع</span>
                 </label>
               </div>
               <div class="social-input-row">
@@ -1123,7 +977,7 @@
                 </label>
                 <label class="checkbox-label social-toggle">
                   <input type="checkbox" name="telegramEnabled" id="settingTelegramEnabled" checked>
-                  <span>تفعيل زر تيليجرام في الموقع</span>
+                  <span>يظهر في الموقع</span>
                 </label>
               </div>
             </div>
@@ -1132,6 +986,7 @@
               <input name="announcement" maxlength="180" required>
             </label>
           </div>
+          <div id="contentSettingsEditor"></div>
           <button type="submit" class="button button-red">
             <i data-icon="save"></i>
             <span>حفظ الإعدادات في المسودة</span>
@@ -1146,54 +1001,58 @@
         <div class="backup-grid">
           <div class="panel">
             <i data-icon="cloud-upload"></i>
-            <h3>نشر التغييرات على GitHub</h3>
-            <p>يتم تحديث ملف <code>assets/catalog.js</code> مباشرة في مستودعك. الاستضافة (مثل Cloudflare Pages) ستعيد النشر تلقائيًا.</p>
-            <button type="button" id="connectFromDraft" class="button button-dark">ربط GitHub</button>
-            <button type="button" id="reloadRemote" class="button button-outline" hidden>تحميل آخر نسخة من GitHub</button>
+            <h3>إزاي النشر بيشتغل؟</h3>
+            <p>أي تعديل بيتحفظ مسودة على جهازك الأول، والعملاء مش بيشوفوه. لما تدوس «نشر التعديلات» فوق، بيظهر لكل الزوار.</p>
+            <p id="lastPublished" class="admin-muted"></p>
           </div>
           <div class="panel">
             <i data-icon="download"></i>
-            <h3>نسخة احتياطية كاملة (JSON)</h3>
-            <p>نزّل نسخة كاملة لجميع الخدمات والعروض والأقسام والإعدادات، ويمكنك استعادتها في أي وقت بضغطة زر.</p>
+            <h3>نسخة احتياطية كاملة</h3>
+            <p>ملف فيه كل الخدمات والعروض والأقسام والإعدادات. نزّله قبل أي تعديل كبير، وارفعه هنا لو حبيت ترجع له.</p>
             <div class="button-row">
-              <button type="button" id="exportJson" class="button button-outline">تنزيل نسخة JSON</button>
+              <button type="button" id="exportJson" class="button button-outline">تنزيل نسخة</button>
               <label class="button button-outline file-button">
-                استيراد نسخة
+                استعادة نسخة
                 <input id="importJson" type="file" accept=".json,application/json">
               </label>
             </div>
           </div>
           <div class="panel">
-            <i data-icon="file-code-2"></i>
-            <h3>تنزيل catalog.js يدويًا</h3>
-            <p>حمّل ملف catalog.js المحدث مباشرة واستبدل الملف داخل مجلد assets في المستودع يدوياً.</p>
-            <button type="button" id="exportCatalog" class="button button-outline">تنزيل catalog.js</button>
+            <i data-icon="rotate-ccw"></i>
+            <h3>إلغاء التعديلات اللي ما اتنشرتش</h3>
+            <p>بيرجّع اللوحة للنسخة المنشورة حاليًا، وبيمسح أي تعديل لسه في المسودة.</p>
+            <button type="button" id="discardDraft" class="button button-outline danger-text">إلغاء تغييرات المسودة</button>
           </div>
           <div class="panel">
-            <i data-icon="rotate-ccw"></i>
-            <h3>إدارة المسودة المحلية</h3>
-            <p>المسودة محفوظة بأمان في متصفحك. يمكنك التراجع عن التعديلات والعودة للنسخة الأساسية.</p>
-            <button type="button" id="discardDraft" class="button button-outline danger-text">إلغاء تغييرات المسودة</button>
+            <i data-icon="trash-2"></i>
+            <h3>نسخ الطلبات على الجهاز ده</h3>
+            <p>بيمسح الطلبات المحفوظة في المتصفح ده بس. الطلبات الأصلية على السحابة مش بتتأثر، وحذف أي طلب بيكون من صفحة الطلبات.</p>
+            <button type="button" id="clearOrdersHistoryBtn" class="button button-outline danger-text">مسح النسخ من الجهاز</button>
           </div>
         </div>
       </div>
 
       <!-- Tab: Orders & Receipts Management -->
       <div id="adminCare" role="tabpanel" aria-labelledby="careAdminTab" hidden>
-        <div class="section-heading"><div><span class="care-kicker">قرارات مبنية على طلبات حقيقية</span><h2>العملاء ومسار الشراء</h2></div><button type="button" class="button button-outline" id="refreshCareAdmin">تحديث البيانات</button></div>
-        <p id="careAdminStatus" role="status"></p><div id="careAnalytics" class="care-metrics"></div><div id="carePopular"></div>
+        <div class="admin-toolbar"><p id="careAdminStatus" class="admin-hint" role="status"></p><button type="button" class="admin-btn" id="refreshCareAdmin"><i data-icon="rotate-ccw"></i><span>تحديث</span></button></div>
+        <div id="careAnalytics" class="care-metrics"></div><div id="carePopular"></div>
         <div class="care-admin-grid"><section class="care-panel"><h3>تنبيهات التوفر</h3><p>طلبات التواصل بموافقة العميل. تظهر الخدمات المتاحة أولًا.</p><div id="careWaitlist"></div></section><section class="care-panel"><h3>تذكيرات التجديد</h3><p>تواصل مع العميل عند اقتراب الموعد الذي اختاره.</p><div id="careRenewals"></div></section></div>
       </div>
-      <div id="adminOrders" role="tabpanel" aria-labelledby="ordersTab" hidden>
-        <p class="admin-message">راجع سعر الخدمة وبيانات التحويل قبل اعتماد الدفع. الطلب المرسل أو صورة الإيصال لا يؤكدان استلام المبلغ؛ الإيراد يحتسب بعد اعتماد الدفع فقط.</p>
+      <div id="adminOrders" role="tabpanel" aria-labelledby="ordersTab">
+        <div class="admin-kpis" id="adminKpiGrid">
+          <div class="admin-kpi is-pending"><span class="admin-kpi-icon"><i data-icon="clock"></i></span><div><span>مستنية ردّك</span><strong id="kpiPendingOrders">0</strong></div></div>
+          <div class="admin-kpi "><span class="admin-kpi-icon"><i data-icon="shopping-bag"></i></span><div><span>كل الطلبات</span><strong id="kpiTotalOrders">0</strong></div></div>
+          <div class="admin-kpi is-done"><span class="admin-kpi-icon"><i data-icon="circle-check"></i></span><div><span>تم تسليمها</span><strong id="kpiDeliveredOrders">0</strong></div></div>
+          <div class="admin-kpi is-money"><span class="admin-kpi-icon"><i data-icon="circle-dollar-sign"></i></span><div><span>مبيعات مدفوعة</span><strong id="kpiRevenue">0 ج.م</strong></div></div>
+          <div class="admin-kpi "><span class="admin-kpi-icon"><i data-icon="sparkles"></i></span><div><span>الأكثر طلبًا</span><strong id="kpiPopularService">—</strong></div></div>
+        </div>
         <div class="admin-toolbar">
-          <div>
-            <h3>سجل الطلبات وإيصالات التحويل</h3>
-            <p class="field-hint">استعرض إيصالات الدفع والتحويل المرفوعة من العملاء، وافحص تفاصيل كل طلب أو حمّل صورة الإيصال مباشرة.</p>
-          </div>
-          <div class="button-row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <input type="search" id="ordersSearch" class="search-input" placeholder="بحث برقم الطلب أو الهاتف..." style="max-width:200px;font-size:0.85rem;padding:6px 12px;">
-            <select id="ordersStatusFilter" class="button button-outline small" aria-label="تصفية الطلبات حسب الحالة">
+          <label class="search-field">
+            <i data-icon="search"></i>
+            <input type="search" id="ordersSearch" placeholder="رقم الطلب أو الموبايل أو اسم الخدمة..." aria-label="بحث في الطلبات">
+          </label>
+          <div class="button-row">
+            <select id="ordersStatusFilter" class="admin-select" aria-label="تصفية الطلبات حسب الحالة">
               <option value="all">كل الحالات</option>
               <option value="pending">قيد الانتظار</option>
               <option value="paid">تم التحويل (مدفوع)</option>
@@ -1201,1059 +1060,72 @@
               <option value="delivered">تم التسليم</option>
               <option value="cancelled">ملغي</option>
             </select>
-            <button type="button" class="button button-outline danger-text small" id="clearOrdersHistoryBtn">
-              <i data-icon="trash-2"></i>
-              <span>مسح سجل الطلبات</span>
-            </button>
           </div>
         </div>
+        <p class="admin-hint"><i data-icon="info"></i><span>صورة الإيصال لوحدها مش تأكيد. راجع إن المبلغ وصلك فعلًا قبل ما تختار «تم التحويل».</span></p>
         <div class="table-container">
-          <table class="admin-table">
+          <table class="admin-table admin-orders-table">
             <thead>
               <tr>
-                <th>رقم الطلب والتاريخ</th>
-                <th>العميل والتواصل</th>
-                <th>الخدمات المطلوبة</th>
+                <th>الطلب</th>
+                <th>العميل</th>
+                <th>الخدمات</th>
                 <th>المبلغ</th>
-                <th>طريقة الدفع</th>
+                <th>الإيصال</th>
                 <th>الحالة</th>
-                <th>إيصال التحويل</th>
-                <th>إجراءات</th>
               </tr>
             </thead>
             <tbody id="adminOrdersTableBody"></tbody>
           </table>
-          <div class="empty-state" id="adminOrdersEmptyState" style="padding: 40px 20px; text-align: center;">
-            <i data-icon="shopping-bag" style="width:40px;height:40px;color:var(--muted);stroke-width:1.5;"></i>
-            <h4 style="margin-top:12px; font-weight: 700;">لا توجد طلبات مسجلة حتى الآن</h4>
-            <p style="color:var(--muted);font-size:0.85rem; max-width: 400px; margin: 6px auto 0;">عند إتمام أي عميل لطلب أو رفع إيصال تحويل بنكي ستظهر بياناته وصورته الكاملة هنا فورًا.</p>
-          </div>
+        </div>
+        <div class="admin-empty" id="adminOrdersEmptyState" hidden>
+          <i data-icon="inbox"></i>
+          <h4 id="adminOrdersEmptyTitle">مفيش طلبات لسه</h4>
+          <p id="adminOrdersEmptyText">أول ما عميل يبعت طلب هيظهر هنا على طول ببياناته وإيصاله.</p>
         </div>
       </div>
 
-      <!-- Tab: Design Control Panel -->
+      <div id="adminReviews" role="tabpanel" aria-labelledby="reviewsAdminTab" hidden></div>
+
       <div id="adminDesign" role="tabpanel" aria-labelledby="designTab" hidden>
-        <div class="admin-toolbar">
-          <div>
-            <h3>🎨 تصميم الموقع — تحكم كامل</h3>
-            <p class="field-hint">تحكم في كل تفصيلة في شكل الموقع: شبكة الكروت، الألوان، الخطوط، الحركات، المسافات، وأكثر. التغييرات تظهر فورياً وتُحفظ تلقائياً.</p>
-          </div>
-          <div class="button-row">
-            <button type="button" class="button button-outline" id="designResetBtn">
-              <i data-icon="rotate-ccw"></i> <span>استعادة الافتراضي</span>
-            </button>
-            <button type="button" class="button button-red" id="designSaveBtn">
-              <i data-icon="save"></i> <span>حفظ ونشر التصميم</span>
-            </button>
-          </div>
+        <p class="admin-hint"><i data-icon="info"></i><span>التصميم بيتنشر لوحده من زرار «حفظ ونشر» في كل بطاقة، ومش محتاج «نشر التعديلات» اللي فوق.</span></p>
+        <div class="admin-design-grid">
+          <section class="panel">
+            <h3><i data-icon="monitor"></i> كل الشاشات</h3>
+            <label class="admin-range"><span>حجم الخط <b><span id="designFontScaleVal">100</span>%</b></span><input type="range" id="designFontScale" min="80" max="125" value="100" step="5"></label>
+            <label class="admin-range"><span>المسافة بين السطور <b><span id="designLineHVal">1.7</span></b></span><input type="range" id="designLineH" min="1.2" max="2.2" value="1.7" step="0.1"></label>
+            <label class="admin-field"><span>سُمك العناوين</span><select id="designHeadingWeight"><option value="700">عادي</option><option value="800">سميك</option><option value="900">سميك جدًا</option></select></label>
+            <label class="admin-range"><span>عرض الصفحة <b><span id="designContainerVal">1240</span>px</b></span><input type="range" id="designContainer" min="960" max="1600" value="1240" step="40"></label>
+            <label class="admin-range"><span>المسافة بين الأقسام <b><span id="designSectionPadVal">56</span>px</b></span><input type="range" id="designSectionPad" min="20" max="120" value="56" step="8"></label>
+            <label class="admin-range"><span>ارتفاع الأزرار <b><span id="designBtnHVal">46</span>px</b></span><input type="range" id="designBtnH" min="36" max="60" value="46" step="2"></label>
+            <label class="admin-range"><span>استدارة الأزرار <b><span id="designBtnRVal">11</span>px</b></span><input type="range" id="designBtnR" min="0" max="30" value="11" step="1"></label>
+            <label class="admin-switch"><span>الحركات والتأثيرات</span><input type="checkbox" id="designAnimEnabled" checked></label>
+            <div class="button-row">
+              <button type="button" class="admin-btn admin-btn-primary" id="designSaveBtn"><i data-icon="save"></i><span>حفظ ونشر</span></button>
+              <button type="button" class="admin-btn" id="designResetBtn"><i data-icon="rotate-ccw"></i><span>رجّع الأصلي</span></button>
+            </div>
+            <p id="designSaveMsg" class="admin-inline-status" role="status" hidden></p>
+          </section>
+          <section class="panel" id="mobileDesignCard">
+            <h3><i data-icon="smartphone"></i> الموبايل بس</h3>
+            <label class="admin-range"><span>حجم الخط <b><span id="mdFontScaleLabel">100</span>%</b></span><input type="range" id="mdFontScale" min="85" max="120" value="100" step="5"></label>
+            <label class="admin-switch"><span>صور الخدمات</span><input type="checkbox" id="mdShowArtwork" checked></label>
+            <label class="admin-field"><span>طريقة عرض الصورة</span><select id="mdImageFit"><option value="cover">تملأ الكارت</option><option value="contain">تظهر كاملة</option></select></label>
+            <label class="admin-switch"><span>السعر على الكارت</span><input type="checkbox" id="mdShowPrice" checked></label>
+            <label class="admin-switch"><span>صور العروض جوه الخدمة</span><input type="checkbox" id="mdShowPlanArt" checked></label>
+            <label class="admin-switch"><span>خانة البحث</span><input type="checkbox" id="mdShowSearch" checked></label>
+            <label class="admin-switch"><span>اختيار القسم</span><input type="checkbox" id="mdShowCategoryFilter" checked></label>
+            <label class="admin-switch"><span>الحركات والتأثيرات</span><input type="checkbox" id="mdAnimationsEnabled" checked></label>
+            <div class="button-row">
+              <button type="button" class="admin-btn admin-btn-primary" id="mobileDesignSaveBtn"><i data-icon="save"></i><span>حفظ ونشر</span></button>
+              <button type="button" class="admin-btn" id="mobileDesignResetBtn"><i data-icon="rotate-ccw"></i><span>رجّع الأصلي</span></button>
+              <button type="button" class="admin-btn" id="mobilePreviewToggleBtn"><i data-icon="external-link"></i><span>معاينة بمقاس الموبايل</span></button>
+            </div>
+            <p id="mobileDesignSaveMsg" class="admin-inline-status" role="status" hidden></p>
+          </section>
         </div>
+      </div>
 
-        <div class="design-panel-grid">
-
-          <!-- ══ Section: Mobile / Phone Display Customization ══ -->
-          <div class="design-section design-section-mobile" id="designMobileSection" style="grid-column: span 2; border: 2px solid rgba(255, 61, 65, 0.4); background: linear-gradient(135deg, rgba(255, 61, 65,0.05) 0%, rgba(30, 27, 27,0.95) 100%);">
-            <div class="design-section-header">
-              <i data-icon="smartphone" style="color:var(--accent,#ff3d41);width:20px;height:20px;"></i>
-              <h4 style="font-size:14px;color:var(--accent,#ff3d41);">📱 تخصيص عرض الهاتف / الموبايل بالكامل</h4>
-              <span class="design-badge-new">قسم الهاتف</span>
-            </div>
-
-            <p class="field-hint" style="margin-bottom:16px;">
-              تحكم كامل ومفصل في مظهر الموقع وكروت الخدمات على شاشات الهواتف المحمولة: طريقة الترتيب، عدد الكروت في الصف، الأحجام من 1 إلى 10، والمسافات.
-            </p>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-              <!-- عمود 1: طريقة العرض وعدد الأعمدة والمسافات -->
-              <div>
-                <!-- 1. طريقة الترتيب: تحت بعض أو جنب بعض -->
-                <div class="design-field-group">
-                  <label class="design-label">طريقة ترتيب الكروت على الفون</label>
-                  <div class="design-mobile-layout-selector" id="designMobileLayoutGroup">
-                    <label class="design-layout-opt active" data-layout="grid">
-                      <input type="radio" name="designMobileLayoutR" value="grid" checked hidden>
-                      <div class="dlo-icon">
-                        <span class="dlo-box"></span><span class="dlo-box"></span><span class="dlo-box"></span>
-                      </div>
-                      <strong>جنب بعض (شبكة)</strong>
-                      <small>كروت متجاورة في الصف</small>
-                    </label>
-                    <label class="design-layout-opt" data-layout="vertical">
-                      <input type="radio" name="designMobileLayoutR" value="vertical" hidden>
-                      <div class="dlo-icon vertical">
-                        <span class="dlo-bar"></span><span class="dlo-bar"></span>
-                      </div>
-                      <strong>تحت بعض (عمودي)</strong>
-                      <small>كارت واحد بعرض الشاشة</small>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- 2. عدد الكروت في الصف الواحد (من 1 إلى 10) -->
-                <div class="design-field-group" id="designMobileColsContainer">
-                  <label class="design-label">
-                    عدد الكروت في الصف الواحد (جنب بعض) — <span id="designMobileColsVal" style="color:var(--accent,#ff3d41);font-weight:700;">3 كروت في الصف</span>
-                  </label>
-                  <div class="design-mobile-cols-bar" id="designMobileColsBar">
-                    <button type="button" class="design-mcol-btn" data-mcols="1">1</button>
-                    <button type="button" class="design-mcol-btn" data-mcols="2">2</button>
-                    <button type="button" class="design-mcol-btn active" data-mcols="3">3</button>
-                  </div>
-                  <p class="field-hint">التصميم الجديد يعرض 3 خدمات في الصف. الشاشات الأصغر من 360 بكسل تعرض خدمتين للحفاظ على الوضوح.</p>
-                </div>
-
-                <!-- 3. المسافة بين الكروت على الفون -->
-                <div class="design-field-group">
-                  <label class="design-label">المسافة بين الكروت على الفون — <span id="designMobileGapVal">12</span>px</label>
-                  <input type="range" id="designMobileGap" min="10" max="20" value="12" step="1" class="design-range">
-                </div>
-              </div>
-
-              <!-- عمود 2: الحجم والمقاييس والخيارات -->
-              <div>
-                <!-- 4. حجم الكروت على الفون من 1 إلى 10 -->
-                <div class="design-field-group">
-                  <label class="design-label">
-                    حجم الكروت على الفون (أحجام من 1 إلى 10) — <span id="designMobileScaleVal" style="color:var(--accent,#ff3d41);font-weight:700;">5 من 10 (افتراضي متناسق)</span>
-                  </label>
-                  <input type="range" id="designMobileCardScale" min="1" max="10" value="5" step="1" class="design-range">
-                  <div class="design-range-labels">
-                    <span>1 (أصغر حجم)</span>
-                    <span>5 (متناسق)</span>
-                    <span>10 (أكبر حجم)</span>
-                  </div>
-                </div>
-
-                <!-- 5. مفاتيح التبديل للخيارات الإضافية -->
-                <div class="design-toggle-field" style="margin-bottom:10px;">
-                  <div>
-                    <strong>إظهار وصف الخدمة على الفون</strong>
-                    <p class="field-hint">اختر إظهار وصف توضيحي إضافي تحت اسم الخدمة</p>
-                  </div>
-                  <label class="design-toggle">
-                    <input type="checkbox" id="designMobileShowDesc" checked>
-                    <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                  </label>
-                </div>
-
-                <div class="design-toggle-field" style="margin-bottom:10px;">
-                  <div>
-                    <strong>إظهار شارة القسم وعدد العروض</strong>
-                    <p class="field-hint">تظهر أعلى عنوان الخدمة في الكارت</p>
-                  </div>
-                  <label class="design-toggle">
-                    <input type="checkbox" id="designMobileShowCategory" checked>
-                    <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                  </label>
-                </div>
-
-                <!-- 6. مقياس الخط العام على الفون -->
-                <div class="design-field-group">
-                  <label class="design-label">مقياس خطوط الموقع على الفون — <span id="designMobileFontScaleVal">100</span>%</label>
-                  <input type="range" id="designMobileFontScale" min="100" max="120" value="100" step="5" class="design-range">
-                </div>
-              </div>
-            </div>
-
-            <!-- شريط المعاينة للفون -->
-            <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line,#ffffff20);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-              <div>
-                <strong style="font-size:12.5px;color:var(--ink,#f7f6f2);">📱 محاكاة مظهر شاشة الهاتف (Live Mobile Preview)</strong>
-                <p class="field-hint" style="margin:2px 0 0;">يمكنك تفعيل هذا الخيار لرؤية النتيجة فوراً على شاشة الكمبيوتر وكأنك تتصفح من هاتف محمول.</p>
-              </div>
-              <button type="button" class="button button-outline small" id="toggleMobilePreviewBtn">
-                <i data-icon="smartphone"></i> <span>معاينة عرض الفون</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- ══ Section 1: Grid & Card Layout ══ -->
-          <div class="design-section">
-            <div class="design-section-header">
-              <i data-icon="layout-grid"></i>
-              <h4>شبكة الكروت على الكمبيوتر</h4>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">عدد الأعمدة في كل صف</label>
-              <div class="design-cols-selector" id="designGridCols">
-                <button type="button" class="design-col-btn" data-cols="1">1</button>
-                <button type="button" class="design-col-btn" data-cols="2">2</button>
-                <button type="button" class="design-col-btn active" data-cols="3">3</button>
-                <button type="button" class="design-col-btn" data-cols="4">4</button>
-                <button type="button" class="design-col-btn" data-cols="5">5</button>
-              </div>
-              <p class="field-hint">يظهر الأثر فوراً على الكروت في الصفحة الرئيسية.</p>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">المسافة بين الكروت — <span id="designGapVal">18</span>px</label>
-              <input type="range" id="designGridGap" min="4" max="40" value="18" step="2" class="design-range">
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">شكل الكروت</label>
-              <div class="design-card-style-grid" id="designCardStyle">
-                <label class="design-card-style-opt active" data-style="default">
-                  <input type="radio" name="designCardStyleR" value="default" checked hidden>
-                  <div class="dcs-preview dcs-default">
-                    <div class="dcs-visual"></div>
-                    <div class="dcs-body"><div class="dcs-line"></div><div class="dcs-line short"></div></div>
-                  </div>
-                  <span>افتراضي</span>
-                </label>
-                <label class="design-card-style-opt" data-style="compact">
-                  <input type="radio" name="designCardStyleR" value="compact" hidden>
-                  <div class="dcs-preview dcs-compact">
-                    <div class="dcs-visual small"></div>
-                    <div class="dcs-body"><div class="dcs-line short"></div></div>
-                  </div>
-                  <span>مضغوط</span>
-                </label>
-                <label class="design-card-style-opt" data-style="list">
-                  <input type="radio" name="designCardStyleR" value="list" hidden>
-                  <div class="dcs-preview dcs-list">
-                    <div class="dcs-visual side"></div>
-                    <div class="dcs-body"><div class="dcs-line"></div><div class="dcs-line short"></div></div>
-                  </div>
-                  <span>قائمة</span>
-                </label>
-                <label class="design-card-style-opt" data-style="wide">
-                  <input type="radio" name="designCardStyleR" value="wide" hidden>
-                  <div class="dcs-preview dcs-wide">
-                    <div class="dcs-visual tall"></div>
-                    <div class="dcs-body"><div class="dcs-line"></div><div class="dcs-line short"></div></div>
-                  </div>
-                  <span>عريض</span>
-                </label>
-                <label class="design-card-style-opt" data-style="magazine">
-                  <input type="radio" name="designCardStyleR" value="magazine" hidden>
-                  <div class="dcs-preview dcs-magazine">
-                    <div class="dcs-visual featured"></div>
-                    <div class="dcs-visual small-pair"></div>
-                  </div>
-                  <span>مجلة</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">ارتفاع الصورة في الكرت — <span id="designVisualHVal">134</span>px</label>
-              <input type="range" id="designCardVisualH" min="60" max="260" value="134" step="4" class="design-range">
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">حواف زوايا الكروت — <span id="designRadiusVal">16</span>px</label>
-              <input type="range" id="designCardRadius" min="0" max="32" value="16" step="2" class="design-range">
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">تأثير الكرت عند التحويم (Hover)</label>
-              <div class="design-radio-row" id="designHoverEffect">
-                <label><input type="radio" name="designHoverR" value="lift" checked> <span>↑ ارتفاع</span></label>
-                <label><input type="radio" name="designHoverR" value="glow"> <span>✨ توهج</span></label>
-                <label><input type="radio" name="designHoverR" value="border"> <span>🟡 إطار</span></label>
-                <label><input type="radio" name="designHoverR" value="none"> <span>✗ بدون</span></label>
-              </div>
-            </div>
-          </div>
-
-          <!-- ══ Section 2: Colors ══ -->
-          <div class="design-section">
-            <div class="design-section-header">
-              <i data-icon="palette"></i>
-              <h4>الألوان والمظهر العام</h4>
-            </div>
-
-            <div class="design-colors-grid">
-              <div class="design-color-field">
-                <label>اللون الرئيسي (Accent)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcAccent" value="#ff3d41" class="design-color-input">
-                  <input type="text" id="dcAccentText" value="#ff3d41" class="design-color-text" maxlength="9" placeholder="#ff3d41">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>لون الأحمر / الخطر</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcRed" value="#e52d3f" class="design-color-input">
-                  <input type="text" id="dcRedText" value="#e52d3f" class="design-color-text" maxlength="9" placeholder="#e52d3f">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>خلفية الصفحة (BG)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcBg" value="#131111" class="design-color-input">
-                  <input type="text" id="dcBgText" value="#131111" class="design-color-text" maxlength="9" placeholder="#131111">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>خلفية الكروت (Paper)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcPaper" value="#1e1b1b" class="design-color-input">
-                  <input type="text" id="dcPaperText" value="#1e1b1b" class="design-color-text" maxlength="9" placeholder="#1e1b1b">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>لون الكتابة الرئيسي</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcInk" value="#f7f6f2" class="design-color-input">
-                  <input type="text" id="dcInkText" value="#f7f6f2" class="design-color-text" maxlength="9" placeholder="#f7f6f2">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>لون النص الثانوي (Muted)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcMuted" value="#b2b3bc" class="design-color-input">
-                  <input type="text" id="dcMutedText" value="#b2b3bc" class="design-color-text" maxlength="9" placeholder="#b2b3bc">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>خلفية الهيدر</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcHeader" value="#131111" class="design-color-input">
-                  <input type="text" id="dcHeaderText" value="#131111" class="design-color-text" maxlength="9" placeholder="#131111">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>خلفية الفوتر</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcFooter" value="#0f0d0d" class="design-color-input">
-                  <input type="text" id="dcFooterText" value="#0f0d0d" class="design-color-text" maxlength="9" placeholder="#0f0d0d">
-                </div>
-              </div>
-            </div>
-
-            <div class="design-section-header" style="margin-top:20px">
-              <i data-icon="swatch-book"></i>
-              <h4>ألوان ظل الكروت (Tone Colors)</h4>
-            </div>
-            <div class="design-colors-grid">
-              <div class="design-color-field">
-                <label>أحمر (Red)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcToneRed" value="#49232b" class="design-color-input">
-                  <input type="text" id="dcToneRedText" value="#49232b" class="design-color-text" maxlength="9">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>ذهبي (Gold)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcToneGold" value="#423c24" class="design-color-input">
-                  <input type="text" id="dcToneGoldText" value="#423c24" class="design-color-text" maxlength="9">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>أخضر (Green)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcToneGreen" value="#203d34" class="design-color-input">
-                  <input type="text" id="dcToneGreenText" value="#203d34" class="design-color-text" maxlength="9">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>أزرق (Blue)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcToneBlue" value="#383131" class="design-color-input">
-                  <input type="text" id="dcToneBlueText" value="#383131" class="design-color-text" maxlength="9">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>برتقالي (Orange)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcToneOrange" value="#493022" class="design-color-input">
-                  <input type="text" id="dcToneOrangeText" value="#493022" class="design-color-text" maxlength="9">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>داكن (Dark)</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcToneDark" value="#322c2c" class="design-color-input">
-                  <input type="text" id="dcToneDarkText" value="#322c2c" class="design-color-text" maxlength="9">
-                </div>
-              </div>
-            </div>
-
-            <div class="design-section-header" style="margin-top:20px">
-              <i data-icon="mouse-pointer-2"></i>
-              <h4>لون تاب الفئات النشط</h4>
-            </div>
-            <div class="design-colors-grid">
-              <div class="design-color-field">
-                <label>خلفية التاب النشط</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcTabBg" value="#ff3d41" class="design-color-input">
-                  <input type="text" id="dcTabBgText" value="#ff3d41" class="design-color-text" maxlength="9">
-                </div>
-              </div>
-              <div class="design-color-field">
-                <label>نص التاب النشط</label>
-                <div class="design-color-row">
-                  <input type="color" id="dcTabText" value="#ffffff" class="design-color-input">
-                  <input type="text" id="dcTabTextText" value="#ffffff" class="design-color-text" maxlength="9">
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ══ Section 3: Typography ══ -->
-          <div class="design-section">
-            <div class="design-section-header">
-              <i data-icon="type"></i>
-              <h4>الخطوط والكتابة</h4>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">نوع الخط</label>
-              <div class="design-font-grid" id="designFontFamily">
-                <label class="design-font-opt active" data-font="cairo">
-                  <input type="radio" name="designFontR" value="cairo" checked hidden>
-                  <span style="font-family:'Cairo',sans-serif;font-weight:700">Cairo</span>
-                  <small>عربي — افتراضي</small>
-                </label>
-                <label class="design-font-opt" data-font="tajawal">
-                  <input type="radio" name="designFontR" value="tajawal" hidden>
-                  <span style="font-family:'Tajawal',sans-serif;font-weight:700">تجوال</span>
-                  <small>عربي — حديث</small>
-                </label>
-                <label class="design-font-opt" data-font="noto">
-                  <input type="radio" name="designFontR" value="noto" hidden>
-                  <span style="font-family:'Noto Sans Arabic',sans-serif;font-weight:700">Noto</span>
-                  <small>عربي — قياسي</small>
-                </label>
-                <label class="design-font-opt" data-font="inter">
-                  <input type="radio" name="designFontR" value="inter" hidden>
-                  <span style="font-family:'Inter',sans-serif;font-weight:700">Inter</span>
-                  <small>إنجليزي — أنيق</small>
-                </label>
-                <label class="design-font-opt" data-font="roboto">
-                  <input type="radio" name="designFontR" value="roboto" hidden>
-                  <span style="font-family:'Roboto',sans-serif;font-weight:700">Roboto</span>
-                  <small>إنجليزي — واضح</small>
-                </label>
-              </div>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">مقياس الخط — <span id="designFontScaleVal">100</span>%</label>
-              <input type="range" id="designFontScale" min="80" max="125" value="100" step="5" class="design-range">
-              <div class="design-range-labels"><span>80%</span><span>100%</span><span>125%</span></div>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">وزن خط العناوين</label>
-              <div class="design-radio-row" id="designHeadingWeight">
-                <label><input type="radio" name="designHWR" value="700"> <span>Bold 700</span></label>
-                <label><input type="radio" name="designHWR" value="800"> <span>ExtraBold 800</span></label>
-                <label><input type="radio" name="designHWR" value="900" checked> <span>Black 900</span></label>
-              </div>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">تباعد الأسطر — <span id="designLineHVal">1.7</span></label>
-              <input type="range" id="designLineH" min="1.2" max="2.2" value="1.7" step="0.1" class="design-range">
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">تباعد حروف العناوين — <span id="designLetterSVal">-0.3</span>px</label>
-              <input type="range" id="designLetterS" min="-3" max="3" value="-0.3" step="0.1" class="design-range">
-            </div>
-          </div>
-
-          <!-- ══ Section 4: Animations ══ -->
-          <div class="design-section">
-            <div class="design-section-header">
-              <i data-icon="zap"></i>
-              <h4>الحركات والتأثيرات</h4>
-            </div>
-
-            <div class="design-toggle-field">
-              <div>
-                <strong>تفعيل الحركات والتأثيرات</strong>
-                <p class="field-hint">إيقاف الحركات يسرّع أداء الموقع</p>
-              </div>
-              <label class="design-toggle">
-                <input type="checkbox" id="designAnimEnabled" checked>
-                <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-              </label>
-            </div>
-
-            <div class="design-toggle-field">
-              <div>
-                <strong>حركة الكرت المميز (Hero Drift)</strong>
-                <p class="field-hint">تأثير الميل على بطاقة العرض الرئيسية</p>
-              </div>
-              <label class="design-toggle">
-                <input type="checkbox" id="designDriftEnabled" checked>
-                <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-              </label>
-            </div>
-
-            <div class="design-toggle-field">
-              <div>
-                <strong>تأثير اللمعان (Shimmer)</strong>
-                <p class="field-hint">البريق اللامع على البطاقة المميزة</p>
-              </div>
-              <label class="design-toggle">
-                <input type="checkbox" id="designShimmerEnabled" checked>
-                <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-              </label>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">سرعة الـ Hover — <span id="designTransitionVal">250</span>ms</label>
-              <input type="range" id="designTransition" min="0" max="600" value="250" step="50" class="design-range">
-              <div class="design-range-labels"><span>فوري</span><span>بطيء</span></div>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">منحنى الحركة (Easing)</label>
-              <select id="designEasing" class="design-select">
-                <option value="cubic-bezier(.2,.7,.2,1)">Smooth (افتراضي)</option>
-                <option value="ease-in-out">Ease In-Out</option>
-                <option value="ease-out">Ease Out</option>
-                <option value="linear">Linear</option>
-                <option value="cubic-bezier(0.34,1.56,0.64,1)">Spring (نابض)</option>
-                <option value="cubic-bezier(0.87,0,0.13,1)">Dramatic</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- ══ Section 5: Spacing & Sizing ══ -->
-          <div class="design-section">
-            <div class="design-section-header">
-              <i data-icon="ruler"></i>
-              <h4>المسافات والأبعاد</h4>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">عرض المحتوى (Container) — <span id="designContainerVal">1240</span>px</label>
-              <input type="range" id="designContainer" min="960" max="1600" value="1240" step="40" class="design-range">
-              <div class="design-range-labels"><span>960px (ضيق)</span><span>1240px</span><span>1600px (واسع)</span></div>
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">مسافة رأس/أسفل الأقسام — <span id="designSectionPadVal">56</span>px</label>
-              <input type="range" id="designSectionPad" min="20" max="120" value="56" step="8" class="design-range">
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">حواف الزوايا الأساسية — <span id="designRadiusBaseVal">16</span>px</label>
-              <input type="range" id="designRadiusBase" min="0" max="32" value="16" step="2" class="design-range">
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">ارتفاع الأزرار — <span id="designBtnHVal">46</span>px</label>
-              <input type="range" id="designBtnH" min="36" max="60" value="46" step="2" class="design-range">
-            </div>
-
-            <div class="design-field-group">
-              <label class="design-label">حواف زوايا الأزرار — <span id="designBtnRVal">11</span>px</label>
-              <input type="range" id="designBtnR" min="0" max="30" value="11" step="1" class="design-range">
-            </div>
-          </div>
-
-          <!-- ══ Section 6: Quick Presets ══ -->
-          <div class="design-section design-section-presets">
-            <div class="design-section-header">
-              <i data-icon="sparkles"></i>
-              <h4>إعدادات جاهزة (Presets)</h4>
-            </div>
-            <p class="field-hint">اختر إعداداً جاهزاً لتغيير شكل الموقع بنقرة واحدة.</p>
-            <div class="design-presets-grid" id="designPresets">
-              <button type="button" class="design-preset-btn" data-preset="default">
-                <span class="preset-icon">🎮</span>
-                <strong>MOX الافتراضي</strong>
-                <small>الشكل الأصلي</small>
-              </button>
-              <button type="button" class="design-preset-btn" data-preset="dark-pro">
-                <span class="preset-icon">⚫</span>
-                <strong>Dark Pro</strong>
-                <small>داكن احترافي</small>
-              </button>
-              <button type="button" class="design-preset-btn" data-preset="vibrant">
-                <span class="preset-icon">🟡</span>
-                <strong>Vibrant</strong>
-                <small>ألوان زاهية</small>
-              </button>
-              <button type="button" class="design-preset-btn" data-preset="minimal">
-                <span class="preset-icon">⬜</span>
-                <strong>Minimal</strong>
-                <small>بسيط ونظيف</small>
-              </button>
-              <button type="button" class="design-preset-btn" data-preset="compact-list">
-                <span class="preset-icon">📋</span>
-                <strong>قائمة مضغوطة</strong>
-                <small>عرض القائمة</small>
-              </button>
-              <button type="button" class="design-preset-btn" data-preset="magazine">
-                <span class="preset-icon">📰</span>
-                <strong>Magazine</strong>
-                <small>عرض المجلة</small>
-              </button>
-            </div>
-          </div>
-
-        </div><!-- .design-panel-grid -->
-
-        <div id="designSaveMsg" class="admin-message" hidden></div>
-      </div><!-- #adminDesign -->
-
-      <!-- ══════════════════════════════════════════════════════════
-           Tab: Mobile Design — شكل الموقع على الموبايل
-           ══════════════════════════════════════════════════════════ -->
-      <div id="adminMobileDesign" role="tabpanel" aria-labelledby="mobileDesignTab" hidden>
-
-        <!-- Header -->
-        <div class="admin-toolbar">
-          <div>
-            <h3>📱 شكل الموقع على الموبايل</h3>
-            <p class="field-hint">كل التعديلات هنا بتأثر على شاشات الهواتف فقط 📲 — التابلت والكمبيوتر مش بيتأثروا. اعدل وشوف النتيجة فوراً، وبعدين اضغط حفظ.</p>
-          </div>
-          <div class="button-row">
-            <button type="button" class="button button-outline small" id="mobilePreviewToggleBtn">
-              <i data-icon="smartphone"></i> <span>معاينة الفون</span>
-            </button>
-            <button type="button" class="button button-outline small" id="mobileDesignResetBtn">
-              <i data-icon="rotate-ccw"></i> <span>استعادة الافتراضي</span>
-            </button>
-            <button type="button" class="button button-red" id="mobileDesignSaveBtn">
-              <i data-icon="save"></i> <span>💾 حفظ تصميم الموبايل</span>
-            </button>
-          </div>
-        </div>
-        <div id="mobileDesignSaveMsg" class="admin-message" hidden></div>
-
-        <div style="display:grid;gap:20px;padding:20px 0;">
-
-          <!-- ─────────────────────────────────────────────────────
-               قسم 1: طريقة عرض الخدمات
-               ───────────────────────────────────────────────────── -->
-          <div class="panel" style="border:2px solid rgba(255, 61, 65,0.3);background:linear-gradient(135deg,rgba(255, 61, 65,0.04) 0%,var(--paper,#1e1b1b) 100%);">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-              <i data-icon="layout-grid" style="color:#ff3d41;width:22px;height:22px;flex-shrink:0;"></i>
-              <div>
-                <h3 style="margin:0;font-size:15px;">1️⃣ طريقة عرض الخدمات</h3>
-                <p class="field-hint" style="margin:2px 0 0;">اختار تعرض الخدمات جنب بعض (شبكة) أو كل خدمة لوحدها في صف</p>
-              </div>
-            </div>
-
-            <!-- Layout: grid or vertical -->
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;" id="mdLayoutGroup">
-              <label class="md-layout-card md-layout-active" data-md-layout="grid" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 12px;border-radius:12px;border:2px solid var(--accent,#ff3d41);background:rgba(255, 61, 65,0.08);cursor:pointer;transition:all .2s;">
-                <input type="radio" name="mdLayoutR" value="grid" checked hidden>
-                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;width:50px;">
-                  <div style="height:22px;border-radius:3px;background:var(--accent,#ff3d41);opacity:.7;"></div>
-                  <div style="height:22px;border-radius:3px;background:var(--accent,#ff3d41);opacity:.7;"></div>
-                  <div style="height:22px;border-radius:3px;background:var(--accent,#ff3d41);opacity:.7;"></div>
-                </div>
-                <strong style="font-size:13px;">جنب بعض (شبكة)</strong>
-                <small style="color:var(--muted,#b2b3bc);font-size:11px;text-align:center;">كروت متجاورة في كل صف</small>
-              </label>
-              <label class="md-layout-card" data-md-layout="vertical" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 12px;border-radius:12px;border:2px solid var(--line,#ffffff20);background:transparent;cursor:pointer;transition:all .2s;">
-                <input type="radio" name="mdLayoutR" value="vertical" hidden>
-                <div style="display:grid;grid-template-columns:1fr;gap:3px;width:50px;">
-                  <div style="height:14px;border-radius:3px;background:var(--muted,#b2b3bc);opacity:.6;"></div>
-                  <div style="height:14px;border-radius:3px;background:var(--muted,#b2b3bc);opacity:.6;"></div>
-                </div>
-                <strong style="font-size:13px;">تحت بعض (عمودي)</strong>
-                <small style="color:var(--muted,#b2b3bc);font-size:11px;text-align:center;">كارت واحد بعرض الشاشة</small>
-              </label>
-            </div>
-
-            <!-- Number of columns (when grid) -->
-            <div id="mdColsSection" style="margin-top:16px;">
-              <p style="font-size:13px;font-weight:700;margin:0 0 8px;">كم خدمة في كل صف؟</p>
-              <div style="display:flex;gap:10px;" id="mdColsBar">
-                <button type="button" class="md-cols-btn" data-md-cols="1" style="flex:1;padding:10px;border-radius:8px;border:2px solid var(--line,#ffffff20);background:transparent;color:var(--ink,#f7f6f2);font-size:18px;font-weight:900;cursor:pointer;transition:all .2s;">1</button>
-                <button type="button" class="md-cols-btn" data-md-cols="2" style="flex:1;padding:10px;border-radius:8px;border:2px solid var(--line,#ffffff20);background:transparent;color:var(--ink,#f7f6f2);font-size:18px;font-weight:900;cursor:pointer;transition:all .2s;">2</button>
-                <button type="button" class="md-cols-btn md-cols-active" data-md-cols="3" style="flex:1;padding:10px;border-radius:8px;border:2px solid var(--accent,#ff3d41);background:rgba(255, 61, 65,0.12);color:var(--accent,#ff3d41);font-size:18px;font-weight:900;cursor:pointer;transition:all .2s;">3</button>
-              </div>
-              <p class="field-hint" style="margin-top:6px;">👆 الاختيار 3 هو الأنسب لمعظم الهواتف. الهواتف الصغيرة بتعرض 2 تلقائياً.</p>
-            </div>
-          </div>
-
-          <!-- ─────────────────────────────────────────────────────
-               قسم 2: الحجم والمسافات
-               ───────────────────────────────────────────────────── -->
-          <div class="panel">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-              <i data-icon="move" style="color:#60a5fa;width:22px;height:22px;flex-shrink:0;"></i>
-              <div>
-                <h3 style="margin:0;font-size:15px;">2️⃣ الحجم والمسافات</h3>
-                <p class="field-hint" style="margin:2px 0 0;">تحكم في حجم الكروت والمسافات بينها على الموبايل</p>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;">
-              <!-- Card size scale -->
-              <div>
-                <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">
-                  حجم الكروت: <span id="mdScaleLabel" style="color:#ff3d41;">متناسق (5)</span>
-                </label>
-                <input type="range" id="mdCardScale" min="1" max="10" value="5" step="1" style="width:100%;accent-color:#ff3d41;">
-                <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;">
-                  <span>أصغر</span><span>متناسق</span><span>أكبر</span>
-                </div>
-              </div>
-
-              <!-- Gap between cards -->
-              <div>
-                <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">
-                  المسافة بين الكروت: <span id="mdGapLabel" style="color:#ff3d41;">12px</span>
-                </label>
-                <input type="range" id="mdGap" min="4" max="24" value="12" step="2" style="width:100%;accent-color:#ff3d41;">
-                <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;">
-                  <span>ضيقة</span><span>معقولة</span><span>واسعة</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ─────────────────────────────────────────────────────
-               قسم 3: ما يظهر على الكارت
-               ───────────────────────────────────────────────────── -->
-          <div class="panel">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-              <i data-icon="eye" style="color:#34d399;width:22px;height:22px;flex-shrink:0;"></i>
-              <div>
-                <h3 style="margin:0;font-size:15px;">3️⃣ ما يظهر على كارت الخدمة</h3>
-                <p class="field-hint" style="margin:2px 0 0;">اختار العناصر اللي تظهر على كارت كل خدمة في الموبايل</p>
-              </div>
-            </div>
-
-            <div style="display:grid;gap:12px;margin-top:14px;">
-              <!-- Show description -->
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">📝 وصف الخدمة</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">السطر التوضيحي تحت اسم الخدمة</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdShowDesc" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-
-              <!-- Show category badge -->
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">🏷️ شارة القسم وعدد العروض</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">تظهر فوق اسم الخدمة في الكارت</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdShowCategory" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-
-              <!-- Show artwork / brand logos -->
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">🎨 صورة/شعار الخدمة في الكارت</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">شعار Netflix, Spotify, PUBG ... إلخ</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdShowArtwork" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-
-              <!-- Mobile image fit mode -->
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">🖼️ طريقة ملء صورة الخدمة على الموبايل</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">ملء الكارت كاملًا (Cover مثل ببجي ⭐) أو احتواء الصورة كاملة (Contain)</p>
-                </div>
-                <select id="mdImageFit" style="background:var(--paper,#1e1b1b);color:var(--ink,#fff);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;">
-                  <option value="cover">ملء الكارت كاملًا (Cover - نمط ببجي ⭐)</option>
-                  <option value="contain">احتواء الصورة بالكامل دون قص (Contain)</option>
-                </select>
-              </div>
-
-              <!-- Show price on card -->
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">💰 عرض السعر على الكارت</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">يبين أرخص سعر متاح في الكارت</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdShowPrice" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-
-              <!-- Show order button on card -->
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">🛒 زر "اطلب الآن" على الكارت</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">زر الطلب في أسفل كل كارت خدمة</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdShowOrderBtn" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- ─────────────────────────────────────────────────────
-               قسم 4: الألوان على الموبايل
-               ───────────────────────────────────────────────────── -->
-          <div class="panel">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-              <i data-icon="palette" style="color:#f472b6;width:22px;height:22px;flex-shrink:0;"></i>
-              <div>
-                <h3 style="margin:0;font-size:15px;">4️⃣ الألوان على الموبايل</h3>
-                <p class="field-hint" style="margin:2px 0 0;">غير ألوان الموبايل بشكل مستقل عن شاشة الكمبيوتر</p>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
-              <!-- Accent color -->
-              <div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">🌟 اللون الرئيسي (Accent)</label>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <input type="color" id="mdAccentColor" value="#ff3d41" style="width:36px;height:36px;border:none;border-radius:8px;cursor:pointer;padding:2px;">
-                  <input type="text" id="mdAccentColorText" value="#ff3d41" maxlength="7" style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--ink);font-size:12px;font-family:monospace;">
-                </div>
-              </div>
-
-              <!-- Background color -->
-              <div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">🌑 خلفية الصفحة</label>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <input type="color" id="mdBgColor" value="#131111" style="width:36px;height:36px;border:none;border-radius:8px;cursor:pointer;padding:2px;">
-                  <input type="text" id="mdBgColorText" value="#131111" maxlength="7" style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--ink);font-size:12px;font-family:monospace;">
-                </div>
-              </div>
-
-              <!-- Card background -->
-              <div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">📦 خلفية الكارت</label>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <input type="color" id="mdCardBgColor" value="#1e1b1b" style="width:36px;height:36px;border:none;border-radius:8px;cursor:pointer;padding:2px;">
-                  <input type="text" id="mdCardBgColorText" value="#1e1b1b" maxlength="7" style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--ink);font-size:12px;font-family:monospace;">
-                </div>
-              </div>
-
-              <!-- Text color -->
-              <div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">✍️ لون النصوص</label>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <input type="color" id="mdInkColor" value="#f7f6f2" style="width:36px;height:36px;border:none;border-radius:8px;cursor:pointer;padding:2px;">
-                  <input type="text" id="mdInkColorText" value="#f7f6f2" maxlength="7" style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--ink);font-size:12px;font-family:monospace;">
-                </div>
-              </div>
-
-              <!-- Nav bar color -->
-              <div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">📍 شريط التنقل السفلي</label>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <input type="color" id="mdNavBgColor" value="#0f0d0d" style="width:36px;height:36px;border:none;border-radius:8px;cursor:pointer;padding:2px;">
-                  <input type="text" id="mdNavBgColorText" value="#0f0d0d" maxlength="7" style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--ink);font-size:12px;font-family:monospace;">
-                </div>
-              </div>
-
-              <!-- Header color -->
-              <div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;">🔝 شريط الهيدر العلوي</label>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <input type="color" id="mdHeaderBgColor" value="#131111" style="width:36px;height:36px;border:none;border-radius:8px;cursor:pointer;padding:2px;">
-                  <input type="text" id="mdHeaderBgColorText" value="#131111" maxlength="7" style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--ink);font-size:12px;font-family:monospace;">
-                </div>
-              </div>
-            </div>
-
-            <!-- Color presets for mobile -->
-            <div style="margin-top:14px;">
-              <p style="font-size:12px;color:var(--muted);margin:0 0 8px;">🎨 باليتات جاهزة:</p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="md-color-preset" data-md-preset="dark" style="padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(135deg,#131111,#1e1b1b);color:#ff3d41;font-size:11px;cursor:pointer;">🌑 داكن (افتراضي)</button>
-                <button type="button" class="md-color-preset" data-md-preset="midnight" style="padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(135deg,#0a0909,#161313);color:#fde8e9;font-size:11px;cursor:pointer;">🌌 منتصف الليل</button>
-                <button type="button" class="md-color-preset" data-md-preset="light" style="padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(135deg,#f4f4f6,#ffffff);color:#2563eb;font-size:11px;cursor:pointer;">☀️ فاتح</button>
-                <button type="button" class="md-color-preset" data-md-preset="vibrant" style="padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(135deg,#1f0505,#2e0909);color:#f94043;font-size:11px;cursor:pointer;">✨ متألق</button>
-                <button type="button" class="md-color-preset" data-md-preset="forest" style="padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(135deg,#0a1a0e,#112016);color:#34d399;font-size:11px;cursor:pointer;">🌿 غابة</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- ─────────────────────────────────────────────────────
-               قسم 5: الخط والنصوص على الموبايل
-               ───────────────────────────────────────────────────── -->
-          <div class="panel">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-              <i data-icon="type" style="color:#f74548;width:22px;height:22px;flex-shrink:0;"></i>
-              <div>
-                <h3 style="margin:0;font-size:15px;">5️⃣ الخط والنصوص على الموبايل</h3>
-                <p class="field-hint" style="margin:2px 0 0;">حجم الخط ونوعه على شاشات الهواتف</p>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;">
-              <!-- Font size scale -->
-              <div>
-                <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">
-                  حجم الخط: <span id="mdFontScaleLabel" style="color:#ff3d41;">طبيعي (100%)</span>
-                </label>
-                <input type="range" id="mdFontScale" min="85" max="120" value="100" step="5" style="width:100%;accent-color:#f74548;">
-                <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;">
-                  <span>أصغر</span><span>طبيعي</span><span>أكبر</span>
-                </div>
-              </div>
-
-              <!-- Card radius -->
-              <div>
-                <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;">
-                  حواف الكروت: <span id="mdCardRadiusLabel" style="color:#ff3d41;">16px</span>
-                </label>
-                <input type="range" id="mdCardRadius" min="0" max="28" value="16" step="2" style="width:100%;accent-color:#f74548;">
-                <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;">
-                  <span>حادة</span><span>معقولة</span><span>دائرية</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Font family -->
-            <div style="margin-top:14px;">
-              <p style="font-size:13px;font-weight:700;margin:0 0 8px;">نوع الخط:</p>
-              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;" id="mdFontGroup">
-                <label class="md-font-card md-font-active" data-md-font="cairo" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border-radius:10px;border:2px solid var(--accent,#ff3d41);background:rgba(255, 61, 65,0.08);cursor:pointer;transition:all .2s;">
-                  <input type="radio" name="mdFontR" value="cairo" checked hidden>
-                  <span style="font-size:18px;font-family:'Cairo',sans-serif;font-weight:900;">ك</span>
-                  <span style="font-size:11px;font-weight:700;">Cairo (افتراضي)</span>
-                </label>
-                <label class="md-font-card" data-md-font="tajawal" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border-radius:10px;border:2px solid var(--line,#ffffff20);background:transparent;cursor:pointer;transition:all .2s;">
-                  <input type="radio" name="mdFontR" value="tajawal" hidden>
-                  <span style="font-size:18px;font-family:'Tajawal',sans-serif;font-weight:900;">ك</span>
-                  <span style="font-size:11px;">Tajawal</span>
-                </label>
-                <label class="md-font-card" data-md-font="inter" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border-radius:10px;border:2px solid var(--line,#ffffff20);background:transparent;cursor:pointer;transition:all .2s;">
-                  <input type="radio" name="mdFontR" value="inter" hidden>
-                  <span style="font-size:18px;font-family:'Inter',sans-serif;font-weight:900;">K</span>
-                  <span style="font-size:11px;">Inter</span>
-                </label>
-                <label class="md-font-card" data-md-font="noto" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border-radius:10px;border:2px solid var(--line,#ffffff20);background:transparent;cursor:pointer;transition:all .2s;">
-                  <input type="radio" name="mdFontR" value="noto" hidden>
-                  <span style="font-size:18px;font-family:'Noto Sans Arabic',sans-serif;font-weight:900;">ك</span>
-                  <span style="font-size:11px;">Noto Arabic</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- ─────────────────────────────────────────────────────
-               قسم 6: الأقسام والتنقل
-               ───────────────────────────────────────────────────── -->
-          <div class="panel">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-              <i data-icon="navigation" style="color:#fb923c;width:22px;height:22px;flex-shrink:0;"></i>
-              <div>
-                <h3 style="margin:0;font-size:15px;">6️⃣ شريط التنقل والأقسام</h3>
-                <p class="field-hint" style="margin:2px 0 0;">إعدادات شريط التنقل السفلي وفلتر الأقسام</p>
-              </div>
-            </div>
-
-            <div style="display:grid;gap:12px;margin-top:14px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">🔍 إظهار شريط البحث في الهيدر</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">حقل البحث السريع أعلى الصفحة</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdShowSearch" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">📂 فلتر الأقسام فوق الخدمات</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">اختيار القسم من قائمة منسدلة</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdShowCategoryFilter" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">✨ تأثيرات الحركة والانتقالات</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">تفعيل أو تعطيل التأثيرات المتحركة</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdAnimationsEnabled" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- ─────────────────────────────────────────────────────
-               قسم 7: إعداد صفحة الطلب على الموبايل
-               ───────────────────────────────────────────────────── -->
-          <div class="panel">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-              <i data-icon="shopping-cart" style="color:#f43f5e;width:22px;height:22px;flex-shrink:0;"></i>
-              <div>
-                <h3 style="margin:0;font-size:15px;">7️⃣ شاشة الطلب على الموبايل</h3>
-                <p class="field-hint" style="margin:2px 0 0;">تحكم في شكل شاشة الطلب عند الضغط على خدمة</p>
-              </div>
-            </div>
-
-            <div style="display:grid;gap:12px;margin-top:14px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">📋 مؤشر خطوات الطلب (1→2→3)</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">الشريط اللي بيوضح العميل في أنهي خطوة</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdShowJourneySteps" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">📝 ملاحظات الخدمة قابلة للطي</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">تبدأ مقفولة على الموبايل لتوفير مساحة</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdCollapseNotes" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--line,#ffffff16);">
-                <div>
-                  <strong style="font-size:13px;">🎨 صورة العرض في الطلب</strong>
-                  <p class="field-hint" style="margin:2px 0 0;font-size:11px;">أيقونة/شعار الخدمة بجانب كل عرض</p>
-                </div>
-                <label class="design-toggle">
-                  <input type="checkbox" id="mdShowPlanArt" checked>
-                  <span class="design-toggle-track"><span class="design-toggle-thumb"></span></span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- ─────────────────────────────────────────────────────
-               زر الحفظ النهائي
-               ───────────────────────────────────────────────────── -->
-          <div class="admin-guidance-surface" style="background:linear-gradient(135deg,rgba(255, 61, 65,0.08),rgba(30, 27, 27,0.9));border:2px solid rgba(255, 61, 65,0.4);border-radius:16px;padding:20px;text-align:center;">
-            <p style="font-size:14px;margin:0 0 12px;color:var(--ink,#f7f6f2);">📱 لما تخلص التعديلات، اضغط الزر ده وهتشوف التغييرات على أي هاتف فوراً</p>
-            <p class="field-hint" style="margin:0 0 16px;">⚠️ التعديلات دي بتأثر على الموبايل بس — مش بتأثر على شكل الموقع على الكمبيوتر</p>
-            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-              <button type="button" class="button button-outline" id="mobilePreviewToggleBtn2">
-                <i data-icon="smartphone"></i> معاينة على الشاشة الكبيرة
-              </button>
-              <button type="button" class="button button-red" id="mobileDesignSaveBtn2" style="font-size:15px;padding:12px 28px;">
-                <i data-icon="save"></i> 💾 حفظ ونشر تصميم الموبايل
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div><!-- #adminMobileDesign -->
 
       <!-- ══════════════════════════════════════════════════════════
            Tab: Website Texts & Copywriting Management (نصوص وكلمات الموقع)
@@ -2266,10 +1138,7 @@
       <div id="adminFeatured" role="tabpanel" aria-labelledby="featuredTab" hidden>
 
         <div class="admin-toolbar">
-          <div>
-            <h3>إدارة البطاقة المميزة في الواجهة (Hero Featured Card)</h3>
-            <p class="field-hint">تحكّم في العرض البارز أعلى الصفحة الرئيسية: العنوان، العرض، الألوان، الأيقونة والسعر مع معاينة فورية.</p>
-          </div>
+          <p class="admin-hint"><span>عدّل وشوف المعاينة، وبعدين احفظ في المسودة وانشر من فوق.</span></p>
           <div class="button-row">
             <button type="button" class="button button-red small" id="saveFeaturedBtn">
               <i data-icon="save"></i>
@@ -2283,12 +1152,11 @@
           <form id="featuredForm" class="panel">
             <div class="form-grid">
               <div class="checkbox-group span-2 featured-visibility-control">
-                <label class="checkbox-label" style="font-size: 0.95rem; font-weight: 800;">
+                <label class="checkbox-label">
                   <input type="checkbox" id="fcEnabledInput" checked>
-                  <span>تفعيل وعرض البطاقة في الصفحة الرئيسية للزوار</span>
+                  <span>إظهار البطاقة في الصفحة الرئيسية</span>
                 </label>
-                <button type="button" class="button button-outline small" id="fcVisibilityToggle" aria-pressed="true">إخفاء البطاقة</button>
-                <p class="field-hint">احفظ في المسودة لمعاينة التغيير بالموقع، ثم انشر التغييرات لتظهر للزوار.</p>
+                <p class="field-hint">البطاقة بتختفي لوحدها لو الخدمة أو العرض بتاعها بقى مش متاح.</p>
               </div>
 
               <label>حجم البطاقة
@@ -2301,17 +1169,12 @@
 
               <!-- Theme Color Selector -->
               <div class="span-2">
-                <label class="field-caption">نمط ولون البطاقة (Color Theme):</label>
+                <label class="field-caption">لون البطاقة</label>
                 <div class="theme-selector-chips" id="fcThemeSelector">
                   <label class="theme-chip selected" data-theme="red">
                     <input type="radio" name="fcTheme" value="red" checked hidden>
                     <span class="theme-dot" style="background:#e11d48;"></span>
                     <span>أحمر MOX</span>
-                  </label>
-                  <label class="theme-chip" data-theme="purple">
-                    <input type="radio" name="fcTheme" value="purple" hidden>
-                    <span class="theme-dot" style="background:#f64649;"></span>
-                    <span>أرجواني غيمينغ</span>
                   </label>
                   <label class="theme-chip" data-theme="blue">
                     <input type="radio" name="fcTheme" value="blue" hidden>
@@ -2352,8 +1215,8 @@
               </label>
 
               <label>
-                نص الشارة العلوية (Badge)
-                <input id="fcBadgeInput" maxlength="40" placeholder="مثال: الأكثر طلبًا أو عرض خاص">
+                الشارة اللي فوق
+                <input id="fcBadgeInput" maxlength="40" placeholder="مثال: الأكثر طلبًا">
               </label>
 
               <label>
@@ -2386,14 +1249,14 @@
                 <input id="fcPriceInput" readonly aria-describedby="featuredPriceHelp" maxlength="50" placeholder="مثال: 270 جنيه">
               </label>
 
-              <p id="featuredPriceHelp" class="span-2 field-hint">اسم العرض والسعر بيتحدثوا من الكتالوج تلقائيًا. لتغيير السعر عدّل العرض من قسم الخدمات؛ العرض يختفي لو العرض غير متاح أو الخدمة مخفية.</p>
+              <p id="featuredPriceHelp" class="span-2 field-hint">اسم العرض والسعر بيتحدثوا من الكتالوج تلقائيًا. لتغيير السعر عدّل العرض من قسم الخدمات؛ </p>
               <label>
                 نص زر الطلب
                 <input id="fcButtonTextInput" maxlength="50" placeholder="مثال: شوف كل عروض ببجي">
               </label>
 
               <label>
-                العلامة الرأسية الجانبية (Tagline)
+                الكلام الصغير الجانبي
                 <input id="fcTaglineInput" maxlength="40" placeholder="مثال: MOX / FEATURED" dir="ltr">
               </label>
             </div>
@@ -2403,9 +1266,8 @@
           <div class="featured-preview-column">
             <div class="preview-sticky-wrap">
               <div class="preview-header">
-                <h4><i data-icon="eye"></i> معاينة حية وفورية للبطاقة</h4>
-                <span class="preview-badge">تحديث مباشر</span>
-              </div>
+                <h4><i data-icon="eye"></i> معاينة البطاقة</h4>
+                              </div>
               <div class="preview-container">
                 <p id="fcPreviewStatus" class="field-hint" role="status" aria-live="polite"></p>
                 <div class="hero-feature hero-theme-red" id="adminHeroPreview">
@@ -2433,6 +1295,7 @@
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -2627,186 +1490,11 @@
             وصف مختصر للخدمة
             <textarea name="description" required maxlength="500" rows="2"></textarea>
           </label>
-          <label>
-            رمز / اسم مختصر على البطاقة (Mark)
-            <input name="mark" required maxlength="20" dir="auto" placeholder="مثال: PUBG, NETFLIX">
-          </label>
-          <label>
-            لون خلفية البطاقة
-            <select name="color" id="editorColor">
-              <option value="red">أحمر MOX</option>
-              <option value="gold">ذهبي / أصفر</option>
-              <option value="blue">أزرق</option>
-              <option value="green">أخضر</option>
-              <option value="orange">برتقالي</option>
-              <option value="dark">داكن</option>
-            </select>
-          </label>
-          <label>
-            الأيقونة الممثلة
-            <select name="icon" id="editorIcon"></select>
-          </label>
-          <label>
-            شارة ترويجية مميزة (Badge)
-            <select name="badge" id="editorBadge">
-              <option value="">بدون شارة</option>
-              <option value="🔥 الأكثر مبيعًا">🔥 الأكثر مبيعًا</option>
-              <option value="⚡ عرض خاص">⚡ عرض خاص</option>
-              <option value="🚀 شحن فوري">🚀 شحن فوري</option>
-              <option value="👑 حصري لـ MOX">👑 حصري لـ MOX</option>
-              <option value="🛡️ ضمان كامل">🛡️ ضمان كامل</option>
-            </select>
-          </label>
-          <label class="span-2">
-            كلمات البحث الإضافية والمرادفات (Aliases)
-            <input name="aliases" id="editorAliases" maxlength="400" placeholder="مثال: بوبجي، شدات، uc، العاب، شحن">
-            <span class="field-hint">تساعد الزوار في الوصول للخدمة عند البحث بأسماء أو أخطاء شائعة.</span>
-          </label>
-          <!-- Professional Dual-Device Media Studio: Desktop & Phone -->
-          <div class="span-2 editor-image-box editor-dual-media-studio">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-              <label class="form-label-title" style="margin:0;">
-                <i data-icon="image"></i>
-                <span>صور وأغلفة الخدمة (للكمبيوتر والهاتف بشكل مستقل)</span>
-              </label>
-              <span class="media-tab-badge">تحكم مستقل لكل جهاز</span>
-            </div>
-
-            <!-- Tabs: Desktop vs Phone -->
-            <div class="dual-media-tabs" role="tablist">
-              <button type="button" class="dual-media-tab active" id="tabMediaDesktop" role="tab" aria-selected="true">
-                <i data-icon="monitor"></i>
-                <span>🖥️ صورة الكمبيوتر (الشاشات الكبيرة)</span>
-              </button>
-              <button type="button" class="dual-media-tab" id="tabMediaMobile" role="tab" aria-selected="false">
-                <i data-icon="smartphone"></i>
-                <span>📱 صورة الهاتف المحمول (الموبايل)</span>
-              </button>
-            </div>
-
-            <!-- Panel 1: Desktop Image -->
-            <div class="dual-media-panel" id="mediaBoxDesktop">
-              <!-- Professional Guidelines Box -->
-              <div class="media-guidelines-box desktop-guide">
-                <div class="guideline-header">
-                  <i data-icon="info"></i>
-                  <span>تعليمات مقاسات وحجم الصورة للكمبيوتر:</span>
-                </div>
-                <div class="guideline-grid">
-                  <div class="guide-item">
-                    <span class="guide-tag">📐 النسبة والأبعاد الموصى بها</span>
-                    <span>المقاس المثالي: <strong>800×400 بكسل</strong> (نسبة 2:1 عرضية) أو <strong>800×450</strong> (16:9).</span>
-                  </div>
-                  <div class="guide-item">
-                    <span class="guide-tag">⚖️ حجم الملف الموصى به</span>
-                    <span>يفضل أقل من <strong>400 كيلوبايت</strong> لتسريع فتح الصفحة.</span>
-                  </div>
-                  <div class="guide-item">
-                    <span class="guide-tag">🖼️ الصيغ المدعومة</span>
-                    <span><strong>WebP</strong> (الأفضل والأسرع)، <strong>PNG</strong>، <strong>JPG</strong>.</span>
-                  </div>
-                  <div class="guide-item">
-                    <span class="guide-tag">💡 نصيحة للتصميم</span>
-                    <span>ضع بطل اللعبة أو الشعار في المنتصف بخلفية داكنة لتتناسق مع كروت المتجر.</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Desktop Dropzone -->
-              <div class="service-image-dropzone" id="editorImageDropzone">
-                <input id="editorImageFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;">
-                <div class="dropzone-body" id="editorDropzonePrompt">
-                  <i data-icon="upload-cloud" class="dropzone-icon"></i>
-                  <div class="dropzone-instructions">
-                    <strong>اسحب وأفلت صورة الكمبيوتر هنا أو اضغط للاختيار</strong>
-                    <p>يتم قصها وتوسيطها وضغطها بنسبة 2:1 تلقائيًا بجودة عالية وسرعة فائقة.</p>
-                  </div>
-                </div>
-                <div id="imagePreview" class="admin-image-preview-card" hidden></div>
-              </div>
-
-              <label style="margin-top: 8px;">
-                <span>رابط صورة الكمبيوتر أو مسارها داخل الموقع:</span>
-                <input name="image" id="editorImage" type="text" inputmode="url" dir="ltr" spellcheck="false" placeholder="https://example.com/desktop-banner.png أو assets/image.webp">
-              </label>
-            </div>
-
-            <!-- Panel 2: Mobile Image -->
-            <div class="dual-media-panel" id="mediaBoxMobile" hidden>
-              <!-- Professional Guidelines Box -->
-              <div class="media-guidelines-box mobile-guide">
-                <div class="guideline-header">
-                  <i data-icon="smartphone"></i>
-                  <span>تعليمات مقاسات وحجم الصورة للهاتف المحمول:</span>
-                </div>
-                <div class="guideline-grid">
-                  <div class="guide-item">
-                    <span class="guide-tag">📐 النسبة والأبعاد الموصى بها</span>
-                    <span>المقاس المثالي: <strong>1:1 مربعة (400×400 إلى 500×500 بكسل)</strong> تماماً مثل كارت ببجي!</span>
-                  </div>
-                  <div class="guide-item">
-                    <span class="guide-tag">⚖️ حجم الملف الموصى به</span>
-                    <span>يفضل أقل من <strong>250 كيلوبايت</strong> لتقليل استهلاك بيانات الهاتف وتسريع التحميل.</span>
-                  </div>
-                  <div class="guide-item">
-                    <span class="guide-tag">🖼️ الصيغ المدعومة</span>
-                    <span><strong>WebP</strong> (الأسرع والأفضل)، <strong>PNG</strong>، <strong>JPG</strong>.</span>
-                  </div>
-                  <div class="guide-item">
-                    <span class="guide-tag">💡 مظهر كارت ببجي</span>
-                    <span>الصورة تملأ المربع العلوي للكارت، والشعار/الاسم يظهر بارزاً في الأسفل.</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Mobile Mode Option -->
-              <div class="mobile-media-mode-selector">
-                <label class="radio-label">
-                  <input type="radio" name="mobileImageMode" value="same" checked id="mobileImageModeSame">
-                  <span>📱 استخدام نفس صورة الكمبيوتر تلقائياً للهاتف</span>
-                </label>
-                <label class="radio-label">
-                  <input type="radio" name="mobileImageMode" value="custom" id="mobileImageModeCustom">
-                  <span>🎨 رفع صورة مخصصة للهاتف المحمول فقط</span>
-                </label>
-              </div>
-
-              <!-- Mobile Dropzone -->
-              <div id="mobileCustomDropzoneWrap" style="display:none;margin-top:10px;">
-                <div class="service-image-dropzone mobile-zone" id="editorMobileImageDropzone">
-                  <input id="editorMobileImageFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;">
-                  <div class="dropzone-body" id="editorMobileDropzonePrompt">
-                    <i data-icon="smartphone" class="dropzone-icon"></i>
-                    <div class="dropzone-instructions">
-                      <strong>اسحب وأفلت صورة الهاتف هنا (مربعة 1:1) أو اضغط للاختيار</strong>
-                      <p>يتم قصها وتوسيطها بنسبة 1:1 مربعة وتجهيزها لشاشات الموبايل.</p>
-                    </div>
-                  </div>
-                  <div id="mobileImagePreview" class="admin-image-preview-card" hidden></div>
-                </div>
-
-                <label style="margin-top: 8px;">
-                  <span>رابط صورة الهاتف أو مسارها داخل الموقع:</span>
-                  <input name="mobileImage" id="editorMobileImage" type="text" inputmode="url" dir="ltr" spellcheck="false" placeholder="https://example.com/mobile-card-art.png أو assets/image.webp">
-                </label>
-
-                <p class="field-hint">تظهر صورة الخدمة وحدها بدون إضافة اسم أو شعار فوقها.</p>
-              </div>
-
-              <!-- Mobile Mockup Preview when using same image -->
-              <div id="mobileSameImagePreviewWrap" style="margin-top:10px;">
-                <div class="field-hint">معاينة شكل كارت الخدمة على شاشات الموبايل (باستخدام صورة الكمبيوتر):</div>
-                <div id="mobileSameCardPreview" class="mobile-mock-card" style="display:none;"></div>
-              </div>
-
-            </div>
-          </div>
-
           <!-- Service Status & Visibility Control -->
           <div class="span-2 service-status-section">
             <label class="form-label-title">
               <i data-icon="activity"></i>
-              <span>حالة ظهور الخدمة في المتجر</span>
+              <span>ظهور الخدمة في المتجر</span>
             </label>
             <div class="status-radio-group">
               <label class="status-option active-option">
@@ -2836,26 +1524,21 @@
             </div>
             <label class="checkbox-label featured-label" style="margin-top: 10px;">
               <input type="checkbox" name="featured">
-              <span>⭐ إضافة ضمن مختارات MOX المميزة (Featured Card)</span>
+              <span>تظهر في «مختارات MOX» في الصفحة الرئيسية</span>
             </label>
           </div>
-          <label class="span-2">
-            شروط وملاحظات الخدمة (كل شرط في سطر منفصل)
-            <textarea name="notes" rows="3" maxlength="3000" placeholder="مثال: شحن بالـ Player ID فقط دون الحاجة لكلمة السر"></textarea>
-          </label>
         </div>
 
-        <section class="fulfillment-editor"><h3>بيانات الحساب / الشحن لهذه الخدمة</h3><p>حدد طريقة التنفيذ الفعلية، بدون الاعتماد على تصنيف الخدمة. التعديلات تحفظ مع الخدمة وتنشر مع الكتالوج.</p><div class="form-grid"><label>عنوان القسم<input id="fulfillmentTitle" maxlength="100"></label><label>شرح القسم<textarea id="fulfillmentDescription" maxlength="500"></textarea></label><label>وصف الأمان واستخدام البيانات<textarea id="fulfillmentSecurity" maxlength="500"></textarea></label></div><div id="fulfillmentEditorFields"></div><button type="button" id="addFulfillmentField" class="button button-outline">إضافة خانة</button><h4>صور الشرح والتسجيلات</h4><p>ارفع تسجيلك المصري القصير (حتى 100 كيلوبايت) أو ضع رابط HTTPS. التسجيل يعمل بالضغط فقط؛ فراغه يستخدم التسجيل العام.</p><div id="serviceAudioEditor" class="form-grid"></div><h4>عروض مختارة للعرض الأول</h4><p>حدد حتى 8 عروض؛ عند تركها فارغة نعرض أرخص 4 عروض متاحة. احفظ العروض الجديدة وأعد فتح المحرر لاختيارها.</p><div id="featuredPlanChoices" class="form-grid"></div></section>
         <!-- Professional Offer & Price Manager in Editor -->
         <div class="plans-manager-section">
           <div class="plans-manager-header">
             <div>
               <h3 class="plans-manager-title">
                 <i data-icon="tags"></i>
-                <span>إدارة العروض والأسعار بالجنيه المصري</span>
+                <span>العروض والأسعار</span>
                 <span id="editorPlanCountBadge" class="status-pill active-pill">0 عرض</span>
               </h3>
-              <p class="field-hint" style="margin:2px 0 0;">تحكّم في الأسعار، التخفيضات، والشروط لكل عرض. تظهر التعديلات فورًا في الجدول أدناه.</p>
+              <p class="field-hint" style="margin:2px 0 0;">الأسعار بالجنيه المصري. اضغط على أي عرض عشان تعدّله.</p>
             </div>
             <button type="button" id="addPlanButton" class="button button-red small">
               <i data-icon="plus"></i>
@@ -2901,12 +1584,155 @@
               <p>لا توجد عروض مطابقة للبحث أو التصفية.</p>
             </div>
           </div>
-          <p id="editorError" class="form-error" role="alert" hidden></p>
         </div>
+
+        <details class="editor-section">
+          <summary>شكل الكارت والصور</summary>
+          <div class="form-grid">
+          <label>
+            رمز / اسم مختصر على البطاقة (Mark)
+            <input name="mark" required maxlength="20" dir="auto" placeholder="مثال: PUBG, NETFLIX">
+          </label>
+          <label>
+            لون خلفية البطاقة
+            <select name="color" id="editorColor">
+              <option value="red">أحمر MOX</option>
+              <option value="gold">ذهبي / أصفر</option>
+              <option value="blue">أزرق</option>
+              <option value="green">أخضر</option>
+              <option value="orange">برتقالي</option>
+              <option value="dark">داكن</option>
+            </select>
+          </label>
+          <label>
+            الأيقونة الممثلة
+            <select name="icon" id="editorIcon"></select>
+          </label>
+          <label>
+            شارة ترويجية مميزة (Badge)
+            <select name="badge" id="editorBadge">
+              <option value="">بدون شارة</option>
+              <option value="🔥 الأكثر مبيعًا">🔥 الأكثر مبيعًا</option>
+              <option value="⚡ عرض خاص">⚡ عرض خاص</option>
+              <option value="🚀 شحن فوري">🚀 شحن فوري</option>
+              <option value="👑 حصري لـ MOX">👑 حصري لـ MOX</option>
+              <option value="🛡️ ضمان كامل">🛡️ ضمان كامل</option>
+            </select>
+          </label>
+          <label class="span-2">
+            كلمات البحث الإضافية والمرادفات (Aliases)
+            <input name="aliases" id="editorAliases" maxlength="400" placeholder="مثال: بوبجي، شدات، uc، العاب، شحن">
+            <span class="field-hint">تساعد الزوار في الوصول للخدمة عند البحث بأسماء أو أخطاء شائعة.</span>
+          </label>
+          <!-- Professional Dual-Device Media Studio: Desktop & Phone -->
+          <div class="span-2 editor-image-box editor-dual-media-studio">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <label class="form-label-title" style="margin:0;">
+                <i data-icon="image"></i>
+                <span>صورة الخدمة</span>
+              </label>
+            </div>
+
+            <!-- Tabs: Desktop vs Phone -->
+            <div class="dual-media-tabs" role="tablist">
+              <button type="button" class="dual-media-tab active" id="tabMediaDesktop" role="tab" aria-selected="true">
+                <i data-icon="monitor"></i>
+                <span>صورة الكمبيوتر</span>
+              </button>
+              <button type="button" class="dual-media-tab" id="tabMediaMobile" role="tab" aria-selected="false">
+                <i data-icon="smartphone"></i>
+                <span>صورة الموبايل</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Desktop Image -->
+            <div class="dual-media-panel" id="mediaBoxDesktop">
+              <p class="field-hint">المقاس المناسب عريض 1200 × 600 (نسبة 2:1)، بصيغة WebP أو PNG أو JPG. خلّي الشعار في النص.</p>
+
+              <!-- Desktop Dropzone -->
+              <div class="service-image-dropzone" id="editorImageDropzone">
+                <input id="editorImageFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;">
+                <div class="dropzone-body" id="editorDropzonePrompt">
+                  <i data-icon="upload-cloud" class="dropzone-icon"></i>
+                  <div class="dropzone-instructions">
+                    <strong>اسحب وأفلت صورة الكمبيوتر هنا أو اضغط للاختيار</strong>
+                    <p>بتتقص وتتضغط لوحدها بنسبة 2:1.</p>
+                  </div>
+                </div>
+                <div id="imagePreview" class="admin-image-preview-card" hidden></div>
+              </div>
+
+              <label style="margin-top: 8px;">
+                <span>رابط صورة الكمبيوتر أو مسارها داخل الموقع:</span>
+                <input name="image" id="editorImage" type="text" inputmode="url" dir="ltr" spellcheck="false" placeholder="https://example.com/desktop-banner.png أو assets/image.webp">
+              </label>
+            </div>
+
+            <!-- Panel 2: Mobile Image -->
+            <div class="dual-media-panel" id="mediaBoxMobile" hidden>
+              <p class="field-hint">المقاس المناسب مربع 800 × 800، بصيغة WebP أو PNG أو JPG. الاسم بيظهر تحت الصورة.</p>
+
+              <!-- Mobile Mode Option -->
+              <div class="mobile-media-mode-selector">
+                <label class="radio-label">
+                  <input type="radio" name="mobileImageMode" value="same" checked id="mobileImageModeSame">
+                  <span>نفس صورة الكمبيوتر</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="mobileImageMode" value="custom" id="mobileImageModeCustom">
+                  <span>صورة تانية للموبايل</span>
+                </label>
+              </div>
+
+              <!-- Mobile Dropzone -->
+              <div id="mobileCustomDropzoneWrap" style="display:none;margin-top:10px;">
+                <div class="service-image-dropzone mobile-zone" id="editorMobileImageDropzone">
+                  <input id="editorMobileImageFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;">
+                  <div class="dropzone-body" id="editorMobileDropzonePrompt">
+                    <i data-icon="smartphone" class="dropzone-icon"></i>
+                    <div class="dropzone-instructions">
+                      <strong>اسحب وأفلت صورة الهاتف هنا (مربعة 1:1) أو اضغط للاختيار</strong>
+                      <p>بتتقص وتتضغط لوحدها مربعة.</p>
+                    </div>
+                  </div>
+                  <div id="mobileImagePreview" class="admin-image-preview-card" hidden></div>
+                </div>
+
+                <label style="margin-top: 8px;">
+                  <span>رابط صورة الهاتف أو مسارها داخل الموقع:</span>
+                  <input name="mobileImage" id="editorMobileImage" type="text" inputmode="url" dir="ltr" spellcheck="false" placeholder="https://example.com/mobile-card-art.png أو assets/image.webp">
+                </label>
+
+                <p class="field-hint">تظهر صورة الخدمة وحدها بدون إضافة اسم أو شعار فوقها.</p>
+              </div>
+
+              <!-- Mobile Mockup Preview when using same image -->
+              <div id="mobileSameImagePreviewWrap" style="margin-top:10px;">
+                <div class="field-hint">معاينة شكل كارت الخدمة على شاشات الموبايل (باستخدام صورة الكمبيوتر):</div>
+                <div id="mobileSameCardPreview" class="mobile-mock-card" style="display:none;"></div>
+              </div>
+
+            </div>
+          </div>
+
+          </div>
+        </details>
+
+        <details class="editor-section">
+          <summary>شروط الخدمة وبيانات الشحن</summary>
+          <div class="form-grid">
+          <label class="span-2">
+            شروط وملاحظات الخدمة (كل شرط في سطر منفصل)
+            <textarea name="notes" rows="3" maxlength="3000" placeholder="مثال: شحن بالـ Player ID فقط دون الحاجة لكلمة السر"></textarea>
+          </label>
+          </div>
+        <section class="fulfillment-editor"><h3>بيانات الحساب / الشحن لهذه الخدمة</h3><p>حدد طريقة التنفيذ الفعلية، بدون الاعتماد على تصنيف الخدمة. التعديلات تحفظ مع الخدمة وتنشر مع الكتالوج.</p><div class="form-grid"><label>عنوان القسم<input id="fulfillmentTitle" maxlength="100"></label><label>شرح القسم<textarea id="fulfillmentDescription" maxlength="500"></textarea></label><label>وصف الأمان واستخدام البيانات<textarea id="fulfillmentSecurity" maxlength="500"></textarea></label></div><div id="fulfillmentEditorFields"></div><button type="button" id="addFulfillmentField" class="button button-outline">إضافة خانة</button><h4>صور الشرح والتسجيلات</h4><p>ارفع تسجيلك المصري القصير (حتى 100 كيلوبايت) أو ضع رابط HTTPS. التسجيل يعمل بالضغط فقط؛ فراغه يستخدم التسجيل العام.</p><div id="serviceAudioEditor" class="form-grid"></div><h4>العروض اللي تظهر الأول</h4><p>اختار لحد 8 عروض. لو سيبتها فاضية بنعرض أرخص 4 متاحين. العروض الجديدة لازم تتحفظ الأول عشان تظهر هنا.</p><div id="featuredPlanChoices" class="form-grid"></div></section>
+        </details>
       </div>
 
       <!-- Sticky Action Save Bar -->
       <div id="editorStickyBar" class="editor-sticky-save-bar">
+        <p id="editorError" class="form-error" role="alert" hidden></p>
         <div class="sticky-bar-info">
           <span class="change-indicator-dot" id="stickyChangeDot"></span>
           <span id="stickyChangeText" class="sticky-change-text">لا توجد تعديلات معلقة</span>
@@ -3044,9 +1870,9 @@
         <!-- Quick template selector -->
         <div class="preset-row" id="paymentPresetContainer">
           <label>
-            اختر من النماذج الجاهزة لتعبئة سريعة (اختياري):
+            تعبئة سريعة (اختياري)
             <select id="paymentTemplateSelect" class="button button-outline small">
-              <option value="">-- اختيار وسيلة شائعة --</option>
+              <option value="">اختار وسيلة جاهزة</option>
             </select>
           </label>
         </div>
@@ -3178,13 +2004,13 @@
               <span id="orderModalStatusBadge" class="status-pill status-pending">قيد الانتظار</span>
             </div>
             <div class="status-changer-box" style="margin-top:12px;">
-              <label for="orderModalStatusSelect" class="field-caption" style="font-weight:700;display:block;margin-bottom:4px;">تحديث حالة الطلب السحابية:</label>
+              <label for="orderModalStatusSelect" class="field-caption" style="font-weight:700;display:block;margin-bottom:4px;">غيّر الحالة</label>
               <select id="orderModalStatusSelect" class="button button-outline" style="width:100%;">
-                <option value="pending">قيد الانتظار (Pending)</option>
-                <option value="paid">تم التحويل / مدفوع (Paid)</option>
-                <option value="processing">جاري التنفيذ (Processing)</option>
-                <option value="delivered">تم التسليم بنجاح (Delivered)</option>
-                <option value="cancelled">ملغي (Cancelled)</option>
+                <option value="pending">قيد الانتظار</option>
+                <option value="paid">تم التحويل / مدفوع</option>
+                <option value="processing">جاري التنفيذ</option>
+                <option value="delivered">تم التسليم بنجاح</option>
+                <option value="cancelled">ملغي</option>
               </select>
             </div>
           </div>
@@ -3235,7 +2061,7 @@
       <div class="button-row" style="display:flex;gap:8px;">
         <a id="orderModalWhatsAppCustomerBtn" target="_blank" rel="noopener noreferrer" class="button button-outline small">
           <i data-icon="message-circle"></i>
-          <span>مراسلة العميل عبر واتساب</span>
+          <span>واتساب العميل</span>
         </a>
         <button type="button" id="orderModalDeleteBtn" class="button button-outline danger-text small">
           <i data-icon="trash-2"></i>

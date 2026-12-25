@@ -76,7 +76,10 @@ MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderSt
   // Local admin fixture: no production identity or writes are used in this test.
   await page.evaluate(()=>{sessionStorage.setItem('test-owner','1');location.hash='#admin'});await page.waitForFunction(()=>window.MoxAdminAuth);
   await page.evaluate(async()=>{MoxAdminAuth.setSession('OWNER',{email:MoxFirebase.getCurrentUser().email});await ensureAdminWorkspace();});
-  await page.locator('[data-edit-service="pubg"]').click();
+  const openTab=async id=>{await page.locator('#adminMenuBtn').click();await page.locator(id).click();await page.locator('#adminSide').waitFor({state:'hidden'});}; // 1280px wide: the sections open from the menu button
+  await openTab('#servicesTab');await page.locator('[data-edit-service="pubg"]').click();
+  assert.match(await page.locator('#stickyChangeText').textContent(),/لا توجد تعديلات/,'a freshly opened service has nothing to save');
+  await page.locator('#editorDialog .editor-section summary').last().click();
   await page.locator('#fulfillmentTitle').fill('بيانات شحن تجريبية');
   await page.locator('[data-prop="hint"]').first().fill('انسخ الرقم من ملف اللاعب');
   await page.locator('[data-prop="helpImage"]').first().fill('https://example.com/help.png');
@@ -87,14 +90,14 @@ MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderSt
   await page.waitForFunction(()=>!document.querySelector('#editorDialog').open);
   const config=await page.evaluate(()=>getAdminDraft().services.find(s=>s.id==='pubg').fulfillment);
   assert.equal(config.title,'بيانات شحن تجريبية');assert.equal(config.fields[0].helpImage,'https://example.com/help.png');assert.equal(config.audio[0],'https://example.com/step.mp3');
-  await page.locator('#settingsTab').click();
+  await openTab('#settingsTab');
   await page.locator('#settingSiteUrl').locator('xpath=ancestor::details[1]').locator('summary').click();
-  await page.locator('[data-content-setting]').first().locator('xpath=ancestor::details[1]').locator('summary').click();
   await page.locator('#settingSiteUrl').fill('https://moxstore.vercel.app/');
-  await page.locator('[data-content-setting]').first().fill('محتوى قابل للتعديل');
   await page.locator('#settingSiteUrl').scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(shots,'admin-content.png')});
   await page.locator('#settingsForm button[type="submit"]').click();
+  await openTab('#textsTab');await page.locator('.text-field-input[data-content-setting]').first().fill('محتوى قابل للتعديل');
+  await page.locator('#textsSaveAllBtn').click();
   assert.ok(Object.values(await page.evaluate(()=>getAdminDraft().settings.content)).includes('محتوى قابل للتعديل'));
   // Preview uses draft schema and media; inputs are not thrown away by navigation.
   await page.locator('#previewDraft').click();await open();assert.equal(await page.locator('[data-step-audio="0"]').isVisible(),true);assert.equal(await page.locator('[data-step-audio="1"]').isVisible(),false);
@@ -114,7 +117,7 @@ MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderSt
   await page.evaluate(()=>{getAdminDraft().services[0].plans[0].price+=1;saveAdminDraft();MoxFirebase.publishCatalog=async()=>{throw Error('offline test')};MoxFirebase.getIdToken=async()=>null;});
   await page.locator('#publishButton').click();await page.locator('#confirmAccept').click();
   await page.waitForFunction(()=>document.querySelector('#adminMessage').textContent.includes('تعذر النشر'));
-  assert.match(await page.locator('#draftStatus').textContent(),/لم تُنشر/);assert.equal(await page.locator('#publishButton').isEnabled(),true);
+  assert.match(await page.locator('#draftStatus').textContent(),/لسه ما اتنشر/);assert.equal(await page.locator('#publishButton').isEnabled(),true);
   const reduced=await browser.newContext({reducedMotion:'reduce',colorScheme:'dark'});
   await reduced.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:')?r.continue():r.abort());
   await reduced.addInitScript(()=>{Storage.prototype.getItem=function(){throw Error('blocked')};Storage.prototype.setItem=function(){throw Error('blocked')}});

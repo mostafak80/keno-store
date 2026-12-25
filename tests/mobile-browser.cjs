@@ -90,12 +90,16 @@ MoxConfig.ADMIN_EMAILS=['owner@example.test'];MoxFirebase.getCurrentUser=()=>ses
   await page.waitForFunction(()=>window.MoxAdminAuth);
   await page.evaluate(async()=>{MoxAdminAuth.setSession('OWNER',{email:MoxFirebase.getCurrentUser().email});await ensureAdminWorkspace()});
   await overflow('admin');
+  const openTab=async id=>{await page.locator('#adminMenuBtn').click();await page.locator(id).click();await page.locator('#adminSide').waitFor({state:'hidden'});};
+  for(const id of ['#careAdminTab','#reviewsAdminTab','#categoriesTab','#serviceImagesTab','#featuredTab','#paymentsTab','#textsTab','#settingsTab','#backupTab','#servicesTab']){await openTab(id);await overflow('admin '+id);}
+  await page.locator('#viewAllPlansBtn').click();await overflow('admin prices');await page.locator('#viewServicesBtn').click();
   await page.locator('[data-edit-service="pubg"]').click();
+  await page.locator('#editorDialog .editor-section summary').last().click();
   await page.locator('#fulfillmentTitle').fill('بيانات شحن');
   assert.equal(await page.locator('#editorDialog').evaluate(e=>e.scrollWidth>e.clientWidth+1),false,'editor overflow');
   await page.locator('#serviceForm button[type="submit"]').click();
-  await page.locator('#designTab').click();await overflow('design admin');
-  await page.locator('#designMobileSection').scrollIntoViewIfNeeded();
+  await openTab('#designTab');await overflow('design admin');
+  await page.locator('#mobileDesignCard').scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(root,'qa','mobile-admin-final.png')});
   assert.deepEqual(errors,[]);
   console.log('PASS: 6 viewport sizes, touch checkout/cart, keyboard-height viewport, readable saved layouts, light theme, visitor guard and mobile admin.');
