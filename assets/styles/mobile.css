@@ -47,45 +47,10 @@
   body.mox-motion .button { min-height:max(44px,var(--kd-btn-height,46px)) !important; }
 
   /* Only the dialog body scrolls, while the next step stays within reach. */
-  body.mox-motion #serviceDialog[open] { inset:0; margin:auto; width:100%; max-width:100%; height:100dvh; max-height:100dvh; border:0; border-radius:0; }
-  body.mox-motion #serviceDialog .service-dialog-topbar { padding:max(8px,env(safe-area-inset-top)) 12px 8px; gap:8px; }
-  #serviceDialog .dialog-topbar-start { flex:1; min-width:0; }
-  #serviceDialog .journey-progress { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
-  #serviceDialog #serviceStepLabel { font-size:13px; line-height:1.6; }
-  #serviceDialog #serviceListen { font-size:12px; padding:6px 8px; }
-  #serviceDialog .dialog-topbar-actions { gap:4px; }
-  #serviceDialog #shareServiceBtn { display:none; }
-  body.mox-motion #serviceDialog .dialog-action-icon-btn { width:44px; height:44px; }
-  body.mox-motion #serviceDialog .checkout-scroll-body { padding:12px 16px 20px; min-height:0; overscroll-behavior:contain; }
-  body.mox-motion #serviceDialog .service-hero-name { font-size:18px !important; line-height:1.6 !important; }
-  body.mox-motion #serviceDialog :is(.step-title,.step-title-flex) { font-size:16px !important; line-height:1.6 !important; }
-  body.mox-motion #serviceDialog .step-desc { font-size:14px; line-height:1.75; }
-  body.mox-motion #serviceDialog .summary-total-row { flex-wrap:wrap; gap:8px; }
-  #serviceDialog .summary-price-box { flex-wrap:wrap; }
-  #serviceDialog :is(.summary-price-amount,.summary-price-original,.summary-savings-tag) { white-space:nowrap; }
-  #serviceDialog .summary-price-amount { font-size:24px; }
-  #serviceDialog .plan-tools { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:10px; }
-  #serviceDialog .plan-tools label { min-width:0; font-size:14px; }
-  #serviceDialog .plan-tools input { width:100%; }
-  body.mox-motion #serviceDialog .plan-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  body.mox-motion #serviceDialog .plan-option { min-height:88px; padding:12px !important; }
-  body.mox-motion #serviceDialog .plan-option .plan-label { font-size:14px !important; }
-  body.mox-motion #serviceDialog .modern-checkout-footer { display:grid; grid-template-columns:64px minmax(0,1fr); padding:8px 12px max(8px,env(safe-area-inset-bottom)); gap:6px; }
-  #serviceDialog .journey-navigation { grid-column:1 / -1; gap:8px; }
-  #serviceDialog .journey-navigation:has(#serviceNext[hidden]) { grid-column:1; }
-  #serviceDialog .journey-navigation:has(#serviceNext[hidden]) #servicePrev { min-width:0; padding-inline:8px; }
-  #serviceDialog .checkout-footer-single-action { display:contents; }
-  body.mox-motion #serviceDialog .mox-confirm-whatsapp-btn { grid-column:2; width:100%; min-width:0; min-height:48px; padding:8px; gap:6px; }
-  #serviceDialog .btn-icon-bubble { display:none; }
-  body.mox-motion #serviceDialog .btn-main-label { font-size:14px; }
-  #serviceDialog .checkout-footer-secondary-row { grid-column:1 / -1; gap:6px; margin:0; }
-  #serviceDialog .checkout-footer-secondary-row:has(#addToCartBtn[hidden]):has(#copyOrderButton[hidden]) { display:none; }
-  body.mox-motion #serviceDialog :is(.secondary-cart-link,.secondary-copy-link) { min-height:44px; font-size:12px; padding:6px; }
-  #serviceDialog .journey-voice-help { grid-column:1 / -1; margin:0; }
-  body.mox-motion :is(#serviceDialog,#cartDrawer) .payment-methods-selector { grid-template-columns:repeat(auto-fit,minmax(96px,1fr)) !important; }
-  body.mox-motion :is(#serviceDialog,#cartDrawer) .payment-card { display:contents !important; }
-  body.mox-motion :is(#serviceDialog,#cartDrawer) .payment-methods-selector .payment-card-header { grid-row:auto !important; order:0; min-height:64px !important; padding:8px !important; }
-  body.mox-motion :is(#serviceDialog,#cartDrawer) .payment-details-drawer { grid-row:auto !important; grid-column:1 / -1; order:1; }
+  body.mox-motion :is(#cartDrawer) .payment-methods-selector { grid-template-columns:repeat(auto-fit,minmax(96px,1fr)) !important; }
+  body.mox-motion :is(#cartDrawer) .payment-card { display:contents !important; }
+  body.mox-motion :is(#cartDrawer) .payment-methods-selector .payment-card-header { grid-row:auto !important; order:0; min-height:64px !important; padding:8px !important; }
+  body.mox-motion :is(#cartDrawer) .payment-details-drawer { grid-row:auto !important; grid-column:1 / -1; order:1; }
   body.mox-motion .cart-drawer { top:0; bottom:auto; height:100dvh; max-height:100dvh; width:100%; max-width:100%; border-radius:0; }
   body.mox-motion .cart-header { padding:10px 12px; }
   body.mox-motion .cart-header h2 { font-size:16px; }
@@ -115,9 +80,6 @@
 }
 @media (max-height:540px) and (max-width:900px) {
   /* Short landscape/keyboard viewport: allow content and actions to scroll together. */
-  body.mox-motion #serviceDialog[open] { overflow-y:auto; }
-  body.mox-motion #serviceDialog .checkout-scroll-body { flex:0 0 auto; overflow:visible; }
-  body.mox-motion #serviceDialog .modern-checkout-footer { flex:0 0 auto; }
   body.mox-motion .cart-drawer { overflow-y:auto; }
   body.mox-motion .cart-body { flex:0 0 auto; overflow:visible; }
 }

@@ -11,6 +11,43 @@
     safeReceiptUrl(value) {
       return typeof value === 'string' && value.length <= 700000 && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : '';
     },
+    /** Gives an order from the cloud a predictable shape, so one bad record can never break the admin list. */
+    normalizeOrder(raw) {
+      const isObject = v => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+      if (!isObject(raw)) return null;
+      const text = (v, max) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '').slice(0, max);
+      const amount = v => { const n = Number(v); return typeof v !== 'object' && Number.isFinite(n) && n >= 0 && n <= 10000000 ? n : 0; };
+      const list = Array.isArray(raw.items) ? raw.items : [];
+      const items = list.filter(isObject).map(it => ({
+        ...it,
+        serviceId: text(it.serviceId, 80), planId: text(it.planId, 80),
+        serviceName: text(it.serviceName, 200), planLabel: text(it.planLabel, 1000),
+        quantity: Math.min(99, Math.max(1, Math.trunc(Number(it.quantity)) || 1)),
+        price: amount(it.price),
+        fulfillment: (Array.isArray(it.fulfillment) ? it.fulfillment : []).filter(isObject).slice(0, 20)
+          .map(f => ({ id: text(f.id, 80), label: text(f.label, 200), value: text(f.value, 1000) }))
+      }));
+      const order = { ...raw, items, id: text(raw.id, 80), total: amount(raw.total) };
+      for (const [key, max] of Object.entries({ dateStr: 100, paymentMethod: 300, customerName: 200, customerEmail: 200, customerAccount: 12000, customerPhone: 40, transferNumber: 100, notes: 2000, serviceName: 200, planLabel: 1000 })) {
+        if (key in raw) order[key] = text(raw[key], max);
+      }
+      order.status = ['pending', 'paid', 'processing', 'delivered', 'cancelled'].includes(raw.status) ? raw.status : 'pending';
+      if (items.length !== list.length || amount(raw.total) !== raw.total) order.malformed = true;
+      return order;
+    },
+    /** Returns { expected } when an open order asks for less than the current catalog price, else null. */
+    priceCheck(order, catalog) {
+      if (!order || !['pending', 'paid'].includes(order.status || 'pending') || !Array.isArray(order.items)) return null;
+      let expected = 0;
+      for (const it of order.items) {
+        const plan = catalog?.services?.find(s => s.id === it.serviceId)?.plans?.find(p => p.id === it.planId);
+        if (plan) expected += plan.price * (it.quantity || 1);
+      }
+      const code = String(order.notes || '').match(/كود الخصم: ([A-Z0-9-]{3,20})/)?.[1];
+      const promo = code && (catalog?.settings?.promoCodes || []).find(p => p.code === code);
+      if (promo && root.MoxPromo) expected -= root.MoxPromo.discountFor(promo, expected);
+      return expected > 0 && order.total < expected ? { expected } : null;
+    },
     isAvailable(service) {
       return Boolean(service && service.visible !== false && service.available !== false && service.status !== 'unavailable');
     },

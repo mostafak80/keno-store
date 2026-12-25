@@ -4,12 +4,13 @@
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const labels = ['اختار العرض', 'اكتب بيانات الشحن', 'راجع وافتح واتساب'];
-  let active, step = 1, audio, onChange, allPlans = false;
+  let active, audio, onChange, allPlans = false, activeGroup = '';
+  const PLANS_SHOWN = 9;
   const fallback = { title:'بيانات الحساب / الشحن', description:'وضّح المطلوب وسنتفق على التنفيذ عبر واتساب.', securityNote:'لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.', fields:[], audio:[] };
   function config(service) { return service?.fulfillment || fallback; }
   function renderFields(container, service, values = {}, prefix = 'fulfill') {
     const f = config(service);
-    container.innerHTML = `<p>${esc(f.description)}</p>` + f.fields.map(field => {
+    container.innerHTML = (f.description ? `<p class="fulfillment-intro">${esc(f.description)}</p>` : '') + f.fields.map(field => {
       if (field.type === 'password') return `<div class="fulfillment-field"><strong>🔒 ${esc(field.label)}</strong><p>${esc(field.hint || 'تحتاج هذه الخدمة بيانات دخول. اتفق مع المتجر على طريقة التنفيذ وإرسالها في المحادثة؛ لا تُدخل كلمة المرور داخل الموقع.')}</p></div>`;
       const id = `${prefix}-${field.id}`, value = values[field.id] || '';
       const attrs = `id="${esc(id)}" data-fulfillment-field="${esc(field.id)}" data-kind="${esc(field.type)}" data-numeric-only="${field.numericOnly === true}" maxlength="${field.maxLength || (field.type === 'id' ? 64 : 800)}" inputmode="${esc(field.inputMode || (field.type === 'id' ? 'numeric' : 'text'))}" ${field.required ? 'required' : ''} placeholder="${esc(field.placeholder)}" aria-describedby="${esc(id)}-hint"`;
@@ -56,79 +57,120 @@
       try { await audio.play(); } catch (_) { root.alert('تعذر تشغيل التسجيل. يمكنك متابعة النص أو طلب المساعدة على واتساب.'); }
     };
   }
-  function setStep(next) {
-    step = Math.max(1, Math.min(3, next)); stopAudio();
-    $('serviceDialog').dataset.step=String(step);
-    root.MoxCare?.event('checkout_step', active?.id || '', String(step));
-    if (step === 2) root.MoxAnalytics?.beginCheckout(active);
-    document.querySelectorAll('[data-journey-indicator]').forEach(el=>{
-      el.classList.toggle('active',Number(el.dataset.journeyIndicator)===step);
-      if(Number(el.dataset.journeyIndicator)===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
-    });
-    ['planSelectionSection','accountInfoSection','paymentSelectionSection'].forEach((id,i) => { $(id).hidden = i !== step-1; });
-    $('serviceDialog').querySelector('.checkout-summary-section').hidden = step !== 3;
-    $('orderButton').hidden = step !== 3;
-    $('copyOrderButton').hidden = step !== 3;
-    $('serviceNext').hidden = step === 3;
-    $('servicePrev').hidden = step === 1;
-    $('serviceStepLabel').textContent = `${step} / 3 — ${labels[step-1]}`;
-    $('addToCartBtn').hidden = step !== 3 || active?.available === false;
-    $('serviceReview').textContent = format(active, values($('fulfillmentFields')), true) || 'لا توجد بيانات إضافية مطلوبة.';
-    $('reviewConfirmed').checked = false;
-    audioButton($('serviceListen'), config(active).audio?.[step-1] || root.MoxCheckout.settings?.stepAudio?.[step-1]);
-    $('serviceDialog').querySelector('.checkout-scroll-body').scrollTop = 0;
-    $('serviceStepLabel').focus({preventScroll:true});
+  // The order sheet is one page: offer, details, payment and a live summary.
+  const behavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  const planInputs = () => [...$('planGroups').querySelectorAll('input[name="customer-plan"]')];
+  const chosenPlan = () => {
+    const id = planInputs().find(input => input.checked && !input.disabled)?.value;
+    return active?.plans.find(p => p.id === id && p.available) || null;
+  };
+  const isUnavailable = () => active?.available === false || active?.status === 'unavailable';
+  // On-request services with their own required field do not need the general description box too.
+  const needsQuote = service => !service.plans.length && !config(service).fields.some(f => f.required && f.type !== 'password');
+  function jump(id) {
+    const target = $(id);
+    target.setAttribute('tabindex', '-1');
+    target.scrollIntoView({ block: 'start', behavior: behavior() });
+    target.focus({ preventScroll: true });
   }
-  function nextStep() {
-    if (step === 1 && active.plans.length && !$('planGroups').querySelector('input:checked:not(:disabled)')) return;
-    if (step === 1 && !active.plans.length && !$('quoteDetails').value.trim()) { $('quoteDetails').focus(); return; }
-    if (step === 2 && !validate($('fulfillmentFields'))) return;
-    setStep(step+1);
+  const planDone = () => active.plans.length ? Boolean(chosenPlan()) : !needsQuote(active) || Boolean($('quoteDetails').value.trim());
+  const fieldsDone = () => [...$('fulfillmentFields').querySelectorAll('[data-fulfillment-field]')].every(el => !el.required || el.value.trim());
+  /** Mirrors the current choices in the section marks, the summary and the order button. */
+  function sync() {
+    if (!active) return;
+    const plan = planDone(), fields = fieldsDone();
+    $('planSelectionSection').classList.toggle('is-done', plan);
+    $('accountInfoSection').classList.toggle('is-done', fields);
+    $('paymentSelectionSection').classList.toggle('is-done', plan && fields);
+    $('dialogOrderFooter').dataset.ready = String(plan && fields);
+    const review = format(active, values($('fulfillmentFields')), true);
+    $('serviceReview').textContent = review;
+    $('serviceReviewWrap').hidden = !review;
   }
-  document.addEventListener('click',event=>{
-    const button=event.target.closest('[data-service-edit-step]');
-    if(button&&active&&step===3)setStep(Number(button.dataset.serviceEditStep));
-  });
+  function track(step) { root.MoxCare?.event('checkout_step', active?.id || '', String(step)); }
+  /** "OSN+ — شهر" / "OSN+ — سنة" become "شهر" / "سنة"; names that differ stay whole, in reading order. */
+  function tabLabel(name, groups) {
+    const parts = name.split(/\s+—\s+/), prefix = parts[0];
+    const shared = parts.length > 1 && groups.every(g => g.split(/\s+—\s+/)[0] === prefix && g !== prefix);
+    return (shared ? parts.slice(1) : parts).map(root.MoxOffers.textHtml).join(' — ');
+  }
+  function showGroup(name, select) {
+    activeGroup = name;
+    $('planTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.planTab === name)));
+    if (select && !planInputs().some(i => i.checked && i.closest('.plan-group').dataset.group === name)) {
+      const first = planInputs().find(i => !i.disabled && i.closest('.plan-group').dataset.group === name);
+      if (first) { first.checked = true; first.dispatchEvent(new Event('change', { bubbles: true })); }
+    }
+    filterPlans();
+  }
   function filterPlans() {
-    const input = $('planBudget'), budget = input.value.trim() ? Number(input.value) : Infinity;
-    const configured = config(active).featuredPlanIds || [];
-    const selected = $('planGroups').querySelector('input:checked')?.value;
-    const candidates = active.plans.filter(p => p.available);
-    const picks = configured.length ? configured : [...candidates].sort((a,b)=>a.price-b.price).slice(0,4).map(p=>p.id);
-    let count = 0;
-    $('planGroups').querySelectorAll('.plan-option').forEach(el => {
-      const p = active.plans.find(p=>p.id === el.dataset.planId);
-      el.hidden = !p || p.price > budget || (!allPlans && budget === Infinity && !picks.includes(p.id) && p.id !== selected);
-      if (!el.hidden) count++;
-    });
-    $('planGroups').querySelectorAll('.plan-group').forEach(el => { el.hidden = !el.querySelector('.plan-option:not([hidden])'); });
-    $('planFilterStatus').textContent = count ? `${count} عرض بالسعر الموضح` : 'مفيش عروض بالميزانية دي. جرّب مبلغ أكبر أو ابعتلنا فويس.';
-    const txtAllOffers = root.MoxCheckout.settings?.content?.['dlg-all-plans-0'] || 'كل العروض';
-    const txtPicksOnly = root.MoxCheckout.settings?.content?.['dlg-picks-only-0'] || 'العروض المختارة';
-    $('allPlans').textContent = allPlans ? txtPicksOnly : txtAllOffers;
-    const chosen = active.plans.find(p=>p.id === selected);
-    $('budgetSelectionNotice').textContent = chosen && chosen.price > budget ? `العرض المختار سعره ${chosen.price} جنيه ويتجاوز الميزانية. اختار عرض مناسب أو عدّل الميزانية.` : '';
-    $('serviceNext').disabled = Boolean(chosen && chosen.price > budget) || Boolean(active.plans.length && !chosen) || active.available === false || active.status === 'unavailable';
+    const typed = $('planBudget').value.trim(), budget = typed ? Number(typed) : Infinity;
+    const groups = [...$('planGroups').querySelectorAll('.plan-group')];
+    const selected = chosenPlan();
+    let count = 0, extra = 0;
+    for (const group of groups) {
+      const current = groups.length < 2 || group.dataset.group === activeGroup;
+      const options = [...group.querySelectorAll('.plan-option')];
+      options.forEach((el, index) => {
+        const plan = active.plans.find(p => p.id === el.dataset.planId);
+        const affordable = plan && plan.price <= budget;
+        const collapsed = budget === Infinity && !allPlans && options.length > PLANS_SHOWN + 3 && index >= PLANS_SHOWN && plan?.id !== selected?.id;
+        el.hidden = !affordable || collapsed;
+        if (current && affordable) { count++; if (collapsed) extra++; }
+      });
+      group.hidden = !current || !options.some(el => !el.hidden);
+    }
+    const settings = root.MoxCheckout.settings;
+    $('allPlans').hidden = !extra && !(allPlans && budget === Infinity && count > PLANS_SHOWN + 3);
+    $('allPlans').textContent = allPlans ? 'عرض أقل' : `${settings?.content?.['dlg-all-plans-0'] || 'كل العروض'} (${count})`;
+    $('allPlans').setAttribute('aria-expanded', String(allPlans));
+    $('planSavingNote').hidden = !$('planGroups').querySelector('.plan-group:not([hidden]) .plan-option:not([hidden]) [data-save-pct]');
+    $('planFilterStatus').textContent = budget === Infinity ? '' : !count ? 'مفيش عروض بالمبلغ ده هنا. جرّب مبلغ أكبر أو قسم تاني.'
+      : selected && selected.price > budget ? `${count} عرض في حدود ميزانيتك. العرض المختار حاليًا أعلى منها.` : `${count} عرض في حدود ميزانيتك.`;
+    sync();
   }
   function open(service, settings, callback) {
     active = service; root.MoxCheckout.settings = settings; onChange = callback;
     const f = config(service);
     $('accountStepTitle').textContent = f.title;
-    $('accountFieldDesc').textContent = f.description;
     renderFields($('fulfillmentFields'), service);
-    $('fulfillmentFields').oninput = () => { $('reviewConfirmed').checked = false; onChange?.(); };
-    $('planBudget').value = ''; allPlans = false; filterPlans(); setStep(1);
-    $('serviceNext').onclick = nextStep;
-    $('servicePrev').onclick = () => setStep(step-1);
+    $('quoteFields').hidden = !needsQuote(service);
+    $('serviceTrust').querySelector('[data-priced-only]').hidden = !service.plans.length;
+    $('planTools').hidden = service.plans.length <= 6;
+    $('planBudget').value = ''; allPlans = false;
+    const groups = [...new Set(service.plans.map(root.MoxOffers.groupOf))];
+    const selectedGroup = planInputs().find(i => i.checked)?.closest('.plan-group').dataset.group || groups[0] || '';
+    $('planTabs').hidden = groups.length < 2;
+    $('planTabs').innerHTML = groups.length < 2 ? '' : groups.map(g => `<button type="button" data-plan-tab="${esc(g)}">${tabLabel(g, groups)}</button>`).join('');
+    showGroup(selectedGroup, false);
+    const unavailable = isUnavailable();
+    $('orderButton').disabled = unavailable; $('addToCartBtn').hidden = unavailable;
+    $('serviceDialog').querySelectorAll('[data-step-audio]').forEach(button => {
+      const i = Number(button.dataset.stepAudio);
+      audioButton(button, f.audio?.[i] || settings?.stepAudio?.[i]);
+    });
+    let started = false;
+    $('fulfillmentFields').oninput = event => {
+      event.target.setCustomValidity?.('');
+      if (!started) { started = true; track(2); root.MoxAnalytics?.beginCheckout(active); }
+      onChange?.(); sync();
+    };
+    $('quoteDetails').oninput = sync;
+    $('planTabs').onclick = event => { const tab = event.target.closest('[data-plan-tab]'); if (tab) { allPlans = false; showGroup(tab.dataset.planTab, true); } };
     $('allPlans').onclick = () => { allPlans = !allPlans; filterPlans(); };
     $('planBudget').oninput = filterPlans;
     $('planGroups').onchange = filterPlans;
     $('serviceDialog').addEventListener('close', stopAudio, {once:true});
+    track(1);
   }
+  /** True when the order can be sent; otherwise takes the customer to the first missing part. */
   function ready() {
-    if (active?.available === false || active?.status === 'unavailable') return false;
-    if (!validate($('fulfillmentFields'))) { setStep(2); validate($('fulfillmentFields')); return false; }
-    if (step !== 3 || !$('reviewConfirmed').checked) { setStep(3); $('reviewConfirmed').focus(); return false; }
+    if (!active || isUnavailable()) return false;
+    if (!planDone()) { if (active.plans.length) jump('planSelectionSection'); else { $('quoteDetails').scrollIntoView({ block: 'center', behavior: behavior() }); $('quoteDetails').focus({ preventScroll: true }); } return false; }
+    const missing = [...$('fulfillmentFields').querySelectorAll('[data-fulfillment-field]')].find(el => el.required && !el.value.trim());
+    if (missing) missing.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (!validate($('fulfillmentFields'))) return false;
+    sync(); track(3);
     return true;
   }
 
@@ -177,5 +219,5 @@
       featuredPlanIds:[...$('featuredPlanChoices').querySelectorAll('input:checked')].map(el=>el.value),
       audio:[...$('serviceAudioEditor').querySelectorAll('[data-audio-index]')].map(el=>el.value.trim())};
   }
-  root.MoxCheckout = {config,renderFields,values,validate,format,entries,open,ready,loadEditor,readEditor,mediaEditor,readMedia,audioButton,stopAudio,filterPlans,get active(){return active;}};
+  root.MoxCheckout = {config,renderFields,values,validate,format,entries,open,ready,loadEditor,readEditor,mediaEditor,readMedia,audioButton,stopAudio,filterPlans,sync,get active(){return active;}};
 })(window);

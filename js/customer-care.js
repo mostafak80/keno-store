@@ -20,7 +20,7 @@
   function projection(order) {
     return {id:order.id,status:order.status,timestamp:order.timestamp,updatedAt:order.updatedAt || order.timestamp,
       expectedAt:order.expectedAt || 0,total:order.total,
-      items:(order.items||[]).map(i=>({serviceId:i.serviceId,planId:i.planId || '',serviceName:i.serviceName,planLabel:i.planLabel,quantity:i.quantity,price:i.price}))};
+      items:(Array.isArray(order.items)?order.items:[]).filter(i=>i&&typeof i==='object').map(i=>({serviceId:i.serviceId,planId:i.planId || '',serviceName:i.serviceName,planLabel:i.planLabel,quantity:i.quantity,price:i.price}))};
   }
   function prepareOrder(order) { order.trackingToken=order.trackingToken || token(); }
   function remember(order) {

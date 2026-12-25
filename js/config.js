@@ -228,20 +228,15 @@
       'cancelled': { id: 'cancelled', label: 'ملغي', badgeClass: 'status-cancelled', color: '#ef4444', icon: 'x' }
     },
 
-    // Admin Whitelist for Google OAuth Sign-In (Roles: OWNER, EDITOR, VIEWER)
-    ADMIN_EMAILS: [
-      'aboab411@gmail.com',
-      'mostafak80@gmail.com'
-    ],
-
-    AUTHORIZED_ADMINS: {
-      'aboab411@gmail.com': { role: 'OWNER', name: 'مالك المتجر' },
-      'mostafak80@gmail.com': { role: 'OWNER', name: 'مالك المتجر' }
+    // Admins sign in with Google only. Real protection is in firestore.rules and the server; this
+    // list just decides who sees the admin button. Addresses are kept as SHA-256 of the lowercase
+    // email so the public source does not expose them. Get one with:
+    //   node -e "console.log(require('crypto').createHash('sha256').update('name@example.com').digest('hex'))"
+    ADMIN_EMAILS: [],
+    ADMIN_EMAIL_HASHES: {
+      '78faf0806da19eceff436bbc4ce5acd1dc620a855d1a40fa08947d3f6f51222e': { role: 'OWNER', name: 'مالك المتجر' },
+      '100c053ce7497b3331c21c7a9a492ce4bab5c115420beef201a355993c9eef03': { role: 'OWNER', name: 'مالك المتجر' }
     },
-
-    // Master Admin PIN / Passcode for instant access (offline, local, or Google fallback)
-    ADMIN_PIN: '2026',
-    ADMIN_BACKUP_PINS: ['2026', '123456'],
 
     // Social Media Platforms
     SOCIAL_PLATFORMS: ['facebook', 'instagram', 'tiktok', 'telegram', 'whatsapp'],

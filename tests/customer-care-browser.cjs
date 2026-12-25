@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');
 const mock=`
 window.__careEvents=[];window.__careRequests=[];window.__tracking={};
 MoxFirebase.init=async()=>null;MoxFirebase.fetchLiveCatalog=async()=>null;MoxFirebase.listReviews=async()=>[];MoxFirebase.listReviewSubmissions=async()=>[];
-MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS[0]}:null;
+MoxConfig.ADMIN_EMAILS=['owner@example.test'];MoxFirebase.getCurrentUser=()=>sessionStorage.getItem('test-owner')?{email:MoxConfig.ADMIN_EMAILS[0]}:null;
 MoxFirebase.createOrder=async order=>{window.__savedOrder=order;await MoxOrderStore.saveOrder(order);__tracking[order.trackingToken]=MoxCare.projection(order);MoxCare.remember({...order,cloud:true});return{success:true,cloud:true};};
 MoxFirebase.getOrders=()=>MoxOrderStore.getOrders();MoxFirebase.getOrder=id=>MoxOrderStore.getOrder(id);
 MoxFirebase.getTracking=async token=>{if(window.__offline)throw Error('offline');return __tracking[token]||null;};
@@ -27,7 +27,7 @@ MoxFirebase.saveTrackingSchedule=async(id,expectedAt)=>{const order=await MoxOrd
   await page.evaluate(()=>{location.hash='#service/netflix';});await page.locator('#serviceDialog[open]').waitFor();assert.equal(await page.locator('#carePlanDetails, #careComparison').count(),0);
   await page.locator('#planGroups label[data-plan-id="netflix-2"]').click();assert.equal(await page.locator('#planGroups input[value="netflix-2"]').isChecked(),true);
   await page.locator('[data-close-dialog="serviceDialog"]').first().click();
-  await page.evaluate(()=>{location.hash='#service/pubg';});await page.locator('#serviceNext').click();await page.locator('#fulfill-player-id').fill('5123456789');await page.locator('#serviceNext').click();await page.locator('#reviewConfirmed').check();await page.locator('#orderButton').click();await page.waitForFunction(()=>window.__savedOrder);
+  await page.evaluate(()=>{location.hash='#service/pubg';});await page.locator('#fulfill-player-id').fill('5123456789');await page.locator('#orderButton').click();await page.waitForFunction(()=>window.__savedOrder);
   const order=await page.evaluate(()=>__savedOrder);assert.equal(order.trackingToken.length,48);assert.notEqual(order.trackingToken,order.reviewToken);assert.match(await page.evaluate(()=>decodeURIComponent(__wa)),/#track\//);
   await page.locator('#openCustomerHub').click();assert.equal(await page.locator('.care-order-card').count(),1);await page.locator('#careOrdersList [data-care-track]').click();await page.waitForFunction(()=>document.querySelectorAll('.care-timeline li').length===4);assert.equal(await page.locator('.care-timeline .is-current').textContent(),'1بانتظار تأكيد الدفع');
   await page.evaluate(()=>{const order=__tracking[__savedOrder.trackingToken];order.status='delivered';order.updatedAt=Date.now();__trackingCallback(order);});assert.match(await page.locator('#careTrackingResult').textContent(),/تم التسليم/);assert.equal(await page.locator('#careTrackingResult').textContent().then(s=>s.includes('5123456789')),false);

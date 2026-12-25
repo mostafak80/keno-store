@@ -21,7 +21,7 @@ MoxFirebase.saveDesignSettings=async()=>false;
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(8000);
  await page.goto(url);await page.locator('#serviceGrid .service-card').first().waitFor();
  await page.locator('#picksGrid [data-open-service="pubg"]').click();
- await page.locator('#serviceNext').click();await page.locator('#fulfill-player-id').fill('5123456789');await page.locator('#serviceNext').click();
+ await page.locator('#fulfill-player-id').fill('5123456789');
  for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:960});
   const names=await page.locator('#dialogPaymentMethods .payment-info-title').evaluateAll(els=>els.map(e=>({ar:e.querySelector('strong').textContent,en:e.querySelector('.payment-name-en').textContent,below:e.querySelector('.payment-name-en').getBoundingClientRect().top>=e.querySelector('strong').getBoundingClientRect().bottom,overflow:e.scrollWidth>e.clientWidth+1})));

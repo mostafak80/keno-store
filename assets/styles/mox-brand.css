@@ -33,7 +33,6 @@ body.mox-motion :is(#heroFeature,#adminHeroPreview) .feature-button:hover { back
 body.mox-motion .svc-name-ar { display:block; }
 body.mox-motion .svc-name-en { display:block; margin-top:2px; font-size:.78em; font-weight:650; color:var(--muted); letter-spacing:0; line-height:1.35; text-align:start; unicode-bidi:plaintext; }
 body.mox-motion .pick-content b .svc-name-en { font-size:.72em; }
-body.mox-motion .quote-price { font-size:16px !important; line-height:1.3 !important; white-space:nowrap; }
 
 /* ---------- One accent family for icons and tiles ---------- */
 body.mox-motion :is(.custom-icon,.collection-tile > .collection-symbol,.payment-tile .payment-symbol,.trust-icon) { background:#e3141b1f !important; color:var(--mox-red-bright) !important; border-color:#e3141b40 !important; }
@@ -61,7 +60,6 @@ body.mox-motion .review-form-toggle .purchase-review-form .review-form-heading {
   body.mox-motion .payment-tile bdi { grid-area:num; font-size:14px !important; font-weight:700; color:var(--ink); justify-self:start; }
   body.mox-motion .payment-tile small { grid-area:acc; font-size:12px !important; color:var(--muted); justify-self:start; }
   body.mox-motion .payment-tile button { grid-area:btn; width:100%; margin-top:10px !important; min-height:42px; font-size:13px !important; }
-  body.mox-motion .quote-price { font-size:13px !important; }
   body.mox-motion .svc-name-en { font-size:.74em; }
   body.mox-motion .site-footer .footer-main { display:flex !important; flex-direction:column; align-items:center; text-align:center; gap:18px; }
   body.mox-motion .site-footer .footer-main .brand { display:block; }

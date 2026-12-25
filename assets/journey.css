@@ -1,10 +1,5 @@
 /* New fulfillment, content and review components own their styles here. */
-.journey-progress,.journey-navigation,.plan-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.journey-progress{width:100%;padding:4px}
-.journey-progress strong{font-size:.95rem;outline-offset:4px}
-.journey-navigation{margin-bottom:12px}
-.journey-navigation .button{flex:1;min-height:48px}
-.journey-voice-help{width:100%;margin-top:8px;min-height:44px}
+.plan-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .plan-tools label{flex:1;min-width:150px}
 .plan-tools input,.fulfillment-field input,.fulfillment-field textarea,.review-form input,.review-form textarea,.review-form select{width:100%;max-width:100%;padding:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:inherit}
 .fulfillment-field{display:grid;gap:8px;margin-block:18px}
@@ -12,11 +7,9 @@
 .fulfillment-field small,.fulfillment-security{color:var(--muted);line-height:1.8}
 .field-help summary{cursor:pointer;color:var(--ink);font-weight:700;padding:10px;border:1px solid var(--line);border-radius:8px;width:fit-content}
 .field-help img{display:block;width:auto;max-width:100%;max-height:65vh;object-fit:contain;margin:12px auto}
-.review-account-card,.fulfillment-editor,.review-form,.fulfillment-editor-row,.content-editor,.review-moderation,#cartFulfillmentFields fieldset{border:1px solid var(--line);border-radius:12px;padding:18px;margin-block:16px;background:var(--paper);min-width:0}
-.review-account-card pre,.invoice-item-name pre,#adminView pre,#orderDetailsDialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.9;color:var(--ink);text-align:start}
-.review-account-card pre{font-size:1.15rem;font-weight:800;padding:12px;border:1px dashed var(--line)}
-.review-account-card input[type=checkbox],#cartReviewConfirmed{width:22px;height:22px;vertical-align:middle;margin-inline-end:8px}
-.review-account-card label{display:block;cursor:pointer;padding:10px}
+.fulfillment-editor, .review-form, .fulfillment-editor-row, .content-editor, .review-moderation, #cartFulfillmentFields fieldset{border:1px solid var(--line);border-radius:12px;padding:18px;margin-block:16px;background:var(--paper);min-width:0}
+.invoice-item-name pre, #adminView pre, #orderDetailsDialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.9;color:var(--ink);text-align:start}
+#cartReviewConfirmed{width:22px;height:22px;vertical-align:middle;margin-inline-end:8px}
 .fulfillment-editor .form-grid,.content-editor .form-grid{margin-block:12px}
 .content-editor summary{cursor:pointer;font-weight:800}
 .fulfillment-editor audio,.content-editor audio{width:100%;max-width:100%;margin-block:8px}
@@ -25,17 +18,13 @@
 .review-moderation button{margin:4px}
 .mox-motion .floating-contact{width:auto;max-width:calc(100vw - 32px);border-radius:28px;padding:10px 16px;gap:8px;color:var(--ink);font-weight:800}
 .mox-motion .floating-contact>span{display:inline}
-#serviceDialog .service-checkout-hero{margin-bottom:16px}
-#serviceDialog .service-hero-media{max-height:180px}
-#serviceDialog .checkout-scroll-body{scroll-behavior:auto}
 #cartListen{margin:8px 20px;min-height:44px;flex-shrink:0}
 #cartFulfillmentFields{grid-column:1/-1;min-width:0}
 #cartFulfillmentFields legend{font-weight:800;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-#serviceDialog .dialog-topbar-start{flex:1;min-width:0}
-#planFilterStatus,#budgetSelectionNotice{font-size:.9rem;margin-block:10px}
+#budgetSelectionNotice{font-size:.9rem;margin-block:10px}
 #budgetSelectionNotice{color:var(--accent-readable)}
-@media(max-width:600px){.fulfillment-editor .form-grid,.content-editor .form-grid,.review-form .form-grid{grid-template-columns:1fr}.journey-progress{gap:6px}.journey-progress strong{font-size:.8rem}.journey-progress .button{padding:8px;font-size:.8rem}#serviceDialog .service-hero-media{max-height:120px}.review-account-card,.fulfillment-editor,.review-form,.content-editor{padding:12px}.mox-motion .floating-contact{bottom:84px;font-size:.85rem}}
-@media print{.floating-contact,.journey-navigation,#serviceListen,#cartListen{display:none!important}}
+@media(max-width:600px){.fulfillment-editor .form-grid,.content-editor .form-grid,.review-form .form-grid{grid-template-columns:1fr}.fulfillment-editor, .review-form, .content-editor{padding:12px}.mox-motion .floating-contact{bottom:84px;font-size:.85rem}}
+@media print{.floating-contact, #cartListen{display:none!important}}
 /* — Sectioned Content Editor — */
 .content-search-wrap{position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0;display:flex;align-items:center;gap:8px}
 .content-search{flex:1;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;background:var(--bg);color:var(--ink)}
@@ -262,7 +251,7 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
    ========================================================================== */
 
 /* Container: 3-column fixed top row for the payment buttons */
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector {
+:is(#cartDrawer) .payment-methods-selector {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 8px !important;
@@ -272,12 +261,12 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
 }
 
 /* Allow headers to sit in Row 1 and details drawer to drop down into Row 2 */
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-card {
+:is(#cartDrawer) .payment-methods-selector .payment-card {
   display: contents !important;
 }
 
 /* 1. Square Compact Button (Row 1 - Stays Fixed at Top) */
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-card-header {
+:is(#cartDrawer) .payment-methods-selector .payment-card-header {
   grid-row: 1 !important;
   display: flex !important;
   flex-direction: column !important;
@@ -303,7 +292,7 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
 }
 
 /* Hover effect */
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-card-header:hover {
+:is(#cartDrawer) .payment-methods-selector .payment-card-header:hover {
   transform: translateY(-2px) !important;
   background: rgba(41, 37, 37, 0.88) !important;
   border-color: rgba(255, 255, 255, 0.22) !important;
@@ -311,12 +300,12 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
 }
 
 /* Active / Click effect */
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-card-header:active {
+:is(#cartDrawer) .payment-methods-selector .payment-card-header:active {
   transform: translateY(0) scale(0.98) !important;
 }
 
 /* Icon Box inside square card */
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-icon-wrap {
+:is(#cartDrawer) .payment-methods-selector .payment-icon-wrap {
   width: 32px !important;
   height: 32px !important;
   border-radius: 9px !important;
@@ -329,21 +318,21 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   flex-shrink: 0 !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-icon-wrap svg {
+:is(#cartDrawer) .payment-methods-selector .payment-icon-wrap svg {
   width: 18px !important;
   height: 18px !important;
   stroke-width: 2 !important;
 }
 
 /* Method Titles */
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-info-title {
+:is(#cartDrawer) .payment-methods-selector .payment-info-title {
   margin: 0 !important;
   padding: 0 !important;
   text-align: center !important;
   width: 100% !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-info-title strong {
+:is(#cartDrawer) .payment-methods-selector .payment-info-title strong {
   font-size: 12.5px !important;
   font-weight: 750 !important;
   line-height: 1.3 !important;
@@ -368,7 +357,7 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
 }
 
 /* Micro-indicator Dot */
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .custom-radio {
+:is(#cartDrawer) .payment-methods-selector .custom-radio {
   position: absolute !important;
   top: 6px !important;
   inset-inline-end: 6px !important;
@@ -382,58 +371,55 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
 
 /* Method-specific brand accents & selected styles */
 /* Vodafone Cash */
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="vodafone"] .payment-icon-wrap {
+:is(#cartDrawer) .payment-card[data-pm-id*="vodafone"] .payment-icon-wrap {
   color: #ff334b !important;
   background: rgba(255, 51, 75, 0.1) !important;
 }
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="vodafone"].selected .payment-card-header,
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="vodafone"] .payment-card-header[aria-pressed="true"] {
+:is(#cartDrawer) .payment-card[data-pm-id*="vodafone"].selected .payment-card-header, :is(#cartDrawer) .payment-card[data-pm-id*="vodafone"] .payment-card-header[aria-pressed="true"] {
   border-color: #ff334b !important;
   background: linear-gradient(180deg, rgba(255, 51, 75, 0.16) 0%, rgba(31, 27, 27, 0.95) 100%) !important;
   box-shadow: 0 0 16px -2px rgba(255, 51, 75, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
   transform: translateY(-2px) !important;
 }
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="vodafone"].selected .custom-radio {
+:is(#cartDrawer) .payment-card[data-pm-id*="vodafone"].selected .custom-radio {
   background: #ff334b !important;
   box-shadow: 0 0 8px #ff334b !important;
 }
 
 /* InstaPay */
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="insta"] .payment-icon-wrap {
+:is(#cartDrawer) .payment-card[data-pm-id*="insta"] .payment-icon-wrap {
   color: #10b981 !important;
   background: rgba(16, 185, 129, 0.1) !important;
 }
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="insta"].selected .payment-card-header,
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="insta"] .payment-card-header[aria-pressed="true"] {
+:is(#cartDrawer) .payment-card[data-pm-id*="insta"].selected .payment-card-header, :is(#cartDrawer) .payment-card[data-pm-id*="insta"] .payment-card-header[aria-pressed="true"] {
   border-color: #10b981 !important;
   background: linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, rgba(31, 27, 27, 0.95) 100%) !important;
   box-shadow: 0 0 16px -2px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
   transform: translateY(-2px) !important;
 }
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="insta"].selected .custom-radio {
+:is(#cartDrawer) .payment-card[data-pm-id*="insta"].selected .custom-radio {
   background: #10b981 !important;
   box-shadow: 0 0 8px #10b981 !important;
 }
 
 /* Telda */
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="telda"] .payment-icon-wrap {
+:is(#cartDrawer) .payment-card[data-pm-id*="telda"] .payment-icon-wrap {
   color: #d4060a !important;
   background: rgba(212, 6, 10, 0.1) !important;
 }
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="telda"].selected .payment-card-header,
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="telda"] .payment-card-header[aria-pressed="true"] {
+:is(#cartDrawer) .payment-card[data-pm-id*="telda"].selected .payment-card-header, :is(#cartDrawer) .payment-card[data-pm-id*="telda"] .payment-card-header[aria-pressed="true"] {
   border-color: #d4060a !important;
   background: linear-gradient(180deg, rgba(212, 6, 10, 0.16) 0%, rgba(31, 27, 27, 0.95) 100%) !important;
   box-shadow: 0 0 16px -2px rgba(212, 6, 10, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
   transform: translateY(-2px) !important;
 }
-:is(#serviceDialog, #cartDrawer) .payment-card[data-pm-id*="telda"].selected .custom-radio {
+:is(#cartDrawer) .payment-card[data-pm-id*="telda"].selected .custom-radio {
   background: #d4060a !important;
   box-shadow: 0 0 8px #d4060a !important;
 }
 
 /* 2. Drop-Down Payment Details Drawer (Row 2 - Spans Full Width) */
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-details-drawer {
+:is(#cartDrawer) .payment-methods-selector .payment-details-drawer {
   grid-column: 1 / -1 !important;
   grid-row: 2 !important;
   display: none !important;
@@ -442,7 +428,7 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   margin-top: 6px !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .payment-methods-selector .payment-details-drawer.open {
+:is(#cartDrawer) .payment-methods-selector .payment-details-drawer.open {
   display: block !important;
   animation: paymentBoxSlideDown 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
 }
@@ -459,7 +445,7 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
 }
 
 /* Drawer Card Box Design */
-:is(#serviceDialog, #cartDrawer) .payment-drawer-card {
+:is(#cartDrawer) .payment-drawer-card {
   background: linear-gradient(180deg, rgba(33, 29, 29, 0.96) 0%, rgba(22, 19, 19, 0.98) 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 14px !important;
@@ -469,7 +455,7 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
 }
 
 /* Drawer Header Banner */
-:is(#serviceDialog, #cartDrawer) .drawer-header-banner {
+:is(#cartDrawer) .drawer-header-banner {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -479,7 +465,7 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   gap: 8px !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-header-title {
+:is(#cartDrawer) .drawer-header-title {
   display: flex !important;
   align-items: center !important;
   gap: 7px !important;
@@ -488,13 +474,13 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   color: var(--ink, #f1f5f9) !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-header-title svg {
+:is(#cartDrawer) .drawer-header-title svg {
   width: 16px !important;
   height: 16px !important;
   stroke: var(--accent, #e52d3f) !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-secure-pill {
+:is(#cartDrawer) .drawer-secure-pill {
   display: inline-flex !important;
   align-items: center !important;
   gap: 5px !important;
@@ -508,20 +494,20 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   white-space: nowrap !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-secure-pill svg {
+:is(#cartDrawer) .drawer-secure-pill svg {
   width: 12px !important;
   height: 12px !important;
 }
 
 /* Drawer Fields List */
-:is(#serviceDialog, #cartDrawer) .payment-drawer-content {
+:is(#cartDrawer) .payment-drawer-content {
   display: flex !important;
   flex-direction: column !important;
   gap: 8px !important;
   padding: 0 !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-field {
+:is(#cartDrawer) .drawer-field {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -533,14 +519,14 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   flex-wrap: wrap !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-field-info {
+:is(#cartDrawer) .drawer-field-info {
   display: flex !important;
   flex-direction: column !important;
   gap: 2px !important;
   min-width: 140px !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-label {
+:is(#cartDrawer) .drawer-label {
   display: flex !important;
   align-items: center !important;
   gap: 5px !important;
@@ -549,13 +535,13 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   color: var(--muted, #94a3b8) !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-label svg {
+:is(#cartDrawer) .drawer-label svg {
   width: 13px !important;
   height: 13px !important;
   stroke: var(--muted, #94a3b8) !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-val {
+:is(#cartDrawer) .drawer-val {
   font-size: 15px !important;
   font-weight: 800 !important;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
@@ -565,15 +551,14 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   text-align: right !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-val-text {
+:is(#cartDrawer) .drawer-val-text {
   font-size: 14px !important;
   font-weight: 750 !important;
   color: #fff !important;
 }
 
 /* Copy & Action Buttons */
-:is(#serviceDialog, #cartDrawer) .drawer-copy-btn,
-:is(#serviceDialog, #cartDrawer) .drawer-link-btn {
+:is(#cartDrawer) .drawer-copy-btn, :is(#cartDrawer) .drawer-link-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -592,25 +577,24 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   box-shadow: 0 2px 8px rgba(229, 45, 63, 0.3) !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-copy-btn:hover,
-:is(#serviceDialog, #cartDrawer) .drawer-link-btn:hover {
+:is(#cartDrawer) .drawer-copy-btn:hover, :is(#cartDrawer) .drawer-link-btn:hover {
   filter: brightness(1.15) !important;
   transform: translateY(-1px) scale(1.02) !important;
   box-shadow: 0 4px 12px rgba(229, 45, 63, 0.45) !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-copy-btn.copied {
+:is(#cartDrawer) .drawer-copy-btn.copied {
   background: #10b981 !important;
   box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4) !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-actions-row {
+:is(#cartDrawer) .drawer-actions-row {
   display: flex !important;
   gap: 8px !important;
 }
 
 /* Description / Instructions Note */
-:is(#serviceDialog, #cartDrawer) .drawer-desc {
+:is(#cartDrawer) .drawer-desc {
   display: flex !important;
   align-items: flex-start !important;
   gap: 8px !important;
@@ -624,7 +608,7 @@ body.mox-motion :is(.collections-section,.picks-section,.catalog-section,.trust-
   margin-top: 4px !important;
 }
 
-:is(#serviceDialog, #cartDrawer) .drawer-desc svg {
+:is(#cartDrawer) .drawer-desc svg {
   width: 14px !important;
   height: 14px !important;
   flex-shrink: 0 !important;

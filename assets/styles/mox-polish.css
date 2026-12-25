@@ -23,18 +23,9 @@ body.mox-motion .floating-whatsapp:hover { transform:translateY(-3px); box-shado
 body.mox-motion .floating-whatsapp:focus-visible { outline:3px solid #fff; outline-offset:3px; }
 
 /* ---------- Service dialog: readable offers on phones ---------- */
-.plan-selected-note { display:none; }
-body.mox-motion #serviceDialog .plan-option .plan-note:not(.out-of-stock) {
-  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden;
-}
 
 /* Step title is focused for screen readers after each step; no box around it. */
-#serviceStepLabel:focus { outline:none; }
 /* Service notes: one clean row with an open/close arrow, no leftover tint. */
-body.mox-motion #serviceNotes summary { background:transparent !important; list-style:none; display:flex; align-items:center; gap:8px; }
-body.mox-motion #serviceNotes summary::-webkit-details-marker { display:none; }
-body.mox-motion #serviceNotes summary::after { content:'⌄'; margin-inline-start:auto; font-size:18px; line-height:1; color:var(--accent-readable); transition:transform .2s ease; }
-body.mox-motion #serviceNotes details[open] summary::after { transform:rotate(180deg); }
 
 /* ---------- Discount code box (shown only when the owner has active codes) ---------- */
 .promo-box[hidden] { display:none !important; }
@@ -50,8 +41,6 @@ body.mox-motion #serviceNotes details[open] summary::after { transform:rotate(18
 html[data-theme="light"] .promo-status[data-state="ok"] { color:#0f7a3d; }
 #cartDrawer:not([data-step="3"]) #cartPromoBox { display:none !important; }
 #cartPromoBox { margin:0 0 10px; }
-body.mox-motion .promo-total-row strong { color:#3ddc84 !important; }
-html[data-theme="light"] body.mox-motion .promo-total-row strong { color:#0f7a3d !important; }
 
 /* ---------- Desktop ---------- */
 @media (min-width:781px) {
@@ -100,19 +89,9 @@ html[data-theme="light"] body.mox-motion .promo-total-row strong { color:#0f7a3d
   body.mox-motion #catalog > #discoveryPlay { order:10; margin-top:14px; }
 
   /* Three readable offer cards per row; the chosen offer's full note shows below. */
-  body.mox-motion #serviceDialog .plan-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
-  body.mox-motion #serviceDialog .plan-option { min-height:124px; }
-  body.mox-motion #serviceDialog .plan-option .plan-note:not(.out-of-stock) { font-size:10.5px; line-height:1.45; -webkit-line-clamp:2; line-clamp:2; }
-  .plan-selected-note:not([hidden]) {
-    display:block; margin:10px 0 0; padding:10px 12px; border-radius:12px;
-    border:1px solid var(--line); background:#ff3d410f; color:var(--ink); font-size:13px; line-height:1.6;
-  }
 
   /* WhatsApp button sits above the bottom bar and never covers prices for long. */
   body.mox-motion .floating-whatsapp { width:50px; height:50px; inset-inline-end:12px; bottom:calc(84px + env(safe-area-inset-bottom)); }
   body.mox-motion .floating-whatsapp .wa-glyph { width:26px; height:26px; }
   body.mox-motion .floating-whatsapp > span { display:none; }
-}
-@media (max-width:359px) {
-  body.mox-motion #serviceDialog .plan-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
 }

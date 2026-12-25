@@ -89,7 +89,7 @@
 
 ### 3. المصادقة الآمنة وحماية الإدارة (Authentication & RBAC)
 - **دخول المشرفين عبر حساب Google**:
-  - يتم التحقق من البريد الإلكتروني عبر القائمة البيضاء (`MoxConfig.AUTHORIZED_ADMINS` أو مجموعة `users` في Firestore).
+  - يتم التحقق من البريد الإلكتروني عبر القائمة البيضاء (مجموعة `users` في Firestore وقواعد `firestore.rules`).
   - يُحظر أي بريد غير معتمد فورًا ويتم تسجيل خروجه لمنع الوصول.
 - **نظام الصلاحيات المتعدد (RBAC)**:
   - **المالك (Owner)**: تحكم شامل، إدارة المدفوعات، إعدادات المتجر، نشر التعديلات على GitHub، ومسح السجلات.
@@ -168,15 +168,8 @@
 ## 👨‍💻 دليل المطوّرين (Developer Maintenance)
 
 ### إضافة مشرف جديد معتمد
-في ملف `js/config.js`، أضف البريد الإلكتروني للمشرف في مصفوفة `AUTHORIZED_ADMINS`:
-```javascript
-AUTHORIZED_ADMINS: [
-  { email: 'owner@example.com', role: 'owner' },
-  { email: 'editor@example.com', role: 'editor' },
-  { email: 'viewer@example.com', role: 'viewer' }
-]
-```
-أو أضف مستندًا في مجموعة `users` في Firestore باسم بريده الإلكتروني مع حقل `role`.
+أضف مستندًا في مجموعة `users` في Firestore باسم بريده الإلكتروني (حروف صغيرة) مع حقل `role` (`owner` أو `editor` أو `viewer`). ده اللي بيدّيه الصلاحية الفعلية.
+ولإظهار زر الإدارة فورًا، ممكن تضيف SHA-256 لبريده في `ADMIN_EMAIL_HASHES` داخل `js/config.js`. الدخول بحساب Google فقط، ومفيش رمز مرور.
 
 ### إضافة أو تعديل خدمة برمجياً
 في ملف `assets/catalog.js`، أضف كائن الخدمة في مصفوفة `services`:

@@ -1,6 +1,6 @@
 window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T00:29:57.487Z",
+  "updatedAt": "2026-12-25T00:57:25.764Z",
   "settings": {
     "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
@@ -24,7 +24,21 @@ window.MOX_CATALOG = {
       "",
       ""
     ],
-    "content": {}
+    "content": {},
+    "sectionOrder": [
+      "home",
+      "picks",
+      "catalog",
+      "trust",
+      "how",
+      "payments",
+      "testimonials",
+      "faq",
+      "collections"
+    ],
+    "sectionVisibility": {
+      "collections": false
+    }
   },
   "categories": [
     {

@@ -1,0 +1,19 @@
+# Project files that visitors have no reason to download. The site needs only
+# index.html, 404.html, app.js, style.css, assets, js, services, api and server.
+/tests
+/tools
+/qa
+/*.md
+/*.zip
+/*.bat
+/*.ps1
+/unauth_admin_attempt.png
+/test_*.js
+/validate_all.js
+/firestore.rules
+/firebase.json
+/.firebaserc
+/_headers
+/assets/brands/README.md
+/assets/services-glass-v2/*.md
+/assets/services-glass-v2/prompts.json

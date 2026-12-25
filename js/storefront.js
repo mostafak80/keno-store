@@ -39,13 +39,17 @@
     if (resultsScrollFrame !== null) cancelAnimationFrame(resultsScrollFrame);
     resultsScrollFrame = requestAnimationFrame(() => {
       resultsScrollFrame = null;
-      const target = $('resultsTitle')?.closest('.results-meta') || $('serviceGrid');
+      // Sticky chips stay above the results; on short screens they scroll away, so land on them instead.
+      const tabs = $('categoryTabs'), sticky = tabs?.getClientRects().length && getComputedStyle(tabs).position === 'sticky';
+      const results = $('serviceGrid')?.classList.contains('mx-shelves') ? $('serviceGrid') : $('resultsTitle')?.closest('.results-meta');
+      const target = tabs?.getClientRects().length && !sticky ? tabs : results;
+      const chips = sticky ? tabs.getBoundingClientRect().height : 0;
       if (!target || !target.getClientRects().length) return;
       const header = document.querySelector('.site-header');
       const headerStyle = header && getComputedStyle(header);
       const stickyHeight = headerStyle && ['sticky', 'fixed'].includes(headerStyle.position)
         ? header.getBoundingClientRect().height + Math.max(0, parseFloat(headerStyle.top) || 0) : 0;
-      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - stickyHeight - 16);
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - stickyHeight - chips - 6);
       const noMotion = reduced.matches || document.body.classList.contains('kd-no-animations') ||
         document.body.classList.contains('kd-m-no-animations');
       if (noMotion) {
@@ -121,7 +125,7 @@
     if ($('picks')) $('picks').hidden = picks.length === 0;
     if ($('picksGrid')) $('picksGrid').innerHTML = picks.map(({service: s, plan: p}) => {
       const category = data.categories.find(c => c.id === s.category);
-      const imgSrc = s.image || root.MoxServiceArt?.desktop(s.id) || '';
+      const imgSrc = s.mobileImage || s.image || root.MoxServiceArt?.mobile(s.id) || '';
       const image = imgSrc ? `<img src="${esc(imgSrc)}" alt="" loading="lazy" decoding="async">` : '';
       return `<button type="button" class="pick-card" data-open-service="${esc(s.id)}" data-plan="${esc(p.id)}" aria-label="${esc(`${s.name}، ${p.label}، ${money(p.price)} جنيه`)}">
         <span class="pick-art">${image || `<strong dir="auto">${esc(s.mark || s.name)}</strong>${icon(s.icon)}`}</span>
@@ -170,8 +174,20 @@
     input.focus({ preventScroll: true });
     document.querySelectorAll('[data-collection]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.collection === collection)));
   }
+  /** The category chips stick right under the header, whatever its height is. */
+  function trackHeader() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    const update = () => document.documentElement.style.setProperty('--mx-header-h', `${Math.round(header.getBoundingClientRect().height)}px`);
+    update();
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(header);
+  }
   document.addEventListener('DOMContentLoaded', () => {
     updateMotion();
+    trackHeader();
+    document.addEventListener('click', event => {
+      if (event.target.closest('[data-jump-categories]')) scrollToServices();
+    });
     reduced.addEventListener?.('change', updateMotion);
     $('discoverySearchForm')?.addEventListener('submit', event => {
       event.preventDefault();

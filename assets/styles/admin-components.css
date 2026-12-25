@@ -2436,3 +2436,8 @@
     padding: 16px 12px;
   }
 }
+
+.order-price-alert { display:block; margin-top:6px; padding:6px 8px; max-width:220px; border:1px solid #f59e0b; border-radius:8px; background:#f59e0b1f; color:#fcd34d; font-size:.75rem; font-weight:700; line-height:1.6; }
+html[data-theme="light"] .order-price-alert { background:#fff4d6; color:#7a4b00; }
+.preview-image-error { margin:0; padding:18px 10px; text-align:center; color:#fcd34d; font-weight:700; font-size:.8rem; }
+html[data-theme="light"] .preview-image-error { color:#7a4b00; }
