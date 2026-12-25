@@ -22,14 +22,6 @@
     imageFit: 'cover', showWordmark: true,
   };
 
-  const COLOR_PRESETS = {
-    dark:     { accentColor:'#ff3d41', bgColor:'#131111', cardBgColor:'#1e1b1b', inkColor:'#f7f6f2', navBgColor:'#0f0d0d', headerBgColor:'#131111' },
-    midnight: { accentColor:'#fde8e9', bgColor:'#0a0909', cardBgColor:'#161313', inkColor:'#f8b9bb', navBgColor:'#080808', headerBgColor:'#0a0909' },
-    light:    { accentColor:'#2563eb', bgColor:'#f4f4f6', cardBgColor:'#ffffff', inkColor:'#1e1a1a', navBgColor:'#f4f4f6', headerBgColor:'#ffffff' },
-    vibrant:  { accentColor:'#f94043', bgColor:'#1f0505', cardBgColor:'#2e0909', inkColor:'#fde8e9', navBgColor:'#120203', headerBgColor:'#1f0505' },
-    forest:   { accentColor:'#34d399', bgColor:'#0a1a0e', cardBgColor:'#112016', inkColor:'#ecfdf5', navBgColor:'#07120a', headerBgColor:'#0a1a0e' },
-  };
-
   let current = { ...DEFAULTS };
 
   function loadLocal() {
@@ -84,151 +76,43 @@
     body.classList.toggle('kd-m-hide-wordmark', !current.showWordmark);
   }
 
-  function scaleLabel(v) {
-    var m = {1:'أصغر (1)',2:'صغير (2)',3:'أصغر من المتوسط (3)',4:'قريب من المتوسط (4)',5:'متناسق (5)',6:'متوسط (6)',7:'متوسط كبير (7)',8:'كبير (8)',9:'كبير جداً (9)',10:'أكبر (10)'};
-    return m[v] || v + '/10';
-  }
-  function fontScaleLabel(v) {
-    if (v <= 90) return 'أصغر (' + v + '%)';
-    if (v >= 115) return 'أكبر (' + v + '%)';
-    return 'طبيعي (' + v + '%)';
-  }
+  // Admin controls: only what changes the current phone design.
+  var CHECKS = [['mdShowArtwork','showArtwork'],['mdShowPrice','showPrice'],['mdShowPlanArt','showPlanArt'],['mdShowSearch','showSearch'],['mdShowCategoryFilter','showCategoryFilter'],['mdAnimationsEnabled','animationsEnabled']];
+  function byId(id){ return document.getElementById(id); }
 
   function syncForm() {
-    function $(id){ return document.getElementById(id); }
-    var s = current;
-    document.querySelectorAll('.md-layout-card').forEach(function(el){
-      var a = el.dataset.mdLayout === s.layout;
-      el.classList.toggle('md-layout-active', a);
-      el.style.border = a ? '2px solid var(--accent,#ff3d41)' : '2px solid var(--line,#ffffff20)';
-      el.style.background = a ? 'rgba(255, 61, 65,0.08)' : 'transparent';
-      var r = el.querySelector('input[type=radio]'); if(r) r.checked = a;
-    });
-    var cs = $('mdColsSection');
-    if(cs) cs.style.display = s.layout === 'vertical' ? 'none' : 'block';
-    document.querySelectorAll('.md-cols-btn').forEach(function(btn){
-      var a = parseInt(btn.dataset.mdCols, 10) === s.columns;
-      btn.classList.toggle('md-cols-active', a);
-      btn.style.border = a ? '2px solid var(--accent,#ff3d41)' : '2px solid var(--line,#ffffff20)';
-      btn.style.background = a ? 'rgba(255, 61, 65,0.12)' : 'transparent';
-      btn.style.color = a ? 'var(--accent,#ff3d41)' : 'var(--ink,#f7f6f2)';
-    });
-    if($('mdCardScale')) $('mdCardScale').value = s.cardScale;
-    if($('mdScaleLabel')) $('mdScaleLabel').textContent = scaleLabel(s.cardScale);
-    if($('mdGap')) $('mdGap').value = s.gap;
-    if($('mdGapLabel')) $('mdGapLabel').textContent = s.gap + 'px';
-    if($('mdFontScale')) $('mdFontScale').value = s.fontScale;
-    if($('mdFontScaleLabel')) $('mdFontScaleLabel').textContent = fontScaleLabel(s.fontScale);
-    if($('mdCardRadius')) $('mdCardRadius').value = s.cardRadius;
-    if($('mdCardRadiusLabel')) $('mdCardRadiusLabel').textContent = s.cardRadius + 'px';
-    [['mdShowDesc','showDesc'],['mdShowCategory','showCategory'],['mdShowArtwork','showArtwork'],['mdShowPrice','showPrice'],['mdShowOrderBtn','showOrderBtn'],['mdShowSearch','showSearch'],['mdShowCategoryFilter','showCategoryFilter'],['mdAnimationsEnabled','animationsEnabled'],['mdShowJourneySteps','showJourneySteps'],['mdCollapseNotes','collapseNotes'],['mdShowPlanArt','showPlanArt']].forEach(function(p){
-      var el = $(p[0]); if(el) el.checked = !!s[p[1]];
-    });
-    if($('mdImageFit')) $('mdImageFit').value = s.imageFit || 'cover';
-    [['mdAccentColor','mdAccentColorText','accentColor'],['mdBgColor','mdBgColorText','bgColor'],['mdCardBgColor','mdCardBgColorText','cardBgColor'],['mdInkColor','mdInkColorText','inkColor'],['mdNavBgColor','mdNavBgColorText','navBgColor'],['mdHeaderBgColor','mdHeaderBgColorText','headerBgColor']].forEach(function(p){
-      var v = (s[p[2]] || '#000000').slice(0,7);
-      if($(p[0])) $(p[0]).value = v;
-      if($(p[1])) $(p[1]).value = v;
-    });
-    document.querySelectorAll('.md-font-card').forEach(function(el){
-      var a = el.dataset.mdFont === s.fontFamily;
-      el.classList.toggle('md-font-active', a);
-      el.style.border = a ? '2px solid var(--accent,#ff3d41)' : '2px solid var(--line,#ffffff20)';
-      el.style.background = a ? 'rgba(255, 61, 65,0.08)' : 'transparent';
-      var r = el.querySelector('input[type=radio]'); if(r) r.checked = a;
-    });
+    byId('mdFontScale').value = current.fontScale;
+    byId('mdFontScaleLabel').textContent = current.fontScale;
+    byId('mdImageFit').value = current.imageFit || 'cover';
+    CHECKS.forEach(function(p){ byId(p[0]).checked = current[p[1]] !== false; });
   }
 
   function liveApply(partial) {
     applySettings(Object.assign({}, current, partial));
   }
 
+  async function publish(){
+    var msg = byId('mobileDesignSaveMsg'), btn = byId('mobileDesignSaveBtn');
+    btn.disabled = true; msg.hidden = false; msg.classList.remove('is-error'); msg.textContent = 'جاري الحفظ…';
+    saveLocal(current);
+    var ok = await saveToFirestore(current);
+    msg.textContent = ok ? 'شكل الموبايل اتنشر وظهر للعملاء.' : 'التصميم اتحفظ على جهازك بس. راجع الإنترنت وحاول تاني.';
+    msg.classList.toggle('is-error', !ok);
+    btn.disabled = false;
+  }
+
   function wireControls() {
-    function $(id){ return document.getElementById(id); }
-    document.querySelectorAll('.md-layout-card').forEach(function(el){
-      el.addEventListener('click', function(){ liveApply({ layout: el.dataset.mdLayout }); syncForm(); });
+    byId('mdFontScale').addEventListener('input', function(e){ byId('mdFontScaleLabel').textContent = e.target.value; liveApply({ fontScale: Number(e.target.value) }); });
+    byId('mdImageFit').addEventListener('change', function(e){ liveApply({ imageFit: e.target.value }); });
+    CHECKS.forEach(function(p){ byId(p[0]).addEventListener('change', function(e){ liveApply({ [p[1]]: e.target.checked }); }); });
+    byId('mobileDesignSaveBtn').addEventListener('click', publish);
+    byId('mobileDesignResetBtn').addEventListener('click', async function(){
+      if (!await root.confirmAdminAction('ترجّع شكل الموبايل الأصلي؟', 'إعدادات الموبايل هترجع زي ما كانت، وهتتنشر للعملاء على طول.', 'رجّع الأصلي')) return;
+      applySettings(DEFAULTS); syncForm(); await publish();
     });
-    document.querySelectorAll('.md-cols-btn').forEach(function(btn){
-      btn.addEventListener('click', function(){ liveApply({ columns: parseInt(btn.dataset.mdCols, 10) }); syncForm(); });
-    });
-    function wireRange(inputId, labelId, key, labelFn) {
-      var input = $(inputId); if(!input) return;
-      input.addEventListener('input', function(){
-        var val = Number(input.value);
-        var lbl = $(labelId); if(lbl) lbl.textContent = labelFn ? labelFn(val) : val;
-        liveApply({ [key]: val });
-      });
-    }
-    wireRange('mdCardScale','mdScaleLabel','cardScale', scaleLabel);
-    wireRange('mdGap','mdGapLabel','gap', function(v){ return v+'px'; });
-    wireRange('mdFontScale','mdFontScaleLabel','fontScale', fontScaleLabel);
-    wireRange('mdCardRadius','mdCardRadiusLabel','cardRadius', function(v){ return v+'px'; });
-    [['mdShowDesc','showDesc'],['mdShowCategory','showCategory'],['mdShowArtwork','showArtwork'],['mdShowPrice','showPrice'],['mdShowOrderBtn','showOrderBtn'],['mdShowSearch','showSearch'],['mdShowCategoryFilter','showCategoryFilter'],['mdAnimationsEnabled','animationsEnabled'],['mdShowJourneySteps','showJourneySteps'],['mdCollapseNotes','collapseNotes'],['mdShowPlanArt','showPlanArt']].forEach(function(p){
-      var el = $(p[0]);
-      if(el) el.addEventListener('change', function(e){ liveApply({ [p[1]]: e.target.checked }); });
-    });
-    var fitEl = $('mdImageFit');
-    if(fitEl) fitEl.addEventListener('change', function(e){ liveApply({ imageFit: e.target.value }); });
-    function wireColor(colorId, textId, key){
-      var ci = $(colorId), ti = $(textId); if(!ci||!ti) return;
-      ci.addEventListener('input', function(){ ti.value = ci.value; liveApply({ [key]: ci.value }); });
-      ti.addEventListener('input', function(){
-        var v = ti.value.trim();
-        if(/^#[0-9a-fA-F]{6}$/.test(v)){ ci.value = v; liveApply({ [key]: v }); }
-      });
-    }
-    wireColor('mdAccentColor','mdAccentColorText','accentColor');
-    wireColor('mdBgColor','mdBgColorText','bgColor');
-    wireColor('mdCardBgColor','mdCardBgColorText','cardBgColor');
-    wireColor('mdInkColor','mdInkColorText','inkColor');
-    wireColor('mdNavBgColor','mdNavBgColorText','navBgColor');
-    wireColor('mdHeaderBgColor','mdHeaderBgColorText','headerBgColor');
-    document.querySelectorAll('.md-color-preset').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var p = COLOR_PRESETS[btn.dataset.mdPreset];
-        if(p){ liveApply(p); syncForm(); }
-      });
-    });
-    document.querySelectorAll('.md-font-card').forEach(function(el){
-      el.addEventListener('click', function(){ liveApply({ fontFamily: el.dataset.mdFont }); syncForm(); });
-    });
-    function wirePreview(id){
-      var btn = document.getElementById(id); if(!btn) return;
-      btn.addEventListener('click', function(){
-        var url = window.location.href.split('#')[0];
-        var w = 420, h = 820;
-        var left = Math.max(0, (screen.width - w) / 2);
-        var top  = Math.max(0, (screen.height - h) / 2);
-        window.open(url, 'mox_mobile_preview',
-          'width=' + w + ',height=' + h +
-          ',left=' + left + ',top=' + top +
-          ',scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no'
-        );
-      });
-    }
-    wirePreview('mobilePreviewToggleBtn');
-    wirePreview('mobilePreviewToggleBtn2');
-    async function doSave(){
-      var msg = $('mobileDesignSaveMsg');
-      var btns = ['mobileDesignSaveBtn','mobileDesignSaveBtn2'].map(function(id){ return $(id); }).filter(Boolean);
-      btns.forEach(function(b){ b.disabled=true; b.innerHTML='<i data-icon="loader"></i> جارٍ الحفظ…'; });
-      if(root.Icons && root.Icons.hydrate) root.Icons.hydrate();
-      saveLocal(current);
-      var ok = await saveToFirestore(current);
-      var text = ok ? '✅ تم نشر تصميم الموبايل. يظهر بعد تحديث الصفحة.' : '⚠️ محفوظ على هذا الجهاز فقط. لم تؤكد السحابة الحفظ؛ تحقق من الاتصال وصلاحية حسابك ثم أعد المحاولة.';
-      var cls = ok ? 'admin-message success-message' : 'admin-message warning-message';
-      if(msg){ msg.hidden=false; msg.className=cls; msg.textContent=text; setTimeout(function(){ msg.hidden=true; }, 5000); }
-      btns.forEach(function(b){ b.disabled=false; b.innerHTML='<i data-icon="save"></i> حفظ ونشر تصميم الموبايل'; });
-      if(root.Icons && root.Icons.hydrate) root.Icons.hydrate();
-    }
-    ['mobileDesignSaveBtn','mobileDesignSaveBtn2'].forEach(function(id){
-      var btn = $(id); if(btn) btn.addEventListener('click', doSave);
-    });
-    var resetBtn = $('mobileDesignResetBtn');
-    if(resetBtn) resetBtn.addEventListener('click', function(){
-      if(confirm('سيتم استعادة الإعدادات الافتراضية لشكل الموبايل. هل تريد المتابعة؟')){
-        applySettings(Object.assign({}, DEFAULTS)); syncForm(); saveLocal(current);
-      }
+    byId('mobilePreviewToggleBtn').addEventListener('click', function(){
+      saveLocal(current); // The preview window reads the settings saved on this device.
+      window.open(location.href.split('#')[0], 'mox_mobile_preview', 'width=420,height=820,scrollbars=yes,resizable=yes');
     });
   }
 
@@ -244,13 +128,17 @@
     injectMobileCss();
     var local = loadLocal();
     applySettings(local || DEFAULTS);
+    if (root.name === 'mox_mobile_preview' && local) return; // The admin's preview window shows the unpublished settings.
     try { var remote = await loadFromFirestore(); if(remote){ applySettings(remote); saveLocal(remote); } } catch(_){}
   }
 
   root.initMobileDesignPanel = function(){
-    if(!document.getElementById('adminMobileDesign')) return;
-    syncForm(); wireControls();
-    if(root.Icons && root.Icons.hydrate) root.Icons.hydrate();
+    var card = byId('mobileDesignCard');
+    if(!card) return;
+    syncForm();
+    if(card.dataset.ready) return;
+    card.dataset.ready = '1';
+    wireControls();
   };
 
   root.MoxMobileDesign = { init: init, applySettings: applySettings, current: function(){ return Object.assign({}, current); } };

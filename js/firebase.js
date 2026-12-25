@@ -350,15 +350,18 @@
           }, err => {
             console.error('Firestore snapshot listener error:', err);
             if (onError) onError(err);
-            if (root.MoxOrderStore) {
-              root.MoxOrderStore.getOrders().then(onUpdate);
-            }
           });
 
           return unsubscribe;
         } catch (err) {
-          console.warn('Real-time query failed, loading local orders:', err);
+          console.warn('Real-time query failed:', err);
+          if (onError) onError(err);
+          return () => {};
         }
+      }
+      if (this.isConfigured()) {
+        if (onError) onError(new Error('السحابة غير متصلة.'));
+        return () => {};
       }
 
       // Offline / Local Mode Fallback

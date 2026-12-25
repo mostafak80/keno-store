@@ -57,7 +57,7 @@ function visitorVocabulary() {
   const words = new Set(code.match(/[A-Za-z_][\w-]*/g));
   // Classes assembled in code, such as `tone-${color}` or 'cols-' + n.
   const prefixes = [...new Set([...code.matchAll(/([A-Za-z][\w-]*-)(?:\$\{|['"`]\s*\+)/g)].map(m => m[1]))].filter(p => p.length > 2);
-  const adminOnly = /^(?:admin|editor|design-|md-|texts?-admin|featured-(?:editor|preview)|stat-)/;
+  const adminOnly = /^(?:admin|editor|design-|md-|texts?-admin|featured-(?:editor|preview)|stat-|receipt-(?:dialog|viewer)|order-(?:details|modal)-)/;
   return name => !adminOnly.test(name) && (words.has(name) || prefixes.some(p => name.startsWith(p)));
 }
 function visitorCss(css) {

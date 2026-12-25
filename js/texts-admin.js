@@ -116,26 +116,25 @@
 
   // Section categories definitions
   const CATEGORIES = [
-    { id: 'all', icon: '🌟', label: 'الكل (جميع النصوص)' },
-    { id: 'basic', icon: '⚙️', label: 'البيانات الأساسية' },
-    { id: 'header', icon: '📌', label: 'الشريط الإعلاني والهيدر' },
-    { id: 'hero', icon: '🏠', label: 'الهيرو ومقدمة المتجر' },
-    { id: 'collections', icon: '📦', label: 'الأقسام والمختارات' },
-    { id: 'catalog', icon: '🔍', label: 'الكتالوج والبحث' },
-    { id: 'how', icon: '📋', label: 'خطوات الطلب (١، ٢، ٣)' },
-    { id: 'payments', icon: '💳', label: 'طرق ووسائل الدفع' },
-    { id: 'cart', icon: '🛒', label: 'سلة الطلبات والدفع' },
-    { id: 'dialog', icon: '🪟', label: 'تفاصيل الخدمة والعروض' },
-    { id: 'trust', icon: '🛡️', label: 'شارات الثقة والضمان' },
-    { id: 'testimonials', icon: '💬', label: 'آراء العملاء' },
-    { id: 'faq', icon: '❓', label: 'الأسئلة الشائعة' },
-    { id: 'footer', icon: '🔻', label: 'الفوتر وحقوق النشر' },
-    { id: 'misc', icon: '📱', label: 'عناصر وتنبيهات أخرى' }
+    { id: 'all', label: 'الكل' },
+    { id: 'basic', label: 'البيانات الأساسية' },
+    { id: 'header', label: 'أعلى الموقع' },
+    { id: 'hero', label: 'أول الصفحة' },
+    { id: 'collections', label: 'الأقسام والمختارات' },
+    { id: 'catalog', label: 'الخدمات والبحث' },
+    { id: 'how', label: 'خطوات الطلب' },
+    { id: 'payments', label: 'طرق الدفع' },
+    { id: 'cart', label: 'السلة' },
+    { id: 'dialog', label: 'صفحة الخدمة' },
+    { id: 'testimonials', label: 'تقييمات العملاء' },
+    { id: 'faq', label: 'الأسئلة الشائعة' },
+    { id: 'nav', label: 'قائمة الموبايل' },
+    { id: 'footer', label: 'آخر الصفحة' },
+    { id: 'misc', label: 'كلام تاني' },
   ];
 
   let currentCategory = 'all';
   let searchQuery = '';
-  let isInitialized = false;
 
   /**
    * Smartly determine friendly Arabic label and location for any copy item
@@ -186,7 +185,6 @@
 
     renderPanelStructure();
     populateCards();
-    isInitialized = true;
   }
 
   /**
@@ -199,59 +197,30 @@
     panel.dataset.structured = 'true';
     panel.innerHTML = `
       <div class="texts-admin-wrapper">
-
-        <!-- Top Header & Banner -->
-        <div class="texts-header-panel">
-          <div class="texts-header-top">
-            <div class="texts-header-title-box">
-              <div class="texts-header-icon-badge">✍️</div>
-              <div>
-                <h3 class="texts-header-title">إدارة وتعديل كل نصوص وكلمات الموقع</h3>
-                <p class="texts-header-subtitle">تحكم كامل في كل كلمة وجملة وعنوان يظهر للعملاء في أي مكان بالمتجر بسهولة واحترافية وبدون أي كود برمجي. التعديلات تظهر فوراً.</p>
-              </div>
-            </div>
-            <div class="texts-header-actions">
-              <button type="button" class="button button-outline small" id="textsResetAllBtn" title="استعادة كل النصوص الافتراضية الأصلية">
-                <i data-icon="rotate-ccw"></i>
-                <span>استعادة الكل للأصل</span>
-              </button>
-              <button type="button" class="button button-red" id="textsSaveAllBtn">
-                <i data-icon="save"></i>
-                <span>💾 حفظ كل النصوص</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="texts-stats-bar">
-            <span class="texts-stat-chip accent" id="textsTotalBadge">📊 جاري التحميل...</span>
-            <span class="texts-stat-chip success" id="textsModifiedBadge">🟢 التعديلات فورية</span>
-            <span class="texts-stat-chip" id="textsAutoSaveBadge">⚡ متصل بالمسودة تلقائياً</span>
+        <div class="admin-toolbar">
+          <label class="search-field">
+            <i data-icon="search"></i>
+            <input type="search" id="textsLiveSearchInput" placeholder="اكتب أي كلمة من الموقع عشان تلاقيها..." autocomplete="off" aria-label="بحث في نصوص الموقع">
+          </label>
+          <div class="button-row">
+            <button type="button" class="admin-btn" id="textsResetAllBtn"><i data-icon="rotate-ccw"></i><span>رجّع الكلام الأصلي</span></button>
+            <button type="button" class="admin-btn admin-btn-primary" id="textsSaveAllBtn"><i data-icon="save"></i><span>حفظ في المسودة</span></button>
           </div>
         </div>
 
-        <div id="textsNotificationMsg" class="admin-message" hidden></div>
+        <p id="textsNotificationMsg" class="admin-inline-status" role="status" hidden></p>
 
-        <!-- Sticky Search & Filter Toolbar -->
         <div class="texts-controls-bar">
-          <div class="texts-search-row">
-            <div class="texts-search-wrap">
-              <span class="texts-search-icon">🔍</span>
-              <input type="search" id="textsLiveSearchInput" class="texts-search-input" placeholder="ابحث عن أي كلمة أو عبارة لتعديلها فوراً (مثال: اشحن، واتساب، فوري، عرض)..." autocomplete="off">
-              <button type="button" id="textsClearSearchBtn" class="texts-search-clear" title="مسح البحث">✕</button>
-            </div>
-            <span class="texts-search-count" id="textsResultsCount">عرض الكل</span>
-          </div>
-
           <!-- Category Pills -->
           <div class="texts-pills-scroll" id="textsCategoryPills">
             ${CATEGORIES.map(cat => `
               <button type="button" class="texts-pill-btn ${cat.id === 'all' ? 'active' : ''}" data-cat-id="${cat.id}">
-                <span>${cat.icon}</span>
                 <span>${cat.label}</span>
                 <span class="texts-pill-count" id="pillCount_${cat.id}">0</span>
               </button>
             `).join('')}
           </div>
+          <p class="admin-muted" id="textsResultsCount"></p>
         </div>
 
         <!-- Cards List Container -->
@@ -271,7 +240,6 @@
    */
   function bindControls() {
     const searchInput = $('textsLiveSearchInput');
-    const clearBtn = $('textsClearSearchBtn');
     const pills = document.querySelectorAll('.texts-pill-btn');
     const saveBtn = $('textsSaveAllBtn');
     const resetBtn = $('textsResetAllBtn');
@@ -279,17 +247,6 @@
     if (searchInput) {
       searchInput.addEventListener('input', () => {
         searchQuery = searchInput.value.trim().toLowerCase();
-        if (clearBtn) clearBtn.style.display = searchQuery ? 'block' : 'none';
-        populateCards();
-      });
-    }
-
-    if (clearBtn && searchInput) {
-      clearBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        searchQuery = '';
-        clearBtn.style.display = 'none';
-        searchInput.focus();
         populateCards();
       });
     }
@@ -310,8 +267,8 @@
     }
 
     if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        if (confirm('هل أنت متأكد من رغبتك في استعادة جميع نصوص الموقع إلى القيم الافتراضية الأصلية؟')) {
+      resetBtn.addEventListener('click', async () => {
+        if (await root.confirmAdminAction('ترجّع كل الكلام الأصلي؟', 'كل كلمة عدّلتها في الموقع هترجع زي ما كانت في المسودة. اسم المتجر وأرقام التواصل مش هتتغير.', 'رجّع الأصلي')) {
           resetAllTexts();
         }
       });
@@ -329,6 +286,8 @@
     return {};
   }
 
+  const publishedSettings = () => root.getAdminPublished?.()?.settings || {};
+
   /**
    * Populate text editing cards
    */
@@ -343,16 +302,17 @@
     // Build all editable items list
     const allItems = [];
 
-    // 1. Basic Store Settings core texts
+    // 1. Store details. Their "original" is what customers see now, so restoring never brings back an old value.
+    const published = publishedSettings();
     const basicFields = [
-      { key: 'setting_storeName', prop: 'storeName', label: 'اسم المتجر الرسمي', loc: 'شريط التنقل والفوتر وعنوان الصفحة', section: 'basic', val: settings.storeName || 'MOX STORE', original: 'MOX STORE' },
-      { key: 'setting_tagline', prop: 'tagline', label: 'الجملة التعريفية للمتجر (Tagline)', loc: 'الترويسة ومحركات البحث SEO', section: 'basic', val: settings.tagline || 'متجرك الأول لشحن الألعاب والاشتراكات الرقمية', original: 'متجرك الأول لشحن الألعاب والاشتراكات الرقمية' },
-      { key: 'setting_announcement', prop: 'announcement', label: 'نص الشريط الإعلاني الترويجي المتحرك', loc: 'أعلى شريط في المتجر (Announcement Bar)', section: 'basic', val: settings.announcement || 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: MOX10', original: 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: MOX10' },
-      { key: 'setting_workingHours', prop: 'workingHours', label: 'مواعيد العمل والدعم الفني', loc: 'الشريط الإعلاني والفوتر', section: 'basic', val: settings.workingHours || 'متاحون يوميًا من 10 ص حتى 2 ص', original: 'متاحون يوميًا من 10 ص حتى 2 ص' },
-      { key: 'setting_whatsapp', prop: 'whatsapp', label: 'رقم واتساب المعتمد للطلبات والدعم', loc: 'إرسال الفواتير وأزرار التواصل', section: 'basic', val: settings.whatsapp || '01553881311', original: '01553881311' },
-      { key: 'setting_paymentPhone', prop: 'paymentPhone', label: 'رقم محفظة فودافون كاش لتحويل الأموال', loc: 'قسم الدفع ونافذة إتمام الطلب', section: 'basic', val: settings.paymentPhone || '01064870491', original: '01064870491' },
-      { key: 'setting_instapay', prop: 'instapay', label: 'عنوان / حساب إنستاباي InstaPay', loc: 'طرق الدفع ونافذة الطلب', section: 'basic', val: settings.instapay || 'mostafakhamis80@instapay', original: 'mostafakhamis80@instapay' }
-    ];
+      { prop: 'storeName', label: 'اسم المتجر', loc: 'أعلى وآخر الموقع وعنوان الصفحة' },
+      { prop: 'tagline', label: 'الجملة التعريفية', loc: 'آخر الصفحة ونتايج جوجل' },
+      { prop: 'announcement', label: 'الشريط الإعلاني', loc: 'أول سطر في الموقع' },
+      { prop: 'workingHours', label: 'مواعيد العمل', loc: 'الشريط الإعلاني وآخر الصفحة' },
+      { prop: 'whatsapp', label: 'رقم واتساب للطلبات', loc: 'كل أزرار الطلب والتواصل' },
+      { prop: 'paymentPhone', label: 'رقم فودافون كاش', loc: 'الدفع وصفحة الطلب' },
+      { prop: 'instapay', label: 'حساب إنستاباي', loc: 'الدفع وصفحة الطلب' }
+    ].map(f => ({ ...f, key: 'setting_' + f.prop, section: 'basic', val: settings[f.prop] || '', original: published[f.prop] || '' }));
 
     basicFields.forEach(bf => {
       allItems.push({
@@ -394,9 +354,6 @@
       if (countEl) countEl.textContent = counts[c.id] || '0';
     });
 
-    const totalBadge = $('textsTotalBadge');
-    if (totalBadge) totalBadge.textContent = `📝 إجمالي النصوص: ${allItems.length}`;
-
     // Filter by category and search query
     let filtered = allItems;
     if (currentCategory !== 'all') {
@@ -418,16 +375,15 @@
     const resultsCount = $('textsResultsCount');
     if (resultsCount) {
       resultsCount.textContent = searchQuery
-        ? `وجدت ${filtered.length} نصاً مطابقاً`
-        : `عرض ${filtered.length} نصاً`;
+        ? `${filtered.length} نتيجة`
+        : `${filtered.length} نص`;
     }
 
     if (filtered.length === 0) {
       list.innerHTML = `
         <div class="texts-empty-state">
-          <div class="texts-empty-icon">🔍</div>
-          <h4 class="texts-empty-title">لم يتم العثور على أي نصوص تطابق بحثك</h4>
-          <p class="texts-empty-desc">جرّب البحث بكلمة أخرى أو اختر قسماً آخر من شريط التصنيفات أعلاه.</p>
+          <h4 class="texts-empty-title">مفيش كلام بالبحث ده</h4>
+          <p class="texts-empty-desc">جرّب كلمة تانية، أو اختار «الكل».</p>
         </div>
       `;
       return;
@@ -440,19 +396,19 @@
       grouped[it.section].push(it);
     });
 
+    const chevron = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${root.MOX_ICONS?.['chevron-down'] || ''}</svg>`;
     let html = '';
     for (const [secId, items] of Object.entries(grouped)) {
-      const catInfo = CATEGORIES.find(c => c.id === secId) || { icon: '📦', label: secId };
+      const catInfo = CATEGORIES.find(c => c.id === secId) || { label: secId };
       html += `
         <div class="texts-section-block" data-section-block="${secId}">
           <div class="texts-section-header">
             <div class="texts-section-title-wrap">
-              <span class="texts-section-icon">${catInfo.icon}</span>
               <h4 class="texts-section-title">${esc(catInfo.label)}</h4>
             </div>
             <div class="texts-section-meta">
-              <span class="texts-pill-count">${items.length} نصوص</span>
-              <button type="button" class="texts-section-toggle-btn" aria-expanded="true" aria-label="طي أو فتح القسم">▼</button>
+              <span class="texts-pill-count">${items.length}</span>
+              <button type="button" class="texts-section-toggle-btn" aria-expanded="true" aria-label="افتح أو اقفل القسم">${chevron}</button>
             </div>
           </div>
           <div class="texts-cards-grid">
@@ -478,41 +434,24 @@
     const isMultiLine = (it.val || it.original).length > 60 || (it.val || it.original).includes('\n');
     const safeVal = esc(it.val);
     const safeOrig = esc(it.original);
-    const charCount = (it.val || '').length;
 
     let displayLabel = esc(it.label);
     if (searchQuery) {
       const q = esc(searchQuery);
-      displayLabel = displayLabel.replace(new RegExp(`(${q})`, 'gi'), '<span class="text-highlight">$1</span>');
+      displayLabel = displayLabel.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<span class="text-highlight">$1</span>');
     }
 
+    const attrs = `class="text-field-input" data-text-key="${it.key}" ${it.isBasic ? `data-basic-prop="${it.prop}"` : `data-content-setting="${it.key}"`} aria-label="${esc(it.label)}"`;
     return `
       <div class="text-item-card ${isModified ? 'is-modified' : ''}" id="card_${it.key}">
         <div class="text-card-top">
-          <div class="text-card-info">
-            <span class="text-card-label">${displayLabel}</span>
-            <span class="text-card-location">📍 ${esc(it.loc)}</span>
-          </div>
-          <span class="text-card-status-badge">${isModified ? 'معدّل 🟢' : 'افتراضي ⚪'}</span>
+          <span class="text-card-label">${displayLabel}</span>
+          <span class="text-card-location">${esc(it.loc)}</span>
         </div>
-
+        ${isMultiLine ? `<textarea ${attrs} rows="3">${safeVal}</textarea>` : `<input type="text" ${attrs} value="${safeVal}">`}
         <div class="text-original-box">
-          <strong>الأصل:</strong>
-          <span>«${safeOrig}»</span>
-        </div>
-
-        ${isMultiLine ? `
-          <textarea class="text-field-input" data-text-key="${it.key}" ${it.isBasic ? `data-basic-prop="${it.prop}"` : `data-content-setting="${it.key}"`} rows="3" placeholder="اكتب النص هنا...">${safeVal}</textarea>
-        ` : `
-          <input type="text" class="text-field-input" data-text-key="${it.key}" ${it.isBasic ? `data-basic-prop="${it.prop}"` : `data-content-setting="${it.key}"`} value="${safeVal}" placeholder="اكتب النص هنا...">
-        `}
-
-        <div class="text-card-bottom">
-          <button type="button" class="text-reset-single-btn" data-reset-single="${it.key}" title="إعادة للنص الأصلي الافتراضي">
-            <span>↩️</span>
-            <span>استعادة الأصلي</span>
-          </button>
-          <span class="text-char-count" id="count_${it.key}">${charCount} حرف</span>
+          <span>${it.isBasic ? 'المنشور دلوقتي' : 'الأصلي'}: ${safeOrig || '—'}</span>
+          <button type="button" class="text-reset-single-btn" data-reset-single="${it.key}">رجّعه</button>
         </div>
       </div>
     `;
@@ -527,57 +466,15 @@
     const copyItems = (typeof root.MoxContent?.getCopyItems === 'function') ? root.MoxContent.getCopyItems() : [];
     const copyMap = new Map(copyItems.map(i => [i.key, i]));
 
+    const originalOf = input => input.dataset.basicProp ? publishedSettings()[input.dataset.basicProp] || '' : copyMap.get(input.dataset.textKey)?.original ?? '';
     inputs.forEach(input => {
       input.addEventListener('input', () => {
-        const key = input.dataset.textKey;
-        const val = input.value;
-        const card = $('card_' + key);
-        const countEl = $('count_' + key);
-        if (countEl) countEl.textContent = `${val.length} حرف`;
-
-        const isBasic = Boolean(input.dataset.basicProp);
-
-        if (isBasic) {
-          const prop = input.dataset.basicProp;
-          const draft = (typeof root.getAdminDraft === 'function') ? root.getAdminDraft() : null;
-          if (draft && draft.settings) {
-            draft.settings[prop] = val;
-          }
-          // Also sync with settingsForm if present in DOM
-          const sf = $('settingsForm');
-          if (sf && sf.elements[prop]) {
-            sf.elements[prop].value = val;
-          }
-          if (card) {
-            const original = input.getAttribute('placeholder') || '';
-            const modified = val !== original;
-            card.classList.toggle('is-modified', modified);
-            const badge = card.querySelector('.text-card-status-badge');
-            if (badge) badge.textContent = modified ? 'معدّل 🟢' : 'افتراضي ⚪';
-          }
-        } else {
-          // Storefront DOM node live update
-          const item = copyMap.get(key);
-          if (item && item.node && item.node.isConnected) {
-            item.node.textContent = val;
-          }
-
-          // Update in draft
-          const draft = (typeof root.getAdminDraft === 'function') ? root.getAdminDraft() : null;
-          if (draft) {
-            if (!draft.settings) draft.settings = {};
-            if (!draft.settings.content) draft.settings.content = {};
-            draft.settings.content[key] = val;
-          }
-
-          if (card && item) {
-            const modified = val !== item.original;
-            card.classList.toggle('is-modified', modified);
-            const badge = card.querySelector('.text-card-status-badge');
-            if (badge) badge.textContent = modified ? 'معدّل 🟢' : 'افتراضي ⚪';
-          }
-        }
+        const item = copyMap.get(input.dataset.textKey);
+        if (!input.dataset.basicProp && item?.node?.isConnected) item.node.textContent = input.value;
+        $('card_' + input.dataset.textKey)?.classList.toggle('is-modified', input.value !== originalOf(input));
       });
+      // Saved to the draft as soon as the field is left, so moving to another section loses nothing.
+      input.addEventListener('change', () => saveInputs([input], true));
     });
 
     resetBtns.forEach(btn => {
@@ -586,72 +483,44 @@
         const input = document.querySelector(`.text-field-input[data-text-key="${key}"]`);
         if (!input) return;
 
-        const isBasic = Boolean(input.dataset.basicProp);
-        if (isBasic) {
-          const prop = input.dataset.basicProp;
-          const defaultBasic = {
-            storeName: 'MOX STORE',
-            tagline: 'متجرك الأول لشحن الألعاب والاشتراكات الرقمية',
-            announcement: 'خصم 10% على كل الاشتراكات بمناسبة الانطلاق! كود: MOX10',
-            workingHours: 'متاحون يوميًا من 10 ص حتى 2 ص',
-            whatsapp: '01553881311',
-            paymentPhone: '01064870491',
-            instapay: 'mostafakhamis80@instapay'
-          };
-          input.value = defaultBasic[prop] || '';
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        } else {
-          const item = copyMap.get(key);
-          if (item) {
-            input.value = item.original;
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-          }
-        }
-
-        showNotice('تمت استعادة النص الأصلي لهذا الحقل بنجاح.');
+        input.value = originalOf(input);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
       });
     });
   }
 
-  /**
-   * Save all texts to draft and notify user
-   */
-  function saveAllTexts() {
-    try {
-      const inputs = document.querySelectorAll('.text-field-input');
-      const draft = (typeof root.getAdminDraft === 'function') ? root.getAdminDraft() : null;
-      if (!draft) return;
-
-      if (!draft.settings) draft.settings = {};
-      if (!draft.settings.content) draft.settings.content = {};
-
-      inputs.forEach(input => {
-        const key = input.dataset.textKey;
-        const val = input.value;
-        const isBasic = Boolean(input.dataset.basicProp);
-
-        if (isBasic) {
-          const prop = input.dataset.basicProp;
-          draft.settings[prop] = val;
-        } else if (key) {
-          draft.settings.content[key] = val;
-        }
-      });
-
-      // Save via system admin save
-      if (typeof root.saveAdminDraft === 'function') {
-        root.saveAdminDraft();
-      }
-
-      showNotice('✅ تم حفظ جميع النصوص بنجاح في المسودة وتحديث المتجر فوراً!', 'success');
-      if (typeof root.showToast === 'function') {
-        root.showToast('✅ تم حفظ كل نصوص الموقع بنجاح!');
-      }
-    } catch (err) {
-      console.error('Error saving texts:', err);
-      showNotice('حدث خطأ أثناء حفظ النصوص: ' + err.message, 'error');
+  /** Writes the given fields to the draft. A text equal to the original is not stored, so later design updates reach it. */
+  function saveInputs(inputs, quiet = false) {
+    const draft = root.getAdminDraft?.();
+    if (!draft?.settings) return false;
+    const originals = new Map((root.MoxContent?.getCopyItems?.() || []).map(i => [i.key, i.original]));
+    const settings = { ...draft.settings, content: { ...(draft.settings.content || {}) } };
+    for (const input of inputs) {
+      const { basicProp, textKey } = input.dataset;
+      if (basicProp) settings[basicProp] = input.value.trim();
+      else if (input.value === originals.get(textKey)) delete settings.content[textKey];
+      else settings.content[textKey] = input.value;
     }
+    let clean;
+    try {
+      clean = root.MoxCatalogParser.validate({ ...draft, settings }).settings;
+    } catch (err) {
+      showNotice(err.message, 'error');
+      return false;
+    }
+    draft.settings = clean;
+    // The payment number also lives in the payment methods, which are what customers copy.
+    for (const input of inputs) {
+      const kind = { paymentPhone: 'vodafone', instapay: 'insta' }[input.dataset.basicProp];
+      const method = kind && (draft.paymentMethods || []).find(m => m.id.includes(kind));
+      if (method) method.number = clean[input.dataset.basicProp];
+    }
+    root.saveAdminDraft?.();
+    if (!quiet) root.showToast?.('الكلام اتحفظ في المسودة. انشر التعديلات عشان يظهر للعملاء.');
+    return true;
   }
+  const saveAllTexts = () => saveInputs(document.querySelectorAll('.text-field-input'));
 
   /**
    * Reset all texts to original defaults
@@ -675,7 +544,7 @@
       }
 
       populateCards();
-      showNotice('🔄 تم استعادة جميع النصوص الأصلية الافتراضية بنجاح.', 'success');
+      root.showToast?.('الكلام الأصلي رجع في المسودة.');
     } catch (err) {
       console.error('Error resetting texts:', err);
     }
@@ -689,35 +558,14 @@
     if (!el) return;
 
     el.hidden = false;
-    el.style.display = 'block';
-    el.style.background = type === 'error' ? 'rgba(235, 77, 75, 0.15)' : 'rgba(46, 213, 115, 0.15)';
-    el.style.borderColor = type === 'error' ? 'rgba(235, 77, 75, 0.4)' : 'rgba(46, 213, 115, 0.4)';
-    el.style.color = type === 'error' ? '#ff6b6b' : '#2ed573';
-    el.style.padding = '12px 18px';
-    el.style.borderRadius = '10px';
-    el.style.marginBottom = '14px';
-    el.style.fontWeight = '700';
+    el.classList.toggle('is-error', type === 'error');
     el.textContent = text;
-
-    setTimeout(() => {
-      el.hidden = true;
-      el.style.display = 'none';
-    }, 4500);
+    clearTimeout(showNotice.timer);
+    showNotice.timer = setTimeout(() => { el.hidden = true; }, 6000);
   }
 
   // Export to root
   root.initTextsAdminPanel = initTextsAdminPanel;
   root.saveAllTexts = saveAllTexts;
-
-  // Auto-init on DOMContentLoaded if admin is already open
-  document.addEventListener('DOMContentLoaded', () => {
-    // If textsTab is clicked, ensure panel is populated
-    const tab = $('textsTab');
-    if (tab) {
-      tab.addEventListener('click', () => {
-        setTimeout(initTextsAdminPanel, 50);
-      });
-    }
-  });
 
 })(window);

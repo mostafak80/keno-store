@@ -8,7 +8,7 @@ MoxFirebase.init=async()=>null;MoxFirebase.loadDesignSettings=async()=>null;
 MoxFirebase.fetchLiveCatalog=()=>new Promise(resolve=>window.__hydrate=resolve);
 MoxFirebase.listReviews=async()=>[];MoxFirebase.listReviewSubmissions=async()=>[];
 MoxFirebase.getCurrentUser=()=>window.__user||null;
-MoxFirebase.checkAdminAuthorization=async()=>({authorized:true,role:'EDITOR'});
+MoxFirebase.checkAdminAuthorization=async()=>({authorized:true,role:'OWNER'});
 MoxFirebase.onAuthStateChanged=async callback=>{window.__auth=callback;return()=>{}};
 MoxFirebase.getOrders=async()=>window.__orders||[];
 MoxFirebase.createOrder=async order=>{window.__saved=order;return{success:true,cloud:false}};
@@ -63,8 +63,9 @@ MoxFirebase.saveDesignSettings=async()=>false;
  await page.locator('#cartNextStepBtn').click();await scan('cart-2');
  await page.locator('#cartNextStepBtn').click();await scan('cart-3');await page.locator('#cartDrawer').screenshot({path:path.join(root,'qa/light-cart-'+width+'.png')});await page.locator('#closeCartBtn').click();
  await page.evaluate(async()=>{window.__user={email:'editor@example.test'};await __auth(__user);location.hash='#admin';});await page.locator('#adminWorkspace').waitFor({state:'visible'});
- for(const tab of await page.locator('[data-admin-tab]').all()){if(!await tab.isVisible())continue;await tab.click();const name=await tab.getAttribute('data-admin-tab');await scan(name);if(width===1440&&['adminServiceImages','adminTexts','adminDesign'].includes(name))await page.screenshot({path:path.join(root,'qa/light-'+name+'.png')});}
- await page.locator('[data-admin-tab=adminServices]').click();await page.locator('[data-edit-service=pubg]').click();await scan('service-editor');await page.locator('#tabMediaMobile').click();await scan('service-editor-mobile-image');await page.locator('#tabMediaDesktop').click();await page.locator('#editorDialog').screenshot({path:path.join(root,'qa/light-editor-'+width+'.png')});await page.locator('[data-close-dialog=editorDialog]').first().click();
+ const pick=async tab=>{const menu=page.locator('#adminMenuBtn');if(await menu.isVisible()){await menu.click();await page.waitForTimeout(260);}await tab.click();await page.waitForTimeout(260);};
+ for(const tab of await page.locator('[data-admin-tab]').all()){await pick(tab);const name=await tab.getAttribute('data-admin-tab');await scan(name);if(width===1440&&['adminServiceImages','adminTexts','adminDesign'].includes(name))await page.screenshot({path:path.join(root,'qa/light-'+name+'.png')});}
+ await pick(page.locator('[data-admin-tab=adminServices]'));await page.locator('[data-edit-service=pubg]').click();for(const summary of await page.locator('#editorDialog .editor-section summary').all())await summary.click();await scan('service-editor');await page.locator('#tabMediaMobile').click();await scan('service-editor-mobile-image');await page.locator('#tabMediaDesktop').click();await page.locator('#editorDialog').screenshot({path:path.join(root,'qa/light-editor-'+width+'.png')});await page.locator('[data-close-dialog=editorDialog]').first().click();
  for(const dialog of ['planDialog','categoryDialog','paymentDialog','confirmDialog','orderDetailsDialog']){await page.evaluate(id=>document.getElementById(id).showModal(),dialog);await scan(dialog);await page.evaluate(id=>document.getElementById(id).close(),dialog);}
  await page.evaluate(()=>{location.hash='';});await page.locator('#storefront').waitFor({state:'visible'});if(width<780){await page.locator('#mobileMoreBtn').click();await scan('mobile-menu');await page.locator('#mobileThemeAction').click();await page.locator('#mobileMoreDialog').evaluate(e=>e.close());}else await page.locator('#themeToggle').click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');assert(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0,3).every(x=>Number(x)<35)));
  assert.equal(await page.evaluate(()=>localStorage.getItem('mox-theme')),'dark');
