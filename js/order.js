@@ -261,9 +261,13 @@
           window.location.href = url;
         } else {
           // On desktop, open in a new tab; fallback to location.href if popup blocked
-          const newTab = window.open(url, '_blank', 'noopener,noreferrer');
-          if (!newTab || newTab.closed || typeof newTab.closed === 'undefined') {
+          // 'noopener' in the features makes window.open return null even on success, so cut the link by hand.
+          const newTab = window.open('', '_blank');
+          if (!newTab || newTab.closed) {
             window.location.href = url;
+          } else {
+            newTab.opener = null;
+            newTab.location.href = url;
           }
         }
         return true;

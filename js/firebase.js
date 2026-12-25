@@ -128,6 +128,8 @@
       } catch (err) {
         if (err.code === 'auth/popup-closed-by-user') {
           throw new Error('تم إلغاء تسجيل الدخول من قبل المستخدم.');
+        } else if (err.code === 'auth/popup-blocked') {
+          throw new Error('المتصفح منع نافذة Google. من الأيقونة اللي جنب عنوان الموقع افتح إعدادات الموقع، واسمح بـ Pop-ups and redirects (النوافذ المنبثقة)، وبعدها جرّب تاني.');
         } else if (err.code === 'auth/unauthorized-domain') {
           throw new Error('هذا النطاق غير مصرح به في Firebase Console. أضف النطاق في Authorized Domains.');
         }

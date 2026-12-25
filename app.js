@@ -139,7 +139,7 @@
     toastEl.hidden = false;
     toastTimer = setTimeout(() => {
       toastEl.hidden = true;
-    }, 4200);
+    }, Math.max(4200, String(message).length * 70)); // Long instructions need longer to read
   }
 
   function showAdminMessage(message) {
