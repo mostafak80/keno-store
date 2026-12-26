@@ -32,7 +32,7 @@
     },
 
     /**
-     * Calculates the minimum available price for a service.
+     * Calculates the "from" price of a service: its cheapest available plan, leaving out plans marked excludeFromStartingPrice.
      * @param {Object} service
      * @returns {number|null} Minimum price, or null if on-demand/no available plans
      */
@@ -40,7 +40,8 @@
       if (!service || !Array.isArray(service.plans)) return null;
       const availablePlans = service.plans.filter(p => p.available);
       if (availablePlans.length === 0) return null;
-      return Math.min(...availablePlans.map(p => p.price));
+      const counted = availablePlans.filter(p => !p.excludeFromStartingPrice);
+      return Math.min(...(counted.length ? counted : availablePlans).map(p => p.price));
     },
 
     /**

@@ -444,7 +444,7 @@
     // Header & Announcements
     if ($('announcementText')) $('announcementText').textContent = s.announcement;
     if ($('announcementPhone')) $('announcementPhone').textContent = s.paymentPhone;
-    if ($('announcementHours')) $('announcementHours').textContent = s.workingHours || 'متاحون يوميًا من 10 ص حتى 2 ص';
+    if ($('announcementHours')) $('announcementHours').textContent = s.workingHours || 'متاحون 24 ساعة يوميًا';
     if ($('footerTagline')) $('footerTagline').textContent = s.tagline;
     if ($('footerStoreName')) $('footerStoreName').textContent = s.storeName;
     if ($('faqPayment')) $('faqPayment').textContent = s.paymentPhone;

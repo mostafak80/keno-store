@@ -31,6 +31,11 @@ const artFor = id => {
 // Same rule as the store's ordering check (OrderUtils.isAvailable).
 const orderable = service => service.visible !== false && service.available !== false && service.status !== 'unavailable';
 const visiblePlans = service => (service.plans || []).filter(p => p.available !== false && Number(p.price) > 0);
+// The "from" price, same rule as MoxSearch.minPrice: plans marked excludeFromStartingPrice don't set it.
+const startingPrice = plans => {
+  const counted = plans.filter(p => !p.excludeFromStartingPrice);
+  return plans.length ? Math.min(...(counted.length ? counted : plans).map(p => p.price)) : 0;
+};
 
 function planRows(service) {
   const plans = visiblePlans(service);
@@ -59,7 +64,7 @@ function jsonLd(service, category, url, image) {
       offers: {
         '@type': 'AggregateOffer',
         priceCurrency: 'EGP',
-        lowPrice: Math.min(...plans.map(p => p.price)),
+        lowPrice: startingPrice(plans),
         highPrice: Math.max(...plans.map(p => p.price)),
         offerCount: plans.length,
         availability: 'https://schema.org/InStock',
@@ -124,7 +129,7 @@ function servicePage(service, catalog) {
   const url = `${SITE}/services/${service.id}/`;
   const image = artFor(service.id);
   const plans = visiblePlans(service);
-  const from = plans.length ? Math.min(...plans.map(p => p.price)) : 0;
+  const from = startingPrice(plans);
   const title = `${ar}${en ? ` | ${en}` : ''} — الأسعار والعروض | MOX STORE`;
   const description = `${service.description || ar} ${from ? `يبدأ من ${money(from)} جنيه.` : ''} اطلب من MOX STORE وادفع بفودافون كاش أو إنستاباي أو تيلدا (Telda)، والتنفيذ ومتابعة الطلب على واتساب.`.replace(/\s+/g, ' ').trim();
   const wa = String(catalog.settings?.whatsapp || '').replace(/\D/g, '');
@@ -176,7 +181,7 @@ function hubPage(services, catalog) {
       <ul class="sp-hub-grid">${list.map(s => {
         const { ar, en } = splitName(s.name);
         const plans = visiblePlans(s);
-        const from = plans.length ? Math.min(...plans.map(p => p.price)) : 0;
+        const from = startingPrice(plans);
         return `
         <li><a href="/services/${esc(s.id)}/"><img src="${artFor(s.id).replace('-desktop.webp', '.webp')}" width="240" height="240" alt="" loading="lazy" decoding="async"><b>${esc(ar)}</b>${en ? `<small lang="en" dir="ltr">${esc(en)}</small>` : ''}<span>${from ? `من <bdi>${money(from)}</bdi> ج.م` : 'السعر حسب الطلب'}</span></a></li>`;
       }).join('')}

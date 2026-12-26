@@ -159,7 +159,7 @@
       const instapay = typeof s.instapay === 'string' ? s.instapay.slice(0, 100).trim() : '';
 
       // Optional working hours
-      const workingHours = typeof s.workingHours === 'string' ? s.workingHours.slice(0, 100).trim() : 'متاحون يوميًا من 10 ص حتى 2 ص';
+      const workingHours = typeof s.workingHours === 'string' ? s.workingHours.slice(0, 100).trim() : 'متاحون 24 ساعة يوميًا';
 
       // Facebook validation
       let facebook = requireString(s.facebook || '', 500, 'رابط Facebook', true);
@@ -382,7 +382,9 @@
               delivery: displayString(plan.details?.delivery || '', 150, 'موعد التنفيذ', true),
               compensation: displayString(plan.details?.compensation || '', 500, 'التعويض', true)
             },
-            available: typeof plan.available === 'boolean' ? plan.available : true
+            available: typeof plan.available === 'boolean' ? plan.available : true,
+            // Sold under this service but a different product (Google One storage under Gemini): it never sets the "from" price.
+            ...(plan.excludeFromStartingPrice === true ? { excludeFromStartingPrice: true } : {})
           };
         });
 
