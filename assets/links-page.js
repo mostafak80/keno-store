@@ -1,9 +1,23 @@
-/* Inside TikTok's in-app browser wa.me ends on a blank page, so open the WhatsApp app directly. */
+/* TikTok's in-app browser cannot open WhatsApp, so there the button explains how to leave it. */
 'use strict';
 if (/musical_ly|BytedanceWebview|ByteLocale|trill_|TikTok/i.test(navigator.userAgent)) {
-  const wa = document.getElementById('wa');
-  const url = new URL(wa.href);
-  wa.href = 'whatsapp://send?phone=' + url.pathname.slice(1) + '&text=' + encodeURIComponent(url.searchParams.get('text'));
-  document.getElementById('hint').hidden = false;
+  const sheet = document.getElementById('sheet');
+  const copy = document.getElementById('copy');
   document.querySelector('.tiktok').hidden = true;
+  document.getElementById('wa').addEventListener('click', event => {
+    event.preventDefault();
+    sheet.hidden = false;
+  });
+  document.getElementById('close').addEventListener('click', () => { sheet.hidden = true; });
+  copy.addEventListener('click', () => {
+    const field = document.createElement('textarea');
+    field.value = '01553881311';
+    field.readOnly = true;
+    document.body.append(field);
+    field.select();
+    field.setSelectionRange(0, 11);
+    const done = document.execCommand('copy');
+    field.remove();
+    if (done) copy.textContent = 'تم نسخ الرقم ✓';
+  });
 }
