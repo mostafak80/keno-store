@@ -27,3 +27,5 @@ h2::before, h2::after { content: ""; flex: 1; height: 1px; background: #3a3333; 
 .site { border-color: #ff3d4173; }
 footer { text-align: center; color: #736a6a; font-size: 12px; margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .link { transition: none; } }
+[hidden] { display: none !important; }
+.hint { text-align: center; font-size: 12.5px; color: #d9d0d0; margin-top: -3px; }
