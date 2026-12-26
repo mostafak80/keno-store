@@ -106,6 +106,11 @@
   ],
   "redirects": [
     {
+      "source": "/tiktok",
+      "destination": "https://wa.me/201553881311?text=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
+      "permanent": false
+    },
+    {
       "source": "/admin",
       "destination": "/#admin",
       "permanent": false
