@@ -95,6 +95,20 @@ test('Arabic and English search remain functional', () => {
   assert.ok(search.filter(catalog, {query:'ببجي'}).some(s => s.id === 'pubg'));
   assert.ok(search.filter(catalog, {query:'Fortnite'}).some(s => s.id === 'fortnite'));
 });
+test('Google One storage never sets the Gemini "from" price, also after publishing from the admin', () => {
+  const { MoxSearch, MoxCatalogParser } = context.window;
+  const gemini = data => data.services.find(s => s.id === 'gemini');
+  const published = MoxCatalogParser.parse(MoxCatalogParser.serialize(catalog));
+  for (const data of [catalog, published]) {
+    const plus = gemini(data).plans.find(p => /AI Plus/.test(p.group));
+    assert.equal(MoxSearch.minPrice(gemini(data)), plus.price);
+  }
+  for (const page of ['services/gemini/index.html', 'services/index.html']) {
+    assert.doesNotMatch(fs.readFileSync(page, 'utf8'), /من (<b>)?<bdi>135<|من 135 /);
+  }
+  const only = { plans: [{ price: 5, available: true, excludeFromStartingPrice: true }] };
+  assert.equal(MoxSearch.minPrice(only), 5, 'a service left with only such plans still shows a price');
+});
 test('WhatsApp order keeps service, current plan price and each selected payment method', () => {
   const service = catalog.services.find(s => s.id === 'pubg');
   const plan = service.plans[0];

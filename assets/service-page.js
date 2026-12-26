@@ -21,7 +21,8 @@
   var plans = (service.plans || []).filter(function (p) { return p.available !== false && Number(p.price) > 0; });
   var money = function (n) { return Number(n).toLocaleString('en-US'); };
   if (from) {
-    if (plans.length) from.querySelector('bdi').textContent = money(Math.min.apply(null, plans.map(function (p) { return Number(p.price); })));
+    var counted = plans.filter(function (p) { return !p.excludeFromStartingPrice; });
+    if (plans.length) from.querySelector('bdi').textContent = money(Math.min.apply(null, (counted.length ? counted : plans).map(function (p) { return Number(p.price); })));
     from.hidden = !plans.length;
   }
   if (!plans.length) {

@@ -1,13 +1,13 @@
 window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T06:34:57.000Z",
+  "updatedAt": "2026-12-26T21:27:14.000Z",
   "settings": {
     "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
     "whatsapp": "201553881311",
     "paymentPhone": "01064870491",
     "instapay": "mostafakhamis80@instapay",
-    "workingHours": "متاحون يوميًا من 10 ص حتى 2 ص",
+    "workingHours": "متاحون 24 ساعة يوميًا",
     "facebook": "https://www.facebook.com/hawatozher",
     "facebookEnabled": true,
     "instagram": "https://www.instagram.com/mox_store22",
@@ -3100,7 +3100,8 @@ window.MOX_CATALOG = {
           "price": 135,
           "group": "Google One — 100GB",
           "note": "",
-          "available": true
+          "available": true,
+          "excludeFromStartingPrice": true
         }
       ],
       "notes": [
