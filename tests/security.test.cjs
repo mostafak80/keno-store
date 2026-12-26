@@ -46,6 +46,21 @@ test('an order below the catalog price is flagged, a real discount code is not',
   assert.deepEqual(MoxOrder.priceCheck(order(150,{notes:'كود الخصم: FAKE99 (خصم 25%)'}),catalog),{expected:200});
 });
 
+test('a discount code that was not usable for the order does not hide an underpriced order',()=>{
+  Object.assign(require('../js/order.js'),require('../js/promo.js'));
+  const day=d=>({toMillis:()=>Date.parse(d+'T12:00:00Z')});
+  const catalog={services:[{id:'pubg',plans:[{id:'p',price:100}]}],settings:{promoCodes:[
+    {code:'OLD50',type:'percent',value:50,minTotal:0,expires:'2026-01-31',active:true},
+    {code:'OFF50',type:'percent',value:50,minTotal:0,expires:'',active:false},
+    {code:'BIG50',type:'percent',value:50,minTotal:1000,expires:'',active:true}]}};
+  const order=(code,extra={})=>({status:'pending',total:100,items:[{serviceId:'pubg',planId:'p',quantity:2}],notes:'كود الخصم: '+code,createdAt:day('2026-03-01'),...extra});
+  for(const code of ['OLD50','OFF50','BIG50'])assert.deepEqual(MoxOrder.priceCheck(order(code),catalog),{expected:200},code);
+  // Placed while the code still ran: reviewing it later must not flag it.
+  assert.equal(MoxOrder.priceCheck(order('OLD50',{createdAt:day('2026-01-20')}),catalog),null);
+  // The server time wins over the time the customer's browser sent.
+  assert.deepEqual(MoxOrder.priceCheck(order('OLD50',{timestamp:Date.parse('2026-01-20T12:00:00Z')}),catalog),{expected:200});
+});
+
 test('production headers stay strict and internal files are not deployed',()=>{
   const headers=Object.fromEntries(JSON.parse(read('vercel.json')).headers[0].headers.map(h=>[h.key,h.value]));
   const csp=headers['Content-Security-Policy'];
