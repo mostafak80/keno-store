@@ -295,6 +295,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://moxstore.vercel.app/services/video-editing/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://moxstore.vercel.app/services/custom-service/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>

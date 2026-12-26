@@ -1,6 +1,6 @@
 window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T21:27:14.000Z",
+  "updatedAt": "2026-12-26T21:35:30.000Z",
   "settings": {
     "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
@@ -4469,6 +4469,55 @@ window.MOX_CATALOG = {
         ],
         "featuredPlanIds": []
       }
+    },
+    {
+      "id": "video-editing",
+      "name": "مونتاج الفيديوهات والريلز — Video & Reels Editing",
+      "category": "social",
+      "description": "مونتاج فيديوهات وريلز لصفحتك أو نشاطك أو إعلانك. ابعت المادة الخام والفكرة، والسعر حسب الطلب.",
+      "mark": "VIDEO",
+      "icon": "clapperboard",
+      "plans": [],
+      "notes": [
+        "السعر بيتحدد حسب مدة الفيديو والمطلوب، وبنأكده معاك على واتساب قبل ما نبدأ."
+      ],
+      "featured": false,
+      "visible": true,
+      "color": "red",
+      "fulfillment": {
+        "title": "تفاصيل الفيديو",
+        "description": "وضّح طلبك وسنتفق على طريقة التنفيذ الفعلية في واتساب.",
+        "securityNote": "نستخدم البيانات الموضحة لتنفيذ الخدمة. لا ترسل بيانات بطاقتك البنكية أو رموز التحقق.",
+        "fields": [
+          {
+            "id": "footage-url",
+            "type": "url",
+            "label": "لينك المادة الخام أو فيديو شبه اللي عايزه",
+            "required": false,
+            "placeholder": "",
+            "hint": "زي لينك Google Drive. ولو مفيش لينك، ابعت الفيديوهات على واتساب.",
+            "helpImage": "",
+            "helpAlt": ""
+          },
+          {
+            "id": "details",
+            "type": "textarea",
+            "label": "نوع الفيديو ومدته والمطلوب في المونتاج",
+            "required": true,
+            "placeholder": "",
+            "hint": "",
+            "helpImage": "",
+            "helpAlt": ""
+          }
+        ],
+        "audio": [
+          "",
+          "",
+          ""
+        ],
+        "featuredPlanIds": []
+      },
+      "aliases": "مونتاج مونتير فيديو فيديوهات ريلز ريل تعديل فيديو تيك توك video editing reels montage editor"
     },
     {
       "id": "custom-service",

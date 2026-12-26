@@ -32,7 +32,7 @@ MoxConfig.ADMIN_EMAILS=['owner@example.test'];MoxFirebase.getCurrentUser=()=>ses
   await page.locator('#categoryTabs [data-category="ai"]').click();
   assert.ok(await page.locator('#serviceGrid .service-card').count()<48,'phone category chips work');
   await page.locator('#categoryTabs [data-category="all"]').click();
-  assert.equal(await page.locator('#serviceGrid .service-card').count(),48);
+  assert.equal(await page.locator('#serviceGrid .service-card').count(),49);
   const overflow=async label=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,label);
   const dialogOverflow=async()=>assert.equal(await page.locator('#serviceDialog').evaluate(e=>e.scrollWidth>e.clientWidth+1),false,'dialog horizontal overflow');
   fs.mkdirSync(path.join(root,'qa'),{recursive:true});
