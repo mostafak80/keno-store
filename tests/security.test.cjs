@@ -73,7 +73,7 @@ test('production headers stay strict and internal files are not deployed',()=>{
   assert.deepEqual(relaxed.map(r=>[r.source,r.headers.length]),[['/auth-window.html',1]]);
   for(const [key,value] of Object.entries(headers))assert.ok(read('_headers').includes(`  ${key}: ${value}`),'_headers differs: '+key);
   const ignored=read('.vercelignore').split('\n');
-  for(const entry of ['/tests','/tools','/qa','/*.zip','/*.md','/firestore.rules'])assert.ok(ignored.includes(entry),entry);
+  for(const entry of ['/tests','/tools','/qa','/.claude','/*.zip','/*.md','/firestore.rules'])assert.ok(ignored.includes(entry),entry);
   for(const needed of ['/api','/server','/js','/assets','/services','/404.html'])assert.ok(!ignored.includes(needed),needed);
 });
 
