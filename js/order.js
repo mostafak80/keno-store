@@ -35,6 +35,14 @@
       if (items.length !== list.length || amount(raw.total) !== raw.total) order.malformed = true;
       return order;
     },
+    /** Whether a discount code was active, unexpired on the order's Cairo day and over its minimum. */
+    promoApplied(promo, order, total) {
+      if (promo.active === false || (promo.minTotal && total < promo.minTotal)) return false;
+      if (!promo.expires) return true;
+      // createdAt is stamped by the server; timestamp comes from the customer's device.
+      const placed = order.createdAt?.toMillis?.() ?? (order.createdAt?.seconds * 1000 || Number(order.timestamp) || Date.now());
+      return new Date(placed).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) <= promo.expires;
+    },
     /** Returns { expected } when an open order asks for less than the current catalog price, else null. */
     priceCheck(order, catalog) {
       if (!order || !['pending', 'paid'].includes(order.status || 'pending') || !Array.isArray(order.items)) return null;
@@ -45,7 +53,8 @@
       }
       const code = String(order.notes || '').match(/كود الخصم: ([A-Z0-9-]{3,20})/)?.[1];
       const promo = code && (catalog?.settings?.promoCodes || []).find(p => p.code === code);
-      if (promo && root.MoxPromo) expected -= root.MoxPromo.discountFor(promo, expected);
+      // The notes are typed by the customer's browser, so the code must have been usable for this order.
+      if (promo && root.MoxPromo && this.promoApplied(promo, order, expected)) expected -= root.MoxPromo.discountFor(promo, expected);
       return expected > 0 && order.total < expected ? { expected } : null;
     },
     isAvailable(service) {
