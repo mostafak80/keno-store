@@ -193,6 +193,10 @@
     {
       "id": "tod",
       "prompt": "Use case: ads-marketing. Create ONE square premium e-commerce service illustration for TOD sports streaming subscription: yellow TOD wordmark, football on grass under a stadium floodlight and a TV screen on a glass tile. iPhone-inspired liquid glass visual language: one thick rounded transparent crystal glass plinth, deep navy-violet background, neon blue/purple rim light, square 1:1, no people, no store name, no extra text."
+    },
+    {
+      "id": "video-editing",
+      "prompt": "Style reference: design-desktop.webp. Same rounded transparent crystal glass frame, round glass pedestal, framing and midnight navy background with violet and blue rim light. Subject for a video and reels editing service: a vertical smartphone-shaped video frame with an abstract sunset scene and a big white play triangle, a wide editing timeline strip with colored clips and a white playhead in front, one black and white clapperboard at the side. No text, logos, people or watermark. Square 1024x1024."
     }
   ]
 }
