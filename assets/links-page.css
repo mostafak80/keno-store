@@ -28,4 +28,11 @@ h2::before, h2::after { content: ""; flex: 1; height: 1px; background: #3a3333; 
 footer { text-align: center; color: #736a6a; font-size: 12px; margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .link { transition: none; } }
 [hidden] { display: none !important; }
-.hint { text-align: center; font-size: 12.5px; color: #d9d0d0; margin-top: -3px; }
+.sheet { position: fixed; inset: 0; z-index: 9; background: #000000d9; display: flex; align-items: flex-start; justify-content: center; padding: 34px 18px; overflow: auto; }
+.box { width: 100%; max-width: 420px; background: #171212; border: 2px solid #ff3d41; border-radius: 22px; padding: 20px 18px; text-align: center; }
+.box h2 { display: block; font-size: 19px; color: #fff; margin: 0 0 6px; }
+.box h2::before, .box h2::after { display: none; }
+.box p { font-size: 13.5px; color: #cfc6c6; }
+.box ol { list-style-position: inside; margin: 14px 0; padding: 12px; border-radius: 14px; background: #ff3d411c; font-size: 18px; font-weight: 700; line-height: 2.2; }
+.box button { display: block; width: 100%; min-height: 50px; margin-top: 12px; border: 0; border-radius: 14px; background: linear-gradient(110deg, #ff3c40, #d9161a); color: #fff; font: 800 16px Cairo, system-ui, sans-serif; cursor: pointer; }
+.box button.plain { background: transparent; border: 1px solid #383030; min-height: 44px; }
