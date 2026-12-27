@@ -1,6 +1,6 @@
 window.MOX_CATALOG = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T21:35:30.000Z",
+  "updatedAt": "2026-12-27T14:52:17.000Z",
   "settings": {
     "storeName": "MOX STORE",
     "tagline": "كل خدماتك الرقمية في مكان واحد",
@@ -12,7 +12,7 @@ window.MOX_CATALOG = {
     "facebookEnabled": true,
     "instagram": "https://www.instagram.com/mox_store22",
     "instagramEnabled": true,
-    "tiktok": "",
+    "tiktok": "https://www.tiktok.com/@mox_store",
     "tiktokEnabled": true,
     "telegram": "",
     "telegramEnabled": true,
