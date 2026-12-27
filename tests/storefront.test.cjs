@@ -90,6 +90,15 @@ test('collection counts respect visibility and custom categories', () => {
   const source = {categories:[{id:'new',name:'جديد'},{id:'empty',name:'فارغ'}],services:[{category:'new',visible:true},{category:'new',visible:false}]};
   assert.deepEqual(ui.collections(source), [{id:'new',name:'جديد',count:1}]);
 });
+test('every social account of the store is linked from the footer and the search data', () => {
+  const settings = context.window.MoxCatalogParser.validate(clone(catalog)).settings;
+  const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const [name, url] of [['facebook', 'https://www.facebook.com/hawatozher'], ['instagram', 'https://www.instagram.com/mox_store22'], ['tiktok', 'https://www.tiktok.com/@mox_store']]) {
+    assert.equal(settings[name], url);
+    assert.equal(settings[`${name}Enabled`], true);
+    assert.ok(page.match(/"sameAs": \[[^\]]*\]/)[0].includes(`"${url}"`), name);
+  }
+});
 test('Arabic and English search remain functional', () => {
   const search = context.window.MoxSearch;
   assert.ok(search.filter(catalog, {query:'ببجي'}).some(s => s.id === 'pubg'));
