@@ -116,8 +116,9 @@ test('Google One is its own service, Google AI Plus is gone and old Gemini links
   const found = query => MoxSearch.filter(catalog, { query }).map(s => s.id);
   for (const q of ['جيميني', 'Gemini']) assert.ok(found(q).includes('google-ai-pro'), q);
   assert.ok(found('Google One').includes('google-one'));
-  const moved = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).redirects.find(r => r.source === '/services/gemini/:path*');
-  assert.equal(moved.destination, '/services/google-ai-pro/');
+  // Vercel doesn't match a trailing slash with ":path*", so both spellings are listed.
+  const { redirects } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  for (const source of ['/services/gemini', '/services/gemini/']) assert.equal(redirects.find(r => r.source === source)?.destination, '/services/google-ai-pro/', source);
   assert.ok(!fs.existsSync('services/gemini'), 'a leftover page would win over the redirect');
 });
 test('a plan marked excludeFromStartingPrice never sets the "from" price', () => {
