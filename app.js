@@ -833,11 +833,22 @@
       notesContainer.innerHTML = '<details><summary><i data-icon="shield-check"></i><span>تفاصيل وشروط الخدمة</span></summary><ul>' + (service.notes || []).map(n => `<li>${esc(n)}</li>`).join('') + '</ul></details>';
     }
 
+    // Features, activation steps and questions, for services that carry a guide
+    const guideContainer = $('serviceGuide');
+    if (guideContainer) {
+      const blocks = window.MoxGuide.sections(service.guide, icon);
+      guideContainer.hidden = !blocks.length;
+      guideContainer.innerHTML = !blocks.length ? '' : `
+        <a class="mx-guide-wa" id="guideWhatsApp" target="_blank" rel="noopener">${icon('message-circle')}<span>${service.guide.askFirst ? 'اسأل عن التفعيل قبل الدفع' : 'اسأل على واتساب عن العرض ده'}</span></a>
+        ${blocks.map(block => `<details data-guide="${block.id}"><summary>${icon(block.icon)}<span>${block.title}</span></summary>${block.html}</details>`).join('')}`;
+    }
+
     // Plan selector groups
     const planGroupsContainer = $('planGroups');
     if (planGroupsContainer) {
       const { groupOf, hints, layout } = window.MoxOffers;
       const value = hints(service.plans);
+      if (service.guide) guideHints(service, value);
       const groups = [...new Set(service.plans.map(groupOf))];
       planGroupsContainer.innerHTML = service.plans.length ? groups.map(group => {
         const groupPlans = service.plans.filter(p => groupOf(p) === group);
@@ -885,11 +896,20 @@
     return src ? `<img src="${esc(src)}" alt="" decoding="async">` : `<span class="fallback-icon">${icon(service.icon)}</span>`;
   }
 
+  // Guided services compare every duration by its exact monthly average.
+  function guideHints(service, value) {
+    const best = window.MoxGuide.bestPlan(service.plans);
+    for (const plan of service.plans) {
+      const average = window.MoxGuide.averageText(plan);
+      if (average) value.set(plan.id, { ...value.get(plan.id), average, best: plan === best, bestLabel: 'الأكثر توفيرًا' });
+    }
+  }
+
   function planOptionHtml(service, p, hint = {}) {
     const discount = hasPlanDiscount(service, p) ? Math.round(p.originalPrice - p.price) : 0;
     const selected = selectedPlan === p.id;
     const details = [
-      hint.perMonth ? `<span>${money(Math.round(hint.perMonth))} ج.م في الشهر</span>` : '',
+      hint.average ? `<span>${esc(hint.average)}</span>` : hint.perMonth ? `<span>${money(Math.round(hint.perMonth))} ج.م في الشهر</span>` : '',
       discount ? `<span class="mx-save">وفّر ${money(discount)} ج.م</span>` : '',
       !discount && hint.saveAmount ? `<span class="mx-save">وفّر ${money(hint.saveAmount)} ج.م</span>` : '',
       !discount && hint.savePct ? `<span class="mx-save" data-save-pct>وفّر ${hint.savePct}%</span>` : '',
@@ -899,7 +919,7 @@
     return `
       <label class="plan-option ${selected ? 'selected' : ''} ${hint.best ? 'is-best' : ''}" data-plan-id="${esc(p.id)}">
         <input type="radio" name="customer-plan" value="${esc(p.id)}" ${selected ? 'checked' : ''} ${p.available ? '' : 'disabled'}>
-        ${hint.best ? '<span class="mx-best">أوفر قيمة</span>' : ''}
+        ${hint.best ? `<span class="mx-best">${esc(hint.bestLabel || 'أوفر قيمة')}</span>` : ''}
         <span class="mx-check" aria-hidden="true">${icon('check')}</span>
         <span class="plan-label">${window.MoxOffers.textHtml(p.label)}</span>
         <span class="mx-plan-info">${details}</span>
@@ -923,6 +943,7 @@
     if ($('selectedPrice')) $('selectedPrice').textContent = priceText;
     if ($('footerDisplayPrice')) $('footerDisplayPrice').textContent = priceText;
     if ($('reviewServiceArt')) $('reviewServiceArt').innerHTML = serviceArtHtml(service);
+    if ($('guideWhatsApp')) $('guideWhatsApp').href = window.MoxGuide.whatsappUrl(service, plan, viewData().settings);
 
     // Discount code on the review step
     const promoCode = window.MoxPromo?.refresh($('servicePromoBox'), viewData().settings, plan?.price || 0);
@@ -4236,6 +4257,12 @@
     });
   }
 
+  // The editor has no inputs for the guide (features, steps, questions), so saving must carry it over.
+  function editedServiceGuide() {
+    const guide = draft?.services.find(s => s.id === editingServiceId)?.guide;
+    return guide ? { guide: JSON.parse(JSON.stringify(guide)) } : {};
+  }
+
   // Preview Service / Changes Button in Sticky Save Bar
   $('previewServiceBtn')?.addEventListener('click', () => {
     const form = $('serviceForm');
@@ -4256,7 +4283,8 @@
       featured: Boolean(form?.elements.featured?.checked),
       plans: currentEditorPlans.length > 0 ? currentEditorPlans : [
         { id: 'temp-1', label: 'عرض تجريبي للمعاينة', price: 99, group: 'العروض', available: true }
-      ]
+      ],
+      ...editedServiceGuide()
     };
     openService(tempService);
   });
@@ -4298,6 +4326,7 @@
       service.fulfillment = MoxCheckout.readEditor();
       service.notes = form.elements.notes.value.split('\n').map(n => n.trim()).filter(Boolean);
       service.plans = JSON.parse(JSON.stringify(currentEditorPlans));
+      Object.assign(service, editedServiceGuide());
 
       const next = JSON.parse(JSON.stringify(draft));
       const index = next.services.findIndex(s => s.id === editingServiceId);
@@ -4346,7 +4375,8 @@
         plans: currentEditorPlans.map(p => ({
           ...JSON.parse(JSON.stringify(p)),
           id: newId('plan')
-        }))
+        })),
+        ...editedServiceGuide()
       };
 
       const next = JSON.parse(JSON.stringify(draft));

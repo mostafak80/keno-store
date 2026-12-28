@@ -197,6 +197,14 @@
     {
       "id": "video-editing",
       "prompt": "Style reference: design-desktop.webp. Same rounded transparent crystal glass frame, round glass pedestal, framing and midnight navy background with violet and blue rim light. Subject for a video and reels editing service: a vertical smartphone-shaped video frame with an abstract sunset scene and a big white play triangle, a wide editing timeline strip with colored clips and a white playhead in front, one black and white clapperboard at the side. No text, logos, people or watermark. Square 1024x1024."
+    },
+    {
+      "id": "google-ai-pro",
+      "prompt": "Style reference: gemini-desktop.webp. Same rounded transparent crystal glass frame, round glass pedestal, framing and midnight navy background with violet and blue rim light. Subject for the Google AI Pro subscription: a big glossy four-point sparkle star in blue, red, yellow and green, a small glass cloud at the left, a small glass picture and video frame with a play triangle at the right, and the wordmark \"Google AI Pro\". No other text, no people, no watermark. Square 1024x1024."
+    },
+    {
+      "id": "capcut",
+      "prompt": "Style reference: gemini-desktop.webp. Same rounded transparent crystal glass frame, round glass pedestal, framing and midnight navy background with violet and blue rim light. Subject for the CapCut Pro subscription: a big glossy white CapCut mark, a small glass clapperboard at the left, a small glass timeline strip with coloured clips at the right, and the wordmark \"CapCut Pro\". No other text, no people, no watermark. Square 1024x1024."
     }
   ]
 }

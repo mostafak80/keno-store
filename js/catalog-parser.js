@@ -127,6 +127,27 @@
     return result;
   }
 
+  /** Optional service guide: features, activation steps, notices, questions and search text. */
+  function guide(service) {
+    const g = service.guide;
+    if (!plainObject(g)) return null;
+    const list = (value, max) => Array.isArray(value) ? value.slice(0, max) : [];
+    const cards = value => list(value, 20).map(item => ({
+      icon: /^[a-z0-9-]{1,40}$/.test(item?.icon || '') ? item.icon : 'check',
+      title: displayString(item?.title, 100, 'عنوان في دليل الخدمة'),
+      text: displayString(item?.text || '', 400, 'نص في دليل الخدمة', true)
+    }));
+    return {
+      features: cards(g.features),
+      steps: list(g.steps, 10).map(step => displayString(step, 400, 'خطوة تفعيل')),
+      notices: cards(g.notices),
+      faq: list(g.faq, 20).map(item => ({ q: displayString(item?.q, 200, 'سؤال شائع'), a: displayString(item?.a, 800, 'إجابة سؤال شائع') })),
+      askFirst: displayString(g.askFirst || '', 200, 'سؤال واتساب', true),
+      seoTitle: displayString(g.seoTitle || '', 120, 'عنوان البحث', true),
+      seoDescription: displayString(g.seoDescription || '', 300, 'وصف البحث', true)
+    };
+  }
+
   const MoxCatalogParser = {
     /**
      * Validates and normalizes the entire catalog data object.
@@ -410,6 +431,8 @@
         const image = root.MoxServiceArt?.upgrade?.(sourceImage, service.id) ?? sourceImage;
         const mobileImage = root.MoxServiceArt?.upgrade?.(sourceMobileImage, service.id) ?? sourceMobileImage;
 
+        const serviceGuide = guide(service);
+
         return {
           id: service.id,
           name: serviceName(service),
@@ -428,6 +451,7 @@
           available: service.available !== false,
           status: service.status === 'unavailable' ? 'unavailable' : (service.visible ? 'visible' : 'hidden'),
           notes,
+          ...(serviceGuide ? { guide: serviceGuide } : {}),
           featured: service.featured,
           visible: service.visible
         };

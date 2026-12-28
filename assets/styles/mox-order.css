@@ -236,3 +236,22 @@ body.kd-m-hide-plan-art #serviceDialog .mx-order-art { display:none; }
   #serviceDialog .mx-cart-add span { position:static; width:auto; height:auto; clip-path:none; }
 }
 @media (prefers-reduced-motion:reduce) { #serviceDialog * { transition:none !important; } }
+
+/* Features, activation and questions, for services that carry a guide */
+#serviceDialog .mx-guide { display:grid; padding:14px 16px 4px; }
+#serviceDialog .mx-guide > details { border-top:1px solid var(--o-line); }
+#serviceDialog .mx-guide-wa { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin-bottom:12px; padding:8px 14px; border-radius:12px; background:#25d366; color:#05210f; font-size:15px; font-weight:800; line-height:1.4; text-align:center; text-decoration:none; }
+#serviceDialog .mx-guide-wa:focus-visible { outline:3px solid var(--o-red-text); outline-offset:2px; }
+#serviceDialog .mx-guide-wa svg { width:20px; height:20px; }
+#serviceDialog .mx-guide :is(.guide-features,.guide-notices,.guide-steps) { display:grid; gap:12px; margin:4px 0 16px; padding:0; list-style:none; font-size:14px; line-height:1.7; }
+#serviceDialog .mx-guide .guide-features { grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:14px 18px; }
+#serviceDialog .mx-guide :is(.guide-features,.guide-notices) li { display:flex; gap:10px; align-items:flex-start; }
+#serviceDialog .mx-guide :is(.guide-features,.guide-notices) svg { width:20px; height:20px; margin-top:2px; color:var(--o-red-text); }
+#serviceDialog .mx-guide :is(.guide-features,.guide-notices) b { display:block; color:var(--o-ink); }
+#serviceDialog .mx-guide :is(.guide-features,.guide-notices) span { display:block; color:var(--o-muted); }
+#serviceDialog .mx-guide .guide-steps { counter-reset:step; }
+#serviceDialog .mx-guide .guide-steps li { counter-increment:step; position:relative; min-height:28px; padding-inline-start:40px; }
+#serviceDialog .mx-guide .guide-steps li::before { content:counter(step); position:absolute; inset-inline-start:0; top:0; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--o-red); color:#fff; font-size:14px; font-weight:800; }
+#serviceDialog .mx-guide .guide-faq { margin-bottom:10px; }
+#serviceDialog .mx-guide .guide-faq details + details { border-top:1px solid var(--o-line); }
+#serviceDialog .mx-guide .guide-faq p { margin:0 0 12px; font-size:14px; line-height:1.8; color:var(--o-muted); }
