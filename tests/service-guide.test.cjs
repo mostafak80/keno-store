@@ -60,6 +60,13 @@ test('CapCut Pro is described as a ready account everywhere', () => {
   assert.match(page, /حساب جاهز/);
   assert.doesNotMatch(page + JSON.stringify(service('capcut')), /نوع الاشتراك وطريقة التفعيل|قبل أي تحويل/);
 });
+test('Google AI Pro is offered inside and outside Egypt, and asks for the country before paying', () => {
+  for (const text of [read('services/google-ai-pro/index.html'), JSON.stringify(service('google-ai-pro'))]) {
+    assert.match(text, /متاح في مصر وبره مصر/);
+    assert.match(text, /قولنا بلدك على واتساب قبل الدفع/);
+    assert.doesNotMatch(text, /نفس بلد/);
+  }
+});
 test('guides survive an admin publish, use real icons and art, and keep the store wording', () => {
   vm.runInContext(read('assets/icons.js'), context);
   for (const id of Object.keys(PRICES)) {
