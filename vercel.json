@@ -106,7 +106,12 @@
   ],
   "redirects": [
     {
-      "source": "/services/gemini/:path*",
+      "source": "/services/gemini",
+      "destination": "/services/google-ai-pro/",
+      "permanent": false
+    },
+    {
+      "source": "/services/gemini/",
       "destination": "/services/google-ai-pro/",
       "permanent": false
     },
