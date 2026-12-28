@@ -48,8 +48,17 @@ test('the WhatsApp message follows the service, the duration and the total', () 
     assert.equal(url.origin + url.pathname, `https://wa.me/${catalog.settings.whatsapp}`);
     const text = url.searchParams.get('text');
     assert.ok(text.includes(service(id).name) && text.includes(`المدة: ${plan.label}`) && text.includes(`السعر الإجمالي: ${plan.price.toLocaleString('en-US')} جنيه`), text);
-    if (id === 'capcut') assert.match(text, /طريقة التفعيل قبل الدفع/);
   }
+});
+test('a service can ask first: its own question replaces the usual one', () => {
+  const s = service('capcut');
+  assert.match(MoxGuide.message({ ...s, guide: { ...s.guide, askFirst: 'سؤال قبل الدفع؟' } }, s.plans[0]), /سؤال قبل الدفع؟$/);
+  assert.match(MoxGuide.message(s, s.plans[0]), /خطوات التفعيل والدفع؟$/);
+});
+test('CapCut Pro is described as a ready account everywhere', () => {
+  const page = read('services/capcut/index.html');
+  assert.match(page, /حساب جاهز/);
+  assert.doesNotMatch(page + JSON.stringify(service('capcut')), /نوع الاشتراك وطريقة التفعيل|قبل أي تحويل/);
 });
 test('guides survive an admin publish, use real icons and art, and keep the store wording', () => {
   vm.runInContext(read('assets/icons.js'), context);

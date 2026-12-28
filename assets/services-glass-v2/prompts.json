@@ -205,6 +205,10 @@
     {
       "id": "capcut",
       "prompt": "Style reference: gemini-desktop.webp. Same rounded transparent crystal glass frame, round glass pedestal, framing and midnight navy background with violet and blue rim light. Subject for the CapCut Pro subscription: a big glossy white CapCut mark, a small glass clapperboard at the left, a small glass timeline strip with coloured clips at the right, and the wordmark \"CapCut Pro\". No other text, no people, no watermark. Square 1024x1024."
+    },
+    {
+      "id": "google-one",
+      "prompt": "A rounded transparent crystal glass square frame standing on a round glass pedestal, centered, midnight navy background with violet and blue rim light, glossy premium 3D render, soft reflections on the floor. Inside the frame, subject for a Google One 100GB cloud storage subscription: a big glossy number 1 made of smooth ribbons in blue, red, yellow and green in the center, a small glass cloud with an upload arrow at the left, a small glass folder with a photo at the right, and under them the wordmark \"Google One\" in clean white letters. No other text, no people, no watermark. Square 1024x1024."
     }
   ]
 }

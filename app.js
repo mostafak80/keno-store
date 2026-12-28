@@ -1978,8 +1978,10 @@
     } else if (hash.startsWith('#service/')) {
       // Direct deep link handler (e.g. #service/pubg or #service/pubg/pubg-3)
       const parts = hash.slice('#service/'.length).split('/');
-      const srvId = parts[0];
-      const planId = parts[1] || null;
+      // Links shared before Gemini became Google AI Pro still open the right service.
+      const moved = parts[0] === 'gemini';
+      const srvId = moved ? 'google-ai-pro' : parts[0];
+      const planId = moved ? null : parts[1] || null;
       if (srvId) {
         setTimeout(() => openService(srvId, planId), 60);
       }

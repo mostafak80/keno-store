@@ -104,19 +104,27 @@ test('Arabic and English search remain functional', () => {
   assert.ok(search.filter(catalog, {query:'ببجي'}).some(s => s.id === 'pubg'));
   assert.ok(search.filter(catalog, {query:'Fortnite'}).some(s => s.id === 'fortnite'));
 });
-test('Google One storage never sets the Gemini "from" price, also after publishing from the admin', () => {
+test('Google One is its own service, Google AI Plus is gone and old Gemini links lead to Google AI Pro', () => {
   const { MoxSearch, MoxCatalogParser } = context.window;
-  const gemini = data => data.services.find(s => s.id === 'gemini');
   const published = MoxCatalogParser.parse(MoxCatalogParser.serialize(catalog));
   for (const data of [catalog, published]) {
-    const plus = gemini(data).plans.find(p => /AI Plus/.test(p.group));
-    assert.equal(MoxSearch.minPrice(gemini(data)), plus.price);
+    assert.ok(!data.services.some(s => s.id === 'gemini' || /AI Plus/i.test(JSON.stringify(s))));
+    const one = data.services.find(s => s.id === 'google-one');
+    assert.deepEqual([...one.plans.map(p => p.price)], [135]);
+    assert.equal(MoxSearch.minPrice(one), 135);
   }
-  for (const page of ['services/gemini/index.html', 'services/index.html']) {
-    assert.doesNotMatch(fs.readFileSync(page, 'utf8'), /من (<b>)?<bdi>135<|من 135 /);
-  }
-  const only = { plans: [{ price: 5, available: true, excludeFromStartingPrice: true }] };
-  assert.equal(MoxSearch.minPrice(only), 5, 'a service left with only such plans still shows a price');
+  const found = query => MoxSearch.filter(catalog, { query }).map(s => s.id);
+  for (const q of ['جيميني', 'Gemini']) assert.ok(found(q).includes('google-ai-pro'), q);
+  assert.ok(found('Google One').includes('google-one'));
+  const moved = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).redirects.find(r => r.source === '/services/gemini/:path*');
+  assert.equal(moved.destination, '/services/google-ai-pro/');
+  assert.ok(!fs.existsSync('services/gemini'), 'a leftover page would win over the redirect');
+});
+test('a plan marked excludeFromStartingPrice never sets the "from" price', () => {
+  const { MoxSearch } = context.window;
+  const extra = { price: 5, available: true, excludeFromStartingPrice: true };
+  assert.equal(MoxSearch.minPrice({ plans: [extra, { price: 9, available: true }] }), 9);
+  assert.equal(MoxSearch.minPrice({ plans: [extra] }), 5, 'a service left with only such plans still shows a price');
 });
 test('WhatsApp order keeps service, current plan price and each selected payment method', () => {
   const service = catalog.services.find(s => s.id === 'pubg');
