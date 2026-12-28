@@ -15,6 +15,8 @@
     off.textContent = 'الخدمة دي مش متاحة حاليًا. كلّمنا على واتساب ونبلغك أول ما ترجع.';
     box.replaceChildren(off);
     if (from) from.hidden = true;
+    var picker = document.querySelector('.sp-pick-bar');
+    if (picker) picker.hidden = true;
     document.querySelectorAll('.sp-order').forEach(function (a) { a.hidden = true; });
     return;
   }
@@ -30,6 +32,28 @@
     quote.className = 'sp-quote';
     quote.textContent = 'السعر حسب طلبك. ابعت التفاصيل على واتساب ونرد عليك بالسعر.';
     box.replaceChildren(quote);
+    return;
+  }
+  var bar = document.querySelector('.sp-pick-bar');
+  if (bar) {
+    // Pages with a duration picker: fresh prices, and a WhatsApp message that follows the choice.
+    var guide = window.MoxGuide;
+    var legend = box.querySelector('legend');
+    var checked = box.querySelector('input:checked');
+    if (!guide) return;
+    box.innerHTML = guide.plansHtml(service, checked && checked.value);
+    if (legend) box.prepend(legend);
+    var update = function () {
+      var input = box.querySelector('input:checked');
+      var plan = plans.find(function (p) { return input && p.id === input.value; });
+      if (!plan) return;
+      document.getElementById('spPickLabel').textContent = plan.label;
+      document.getElementById('spPickPrice').textContent = money(plan.price);
+      document.getElementById('spPickWa').href = guide.whatsappUrl(service, plan, catalog.settings);
+      document.getElementById('spPickOrder').href = '/#service/' + encodeURIComponent(service.id) + '/' + encodeURIComponent(plan.id);
+    };
+    box.addEventListener('change', update);
+    update();
     return;
   }
   var groups = [];

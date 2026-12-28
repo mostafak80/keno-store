@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const guides = require('../js/service-guide.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://moxstore.vercel.app';
@@ -18,6 +19,12 @@ function loadCatalog() {
   return sandbox.window.MOX_CATALOG;
 }
 
+const icons = (() => {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/icons.js'), 'utf8'), sandbox);
+  return sandbox.window.MOX_ICONS;
+})();
+const icon = name => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.check}</svg>`;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const money = n => Number(n).toLocaleString('en-US');
 const splitName = name => {
@@ -69,9 +76,14 @@ function jsonLd(service, category, url, image) {
         offerCount: plans.length,
         availability: 'https://schema.org/InStock',
         seller: { '@type': 'Organization', name: 'MOX STORE' },
+        ...(service.guide ? { offers: plans.map(p => ({ '@type': 'Offer', name: `${en || ar} — ${p.label}`, price: p.price, priceCurrency: 'EGP', availability: 'https://schema.org/InStock', url })) } : {}),
       },
     } : {}),
-  }, {
+  }, ...(service.guide?.faq?.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: service.guide.faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+  }] : []), {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -123,6 +135,24 @@ function layout({ title, description, url, image, body, ld, extraScripts = '' })
 `;
 }
 
+/** Duration picker with the total, the monthly average and a WhatsApp button for the current choice. */
+function guidedPrices(service, catalog) {
+  const first = visiblePlans(service)[0];
+  return `
+      <section class="sp-prices sp-picker" id="spPicker" aria-labelledby="prices-title">
+        <h2 id="prices-title">اختار المدة</h2>
+        <fieldset class="sp-choices" id="spPlans"><legend class="sp-sr">مدد الاشتراك والأسعار</legend>${guides.plansHtml(service, first.id)}
+        </fieldset>
+        <div class="sp-pick-bar">
+          <p class="sp-pick" aria-live="polite"><span id="spPickLabel">${esc(first.label)}</span><b><bdi id="spPickPrice">${money(first.price)}</bdi> جنيه</b></p>
+          <a class="sp-btn sp-btn-wa" id="spPickWa" href="${esc(guides.whatsappUrl(service, first, catalog.settings))}" rel="noopener" target="_blank">${icon('message-circle')}<span>${service.guide.askFirst ? 'اسأل على واتساب' : 'اطلب على واتساب'}</span></a>
+        </div>
+        <p class="sp-hint">السعر إجمالي المدة كلها بالجنيه المصري. <a id="spPickOrder" href="/#service/${encodeURIComponent(service.id)}">أو اطلب من صفحة الطلب في المتجر</a></p>
+      </section>`;
+}
+const guideSections = service => guides.sections(service.guide, icon).map(section => `
+      <section class="sp-guide" id="${section.id}" aria-labelledby="${section.id}-title"><h2 id="${section.id}-title">${section.title}</h2>${section.html}</section>`).join('');
+
 function servicePage(service, catalog) {
   const category = catalog.categories.find(c => c.id === service.category);
   const { ar, en } = splitName(service.name);
@@ -130,8 +160,9 @@ function servicePage(service, catalog) {
   const image = artFor(service.id);
   const plans = visiblePlans(service);
   const from = startingPrice(plans);
-  const title = `${ar}${en ? ` | ${en}` : ''} — الأسعار والعروض | MOX STORE`;
-  const description = `${service.description || ar} ${from ? `يبدأ من ${money(from)} جنيه.` : ''} اطلب من MOX STORE وادفع بفودافون كاش أو إنستاباي أو تيلدا (Telda)، والتنفيذ ومتابعة الطلب على واتساب.`.replace(/\s+/g, ' ').trim();
+  const guided = Boolean(service.guide && plans.length);
+  const title = guided && service.guide.seoTitle ? `${service.guide.seoTitle} | MOX STORE` : `${ar}${en ? ` | ${en}` : ''} — الأسعار والعروض | MOX STORE`;
+  const description = guided && service.guide.seoDescription ? `${service.guide.seoDescription} يبدأ من ${money(from)} جنيه.` : `${service.description || ar} ${from ? `يبدأ من ${money(from)} جنيه.` : ''} اطلب من MOX STORE وادفع بفودافون كاش أو إنستاباي أو تيلدا (Telda)، والتنفيذ ومتابعة الطلب على واتساب.`.replace(/\s+/g, ' ').trim();
   const wa = String(catalog.settings?.whatsapp || '').replace(/\D/g, '');
   const waText = encodeURIComponent(`أهلًا MOX STORE، عايز أطلب ${ar}.`);
   const notes = (service.notes || []).filter(Boolean);
@@ -146,12 +177,12 @@ function servicePage(service, catalog) {
           <p>${esc(service.description || '')}</p>
           ${from ? `<p class="sp-from" id="spFrom">يبدأ من <b><bdi>${money(from)}</bdi> جنيه</b></p>` : ''}
           <div class="sp-actions">
-            <a class="sp-btn sp-order" href="/#service/${encodeURIComponent(service.id)}">اطلب الآن من المتجر</a>
-            ${wa ? `<a class="sp-btn sp-btn-wa" href="https://wa.me/${wa}?text=${waText}" rel="noopener" target="_blank">اسأل على واتساب</a>` : ''}
+            ${guided ? '<a class="sp-btn sp-order" href="#spPicker">اختار المدة واطلب</a>' : `<a class="sp-btn sp-order" href="/#service/${encodeURIComponent(service.id)}">اطلب الآن من المتجر</a>`}
+            ${wa && !guided ? `<a class="sp-btn sp-btn-wa" href="https://wa.me/${wa}?text=${waText}" rel="noopener" target="_blank">اسأل على واتساب</a>` : ''}
           </div>
         </div>
       </div>
-      <section class="sp-prices" aria-labelledby="prices-title">
+      ${guided ? guidedPrices(service, catalog) + guideSections(service) : `<section class="sp-prices" aria-labelledby="prices-title">
         <h2 id="prices-title">الأسعار والعروض</h2>
         <div id="spPlans">${planRows(service)}
         </div>
@@ -161,12 +192,12 @@ function servicePage(service, catalog) {
       <section class="sp-steps" aria-labelledby="steps-title">
         <h2 id="steps-title">إزاي تطلب؟</h2>
         <ol><li>اختار العرض المناسب من المتجر.</li><li>اكتب بيانات الشحن المطلوبة.</li><li>ادفع وابعت إيصال التحويل على واتساب، ونبدأ التنفيذ.</li></ol>
-      </section>
+      </section>`}
     </article>`;
   return layout({
     title, description, url, image, body,
     ld: jsonLd(service, category, url, image),
-    extraScripts: '\n  <script src="/assets/catalog.js" defer></script>\n  <script src="/assets/service-page.js" defer></script>',
+    extraScripts: '\n  <script src="/assets/catalog.js" defer></script>\n' + (guided ? '  <script src="/js/offers.js" defer></script>\n  <script src="/js/service-guide.js" defer></script>\n' : '') + '  <script src="/assets/service-page.js" defer></script>',
   });
 }
 
