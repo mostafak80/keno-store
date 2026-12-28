@@ -74,6 +74,9 @@ const checkMessage=(href,offer,[label,price])=>{const url=new URL(href),text=url
     assert.ok(text.includes(offer.name)&&text.includes(`العرض: ${last[0]}`)&&text.includes(`الإجمالي: ${money(last[1])} جنيه`),text);
     assert.equal(await page.evaluate(()=>__saved.total),last[1]);
    }
+   // A link shared before Gemini moved opens Google AI Pro.
+   await page.goto(`${url}/#service/gemini/gemini-2`);await page.reload();await page.locator('#serviceDialog[open]').waitFor();
+   assert.match(await page.locator('#serviceDialog').textContent(),/Google AI Pro/);assert.equal(await page.locator('#planGroups .plan-option').count(),3);
    // Other services keep their sheet as it was.
    await page.goto(`${url}/#service/chatgpt`);await page.reload();await page.locator('#serviceDialog[open]').waitFor();
    assert.equal(await page.locator('#serviceGuide').isVisible(),false);assert.equal(await page.locator('#planGroups .mx-best').textContent(),'أوفر قيمة');

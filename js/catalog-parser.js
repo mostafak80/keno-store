@@ -43,7 +43,6 @@
     "crunchyroll": ["كرانشي رول — مشاهدة أنمي","كرانشي رول — Crunchyroll"],
     "iptv": ["آي بي تي في — عروض مشاهدة","آي بي تي في — IPTV"],
     "music": ["اشتراكات الموسيقى","اشتراكات الموسيقى — Music Subscriptions"],
-    "gemini": ["جيميني — مساعد جوجل الذكي","جيميني — Google Gemini"],
     "claude": ["كلود — مساعد للكتابة والبرمجة","كلود — Claude"],
     "other-ai": ["أي منصة ذكاء اصطناعي","أي منصة ذكاء اصطناعي — Other AI Platforms"],
     "google-play": ["جوجل بلاي — تطبيقات وألعاب","جوجل بلاي — Google Play"],
@@ -404,7 +403,7 @@
               compensation: displayString(plan.details?.compensation || '', 500, 'التعويض', true)
             },
             available: typeof plan.available === 'boolean' ? plan.available : true,
-            // Sold under this service but a different product (Google One storage under Gemini): it never sets the "from" price.
+            // Sold under this service but a different product: it never sets the "from" price.
             ...(plan.excludeFromStartingPrice === true ? { excludeFromStartingPrice: true } : {})
           };
         });
