@@ -157,3 +157,11 @@ test('featured card layout survives catalog export and rejects invalid sizing', 
     assert.equal(normalized.size,'standard'); assert.equal(normalized.widthPercent,expected);
   }
 });
+
+test('TikTok ad landing page stays free of money-transfer and price links', () => {
+  const page = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'tiktok', 'ad', 'index.html'), 'utf8');
+  assert.ok(page.includes('https://wa.me/201553881311?text=') && page.includes(encodeURIComponent('شفت إعلانكم على تيك توك')));
+  assert.ok(!page.includes('دفع وتحويل') && !page.includes('href="/"'));
+  // links-page.js hides .tiktok before it wires the in-app WhatsApp help.
+  assert.ok(page.includes('class="link tiktok"'));
+});
